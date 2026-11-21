@@ -1122,10 +1122,11 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 
 /* WhatsApp chat window (Amin, 21 Nov 2026, option A): the green button opens a small window; the visitor types a message
    and "Send" opens WhatsApp with it already written. Without JavaScript the button still goes straight to WhatsApp. */
-.wa-chat { position: fixed; right: 16px; bottom: 80px; z-index: 8001; width: 320px; max-width: calc(100% - 32px);
+.wa-chat { position: fixed; right: 16px; bottom: 80px; z-index: 8002; width: 320px; max-width: calc(100% - 32px);
   background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.18);
   overflow: hidden; font: 15px/1.4 var(--body); color: var(--ink); }
 .wa-chat[hidden] { display: none; }
+.wa-float--up ~ .wa-chat { bottom: 130px; }
 .wa-chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #e7f8ee; border-bottom: 1px solid #cdeedb; }
 .wa-chat-head img { width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: #fff; }
 .wa-chat-head b { display: block; font-size: 15px; }

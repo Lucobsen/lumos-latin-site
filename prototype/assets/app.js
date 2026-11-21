@@ -753,7 +753,7 @@
   btn.addEventListener('click', function (e) { e.preventDefault(); open(box.hidden); });
   box.querySelector('.wa-chat-x').addEventListener('click', function () { open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) open(false); });
-  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); box.querySelector('form').requestSubmit(); } });
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.querySelector('form').requestSubmit(); } });
   box.querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = ta.value.trim();
