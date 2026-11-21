@@ -113,7 +113,8 @@ FOUNDED = S["founded_year"]
 # The look: each value goes on the <html> tag of every page; style.css holds the CSS for every option.
 HL_SHAPE = S["hl_shape"]    # A, B or C
 HL_COLOR = S["hl_color"]    # Pink, Purple, Lilac, Rose, Orchid or Moving
-BTN_COLOR = S["btn_color"]  # Pink or Purple
+BTN_COLOR = S["btn_color"]  # Pink, Purple, Berry, Rose, Violet, Teal or Yellow
+NU_COLOR = S.get("nu_color", "Same")  # "Next up" colour: Same (as the buttons), Yellow, Blush, Lilac, Mint, Peach or White
 Q_BG = S["q_bg"]            # White or Yellow
 GTM_ID = S["gtm_id"]        # empty drops the Tag Manager snippet
 # Tag Manager (Google Analytics, Google Ads, Meta pixel) loads only after the visitor clicks OK on the small
@@ -824,7 +825,7 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
     og_locale = dict(en="en_GB", nl="nl_NL")
     title, desc = cap(title), cap(desc)
     html = f"""<!doctype html>
-<html lang="{lang}" data-base="{base()}" data-shape="{HL_SHAPE}" data-color="{HL_COLOR}" data-btn="{BTN_COLOR}" data-qbg="{Q_BG}">
+<html lang="{lang}" data-base="{base()}" data-shape="{HL_SHAPE}" data-color="{HL_COLOR}" data-btn="{BTN_COLOR}" data-nu="{NU_COLOR}" data-qbg="{Q_BG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -885,17 +886,13 @@ HERO_VIDEO = ('<div class="hero-video"><video class="autoloop" autoplay muted lo
 # Switches under the first highlighted words (only with --switches): highlight shape and
 # highlight colour. feedback.js moves them under the highlight and changes data-shape and data-color on <html>;
 # style.css reads those attributes. Pages without a highlight drop them.
-FADE_VARY = ('<div class="vary vary-fade" data-vary="hl-shape" data-attr="shape" data-title="Highlight shape">'
-             '<div class="vary-opt" data-label="A"></div><div class="vary-opt" data-label="B"></div><div class="vary-opt" data-label="C"></div></div>'
-             '<div class="vary vary-fade" data-vary="hl-color" data-attr="color" data-title="Highlight colour">'
-             '<div class="vary-opt" data-label="Pink"></div><div class="vary-opt" data-label="Purple"></div>'
-             '<div class="vary-opt" data-label="Lilac"></div><div class="vary-opt" data-label="Rose"></div><div class="vary-opt" data-label="Orchid"></div><div class="vary-opt" data-label="Moving"></div></div>'
-             # Two more switches: button colour and the questions background.
-             # feedback.js sets <html data-btn="Pink|Purple"> and <html data-qbg="White|Yellow">; style.css reads them.
-             '<div class="vary vary-fade" data-vary="btn-color" data-attr="btn" data-title="Button colour">'
-             '<div class="vary-opt" data-label="Pink"></div><div class="vary-opt" data-label="Purple"></div></div>'
-             '<div class="vary vary-fade" data-vary="q-bg" data-attr="qbg" data-title="Questions background">'
-             '<div class="vary-opt" data-label="White"></div><div class="vary-opt" data-label="Yellow"></div></div>')
+# Amin, 21 Nov 2026: this round shows only the two switches he asked about, "Button colour" and "Next up colour".
+# The highlight shape, highlight colour and questions background stay as content/settings.json says (their CSS is kept).
+# feedback.js sets <html data-btn="..."> and <html data-nu="...">; style.css reads them.
+FADE_VARY = ('<div class="vary vary-fade" data-vary="btn-color" data-attr="btn" data-title="Button colour">'
+             '<div class="vary-opt" data-label="Pink"></div><div class="vary-opt" data-label="Purple"></div><div class="vary-opt" data-label="Berry"></div><div class="vary-opt" data-label="Rose"></div><div class="vary-opt" data-label="Violet"></div><div class="vary-opt" data-label="Teal"></div><div class="vary-opt" data-label="Yellow"></div>' '</div>'
+             '<div class="vary vary-fade" data-vary="nu-color" data-attr="nu" data-title="Next up colour">'
+             '<div class="vary-opt" data-label="Same"></div><div class="vary-opt" data-label="Yellow"></div><div class="vary-opt" data-label="Blush"></div><div class="vary-opt" data-label="Lilac"></div><div class="vary-opt" data-label="Mint"></div><div class="vary-opt" data-label="Peach"></div><div class="vary-opt" data-label="White"></div>' '</div>')
 FEEDBACK_JS = '<script src="/assets/feedback.js"></script>\n'
 # Without --switches the boxes and their script are left out; content/settings.json decides the look.
 if not SHOW_SWITCHES:
