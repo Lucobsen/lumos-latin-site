@@ -1111,8 +1111,15 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .cpick { position: fixed; left: 12px; bottom: 12px; z-index: 8100; display: grid; gap: 6px; padding: 8px 10px;
   background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.14);
   font: 600 11px/1 var(--body); color: var(--muted); }
-.cpick-row span { display: block; margin: 0 0 4px 2px; letter-spacing: .04em; text-transform: uppercase; font-size: 10px; }
-.cpick-row div { display: flex; gap: 3px; }
+.cpick-row { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 4px; }
+.cpick-row span { margin-left: 2px; letter-spacing: .04em; text-transform: uppercase; font-size: 10px; }
+.cpick-row div { grid-column: 1 / -1; display: flex; gap: 3px; }
+/* Amin, 21 Nov 2026: a box for typing a colour code; it shows the code of the number picked, dark when a typed code is in use */
+.cpick input { width: 74px; height: 22px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; background: #fff;
+  font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--ink); text-transform: lowercase; }
+.cpick input:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+.cpick input.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cpick input.bad { border-color: #c0392b; background: #fdecea; }
 .cpick button { width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: #fff;
   font: 600 11px/1 var(--body); color: var(--ink); cursor: pointer; }
 .cpick button:hover { border-color: var(--ink); }
