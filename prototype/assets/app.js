@@ -738,3 +738,27 @@
     });
   });
 })();
+
+/* WhatsApp chat window (Amin, 21 Nov 2026, option A): the green button opens a small window instead of leaving the site;
+   "Send" opens WhatsApp with the typed message already written (wa.me/?text=). Esc or the cross closes it. */
+(function () {
+  var btn = document.querySelector('.wa-float'), box = document.getElementById('wa-chat');
+  if (!btn || !box) return;
+  var ta = box.querySelector('textarea');
+  function open(on) {
+    box.hidden = !on;
+    btn.setAttribute('aria-expanded', on);
+    if (on) ta.focus(); else btn.focus();
+  }
+  btn.addEventListener('click', function (e) { e.preventDefault(); open(box.hidden); });
+  box.querySelector('.wa-chat-x').addEventListener('click', function () { open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) open(false); });
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); box.querySelector('form').requestSubmit(); } });
+  box.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = ta.value.trim();
+    window.open(box.getAttribute('data-wa') + (msg ? '?text=' + encodeURIComponent(msg) : ''), '_blank', 'noopener');
+    ta.value = '';
+    open(false);
+  });
+})();

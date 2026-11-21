@@ -1098,25 +1098,45 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ck button:focus-visible { outline: 2px solid #1f1d1a; outline-offset: 2px; }
 main[tabindex="-1"]:focus { outline: none; } /* focus lands here after the cookie choice; no frame around the page */
 
-/* Amin, 21 Nov 2026: "im not happy with button colours + next up colour ... give me options for each one of them so I can
-   click". More "Button colour" options (data-btn) and a separate "Next up colour" switch (data-nu). Every button colour keeps
-   white text at 4.5:1 or better (Pink 4.7, Rose 4.8, Teal 5.5, Violet 5.9, Purple 6.0, Berry 6.0); Yellow is the brand yellow
-   with black text. data-nu="Same" (the default) keeps "Next up" in the button colour, as before. */
-html[data-btn="Berry"]  { --btn: #b0306a; --btn-hover: #962858; }
-html[data-btn="Rose"]   { --btn: #c0476c; --btn-hover: #a63a5b; }
-html[data-btn="Violet"] { --btn: #6d4fc2; --btn-hover: #5b40a8; }
-html[data-btn="Teal"]   { --btn: #16756f; --btn-hover: #11605b; }
-html[data-btn="Yellow"] { --btn: #ffdb6e; --btn-hover: #ffd04a; --btn-ink: #141414; }
-html[data-btn="Yellow"] .btn-pink { border-color: #e9bf45; }
-html[data-nu="Yellow"] { --nu-bg: #ffdb6e; --nu-line: #e9bf45; --nu-hover: #ffd04a; --nu-tag: #fff; --nu-tag-ink: #141414; }
-html[data-nu="Blush"]  { --nu-bg: #fde1ee; --nu-line: #f2b3d1; --nu-hover: #fbd0e4; --nu-tag: #cf2c98; --nu-tag-ink: #fff; }
-html[data-nu="Lilac"]  { --nu-bg: #efe4f8; --nu-line: #d6bdec; --nu-hover: #e6d6f4; --nu-tag: #9835b6; --nu-tag-ink: #fff; }
-html[data-nu="Mint"]   { --nu-bg: #dcf3ea; --nu-line: #a9dcc8; --nu-hover: #cdeee1; --nu-tag: #16756f; --nu-tag-ink: #fff; }
-html[data-nu="Peach"]  { --nu-bg: #ffe6d5; --nu-line: #f5c4a3; --nu-hover: #ffdac2; --nu-tag: #c0476c; --nu-tag-ink: #fff; }
-html[data-nu="White"]  { --nu-bg: #fff; --nu-line: var(--btn); --nu-hover: #fafafa; --nu-tag: var(--btn); --nu-tag-ink: var(--btn-ink, #fff); }
+/* Amin, 21 Nov 2026: "im not happy with button colours + next up colour". The buttons read --btn, --btn-hover and
+   --btn-ink (text, white by default). "Next up" keeps the button colour while data-nu="Same" (the default); any other
+   data-nu gives it its own colours from the --nu-* variables. In the preview, assets/colour-picker.js sets these. */
 html[data-nu]:not([data-nu="Same"]) .next-up,
-html[data-nu]:not([data-nu="Same"]) .next-up:hover { color: var(--ink); border-color: var(--nu-line); box-shadow: 0 6px 16px rgba(20,20,20,.08); }
+html[data-nu]:not([data-nu="Same"]) .next-up:hover { color: var(--nu-ink, var(--ink)); border-color: var(--nu-line); box-shadow: 0 6px 16px rgba(20,20,20,.08); }
 html[data-nu]:not([data-nu="Same"]) .next-up { background: var(--nu-bg); }
 html[data-nu]:not([data-nu="Same"]) .next-up:hover { background: var(--nu-hover); }
 html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); color: var(--nu-tag-ink); }
-html[data-nu="White"] .next-up { border-width: 2px; }
+
+/* Preview only: the colour picker, small numbers fixed at the bottom left (Amin, 21 Nov 2026) */
+.cpick { position: fixed; left: 12px; bottom: 12px; z-index: 8100; display: grid; gap: 6px; padding: 8px 10px;
+  background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.14);
+  font: 600 11px/1 var(--body); color: var(--muted); }
+.cpick-row span { display: block; margin: 0 0 4px 2px; letter-spacing: .04em; text-transform: uppercase; font-size: 10px; }
+.cpick-row div { display: flex; gap: 3px; }
+.cpick button { width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: #fff;
+  font: 600 11px/1 var(--body); color: var(--ink); cursor: pointer; }
+.cpick button:hover { border-color: var(--ink); }
+.cpick button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.has-cpick .ck { bottom: 110px; }
+@media (max-width: 640px) { .has-cpick .ck, .has-cpick .wa-chat { bottom: 118px; } }
+
+/* WhatsApp chat window (Amin, 21 Nov 2026, option A): the green button opens a small window; the visitor types a message
+   and "Send" opens WhatsApp with it already written. Without JavaScript the button still goes straight to WhatsApp. */
+.wa-chat { position: fixed; right: 16px; bottom: 80px; z-index: 8001; width: 320px; max-width: calc(100% - 32px);
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.18);
+  overflow: hidden; font: 15px/1.4 var(--body); color: var(--ink); }
+.wa-chat[hidden] { display: none; }
+.wa-chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #e7f8ee; border-bottom: 1px solid #cdeedb; }
+.wa-chat-head img { width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: #fff; }
+.wa-chat-head b { display: block; font-size: 15px; }
+.wa-chat-head small { display: block; font-size: 12.5px; color: var(--muted); }
+.wa-chat-x { margin-left: auto; width: 30px; height: 30px; border: 0; border-radius: 6px; background: transparent; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+.wa-chat-x:hover { background: rgba(255,255,255,.7); color: var(--ink); }
+.wa-chat-body { padding: 14px; background: #fffaea; }
+.wa-chat-msg { margin: 0; padding: 10px 12px; max-width: 88%; background: #fff; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.wa-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+.wa-chat-form textarea { flex: 1; min-height: 42px; max-height: 120px; resize: none; padding: 10px 12px; border: 1px solid #d8d4cf; border-radius: 8px; font: 15px/1.35 var(--body); }
+.wa-chat-form textarea:focus { outline: 2px solid #117a43; outline-offset: 0; border-color: transparent; }
+.wa-chat-form button { flex-shrink: 0; padding: 0 14px; border: 0; border-radius: 8px; background: #117a43; color: #fff; font: 700 14px/1 var(--body); cursor: pointer; }
+.wa-chat-form button:hover { background: #0e6638; }
+@media (max-width: 640px) { .wa-chat { left: 16px; right: 16px; width: auto; max-width: none; } }
