@@ -519,7 +519,10 @@ def next_up(lang):
     e = ev[0]
     when = long_date(lang, e["date"])
     when = when[0].upper() + when[1:] + (f", {e['time'].replace('–', ' - ')}" if e["time"] else "")
-    return f'<a class="next-up" href="{url(lang, "events")}#{e["kind"]}"><i>{label}</i><span><b>{tr(e["title"], lang)}</b> · {when}</span></a>'
+    # Amin, 21 Nov 2026: the end time must not drop to a line of its own. The date and time stay together (nu-when);
+    # on phones they get their own line under the title (style.css).
+    return (f'<a class="next-up" href="{url(lang, "events")}#{e["kind"]}"><i>{label}</i><span><b>{tr(e["title"], lang)}</b>'
+            f'<span class="nu-sep"> · </span><span class="nu-when">{when}</span></span></a>')
 
 
 def teaser(v, lang):

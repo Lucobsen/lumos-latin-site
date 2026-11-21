@@ -13,18 +13,12 @@
     ['#a8487f', '#8f3d6c', '#fff'], ['#5b5fc7', '#4b4fb0', '#fff'], ['#f9d3e6', '#f4bfd9', '#141414'],
     ['#ffdb6e', '#ffd04a', '#141414']
   ];
-  /* Next up: [background, edge, hover, tag, tag text, text]; option 1 = the button colour, as now */
+  /* Next up: only the colour of its "NEXT UP" label, [label, label text]; the box itself keeps its design.
+     Option 1 = as now (the button colour on a computer, white on a phone). */
   var NU = [
     null,
-    ['#ffdb6e', '#e9bf45', '#ffd04a', '#fff', '#141414', '#141414'],
-    ['#fde1ee', '#f2b3d1', '#fbd0e4', '#cf2c98', '#fff', '#141414'],
-    ['#efe4f8', '#d6bdec', '#e6d6f4', '#9835b6', '#fff', '#141414'],
-    ['#dcf3ea', '#a9dcc8', '#cdeee1', '#16756f', '#fff', '#141414'],
-    ['#ffe6d5', '#f5c4a3', '#ffdac2', '#c0476c', '#fff', '#141414'],
-    ['#fff', 'var(--btn)', '#fafafa', 'var(--btn)', 'var(--btn-ink, #fff)', '#141414'],
-    ['#fff6dc', '#f0d98a', '#ffefc2', '#a8487f', '#fff', '#141414'],
-    ['#e3eefc', '#b9cff0', '#d5e5fa', '#3f6fb5', '#fff', '#141414'],
-    ['#6d4fc2', '#6d4fc2', '#5b40a8', '#fff', '#141414', '#fff']
+    ['#ffdb6e', '#141414'], ['#ffffff', '#141414'], ['#fbd0e4', '#141414'], ['#e6d6f4', '#141414'], ['#c8efdf', '#141414'],
+    ['#cf2c98', '#fff'], ['#9835b6', '#fff'], ['#16756f', '#fff'], ['#6d4fc2', '#fff']
   ];
 
   /* colour helpers for a typed code: a darker shade for hover and edge, and black or white text, whichever reads better */
@@ -51,14 +45,10 @@
   function setNu(c) {
     if (!c) { root.setAttribute('data-nu', 'Same'); return; }
     root.setAttribute('data-nu', 'Pick');
-    setVars(['--nu-bg', '--nu-line', '--nu-hover', '--nu-tag', '--nu-tag-ink', '--nu-ink'], c);
+    setVars(['--nu-tag', '--nu-tag-ink'], c);
   }
   function btnFromCode(h) { return [h, shade(h, 0.12), ink(h)]; }
-  function nuFromCode(h) {
-    var t = ink(h), light = t !== '#fff';
-    /* a light background gets the button colour as its tag; a deep one gets a white tag with black text */
-    return [h, light ? shade(h, 0.15) : h, shade(h, 0.07), light ? 'var(--btn)' : '#fff', light ? 'var(--btn-ink, #fff)' : '#141414', t];
-  }
+  function nuFromCode(h) { return [h, ink(h)]; }
 
   var rows = [
     { label: 'Buttons', key: 'lumos-pick-btn', list: BTN, set: setBtn, fromCode: btnFromCode, code: function (i) { return BTN[i][0]; } },
@@ -73,10 +63,9 @@
     if (custom) cur = -1; else if (!(cur >= 0 && cur < r.list.length)) cur = 0;
     var row = document.createElement('div');
     row.className = 'cpick-row';
-    var html = '<span>' + r.label + '</span><input type="text" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#code" aria-label="'
-      + r.label + ' colour code"><div>';
+    var html = '<span>' + r.label + '</span><div>';
     for (var i = 0; i < r.list.length; i++) html += '<button type="button" data-i="' + i + '">' + (i + 1) + '</button>';
-    html += '</div>';
+    html += '<input type="text" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#code" aria-label="' + r.label + ' colour code"></div>';
     row.innerHTML = html;
     var box = row.querySelector('input');
     function mark(i) { row.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-i') === i); }); }

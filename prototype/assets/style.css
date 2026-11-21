@@ -1099,21 +1099,28 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; }
 main[tabindex="-1"]:focus { outline: none; } /* focus lands here after the cookie choice; no frame around the page */
 
 /* Amin, 21 Nov 2026: "im not happy with button colours + next up colour". The buttons read --btn, --btn-hover and
-   --btn-ink (text, white by default). "Next up" keeps the button colour while data-nu="Same" (the default); any other
-   data-nu gives it its own colours from the --nu-* variables. In the preview, assets/colour-picker.js sets these. */
-html[data-nu]:not([data-nu="Same"]) .next-up,
-html[data-nu]:not([data-nu="Same"]) .next-up:hover { color: var(--nu-ink, var(--ink)); border-color: var(--nu-line); box-shadow: 0 6px 16px rgba(20,20,20,.08); }
-html[data-nu]:not([data-nu="Same"]) .next-up { background: var(--nu-bg); }
-html[data-nu]:not([data-nu="Same"]) .next-up:hover { background: var(--nu-hover); }
+   --btn-ink (text, white by default). "Next up" keeps its design exactly; only the colour of its label ("NEXT UP") can
+   change: data-nu="Same" (the default) leaves it as it is, any other data-nu takes --nu-tag and --nu-tag-ink.
+   In the preview, assets/colour-picker.js sets these. */
 html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); color: var(--nu-tag-ink); }
+/* Amin, 21 Nov 2026: "why does it now go to two lines? And only PM goes to the next line". Date and time stay together;
+   on phones they sit on their own line under the event name. */
+.nu-when { white-space: nowrap; }
+@media (max-width: 960px) { .next-up .nu-sep { display: none; } .next-up .nu-when { display: block; font-size: 14px; } }
 
 /* Preview only: the colour picker, small numbers fixed at the bottom left (Amin, 21 Nov 2026) */
 .cpick { position: fixed; left: 12px; bottom: 12px; z-index: 8100; display: grid; gap: 6px; padding: 8px 10px;
   background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.14);
   font: 600 11px/1 var(--body); color: var(--muted); }
-.cpick-row { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 4px; }
-.cpick-row span { margin-left: 2px; letter-spacing: .04em; text-transform: uppercase; font-size: 10px; }
-.cpick-row div { grid-column: 1 / -1; display: flex; gap: 3px; }
+.cpick-row span { display: block; margin: 0 0 4px 2px; letter-spacing: .04em; text-transform: uppercase; font-size: 10px; }
+.cpick-row div { display: flex; align-items: center; gap: 3px; }
+.cpick-row div input { margin-left: 5px; }
+@media (max-width: 640px) {
+  .cpick { left: 8px; padding: 7px 8px; }
+  .cpick-row div { gap: 2px; }
+  .cpick button { width: 19px !important; height: 20px !important; font-size: 10px !important; }
+  .cpick input { width: 64px !important; height: 20px !important; }
+}
 /* Amin, 21 Nov 2026: a box for typing a colour code; it shows the code of the number picked, dark when a typed code is in use */
 .cpick input { width: 74px; height: 22px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; background: #fff;
   font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--ink); text-transform: lowercase; }
