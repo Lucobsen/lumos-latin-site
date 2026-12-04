@@ -868,7 +868,7 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
 {body}
 </main>
 {footer(lang, nav_page or key)}
-<a class="wa-float{' wa-float--up' if HIDDEN else ''}" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp" aria-controls="wa-chat" aria-expanded="false">{ICONS['whatsapp']}</a>
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp" aria-controls="wa-chat" aria-expanded="false">{ICONS['whatsapp']}</a>
 {wa_chat(lang)}
 <script src="/assets/data.js"></script>
 <script src="/assets/app.js"></script>
