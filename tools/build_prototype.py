@@ -868,7 +868,7 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
 {body}
 </main>
 {footer(lang, nav_page or key)}
-<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp" aria-controls="wa-chat" aria-expanded="false">{ICONS['whatsapp']}</a>
+<a class="wa-float{' wa-float--up' if HIDDEN else ''}" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp" aria-controls="wa-chat" aria-expanded="false">{ICONS['whatsapp']}</a>
 {wa_chat(lang)}
 <script src="/assets/data.js"></script>
 <script src="/assets/app.js"></script>
@@ -914,6 +914,12 @@ FEEDBACK_JS = '<script src="/assets/colour-picker.js"></script>\n'
 # Without --switches the boxes and their script are left out; content/settings.json decides the look.
 if not SHOW_SWITCHES:
     FADE_VARY = FEEDBACK_JS = ""
+# Review comments (Amin, 4 Dec 2026, the standard comment box): only on a hidden vercel.app copy, never on the live site.
+# Each comment is saved at once through /api/comments/, which vercel.json passes on to the store of lumos-latin.vercel.app,
+# so `python tools/pull_comments.py` in the main repo pulls them with the others.
+COMMENTS_STORE = "https://lumos-latin.vercel.app/api/comments/"
+if HIDDEN:
+    FEEDBACK_JS = '<script src="/assets/comments.js"></script>\n' + FEEDBACK_JS
 
 
 def page_head(title, intro, crumbs=None, extra=""):
@@ -1480,6 +1486,7 @@ def root_files():
     vercel = {"cleanUrls": False, "trailingSlash": True, "redirects": redirects}
     if HIDDEN:
         vercel["headers"] = [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}]}]
+        vercel["rewrites"] = [{"source": "/api/comments/", "destination": COMMENTS_STORE}]
     with open(os.path.join(ROOT, "vercel.json"), "w", encoding="utf-8") as f:
         json.dump(vercel, f, indent=2)
         f.write("\n")
