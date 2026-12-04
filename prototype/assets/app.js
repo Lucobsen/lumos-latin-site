@@ -102,16 +102,16 @@
       var page = new URL(location.href);
       page.searchParams.delete("filter");
       brows.forEach(function (r) {
-        var key = bpick[r.dataset.param] || "all";
-        var ids = "";
+        var keys = bpick[r.dataset.param] || ["all"]; /* a link can pick two in one row: ?filter=improvers&filter=intermediate */
+        var ids = [];
         r.querySelectorAll(".chip").forEach(function (c) {
-          var on = c.dataset.filter === key;
+          var on = keys.indexOf(c.dataset.filter) > -1;
           c.classList.toggle("on", on);
           c.setAttribute("aria-pressed", on);
-          if (on) ids = c.dataset.ids;
+          if (on && c.dataset.ids) ids.push(c.dataset.ids);
         });
-        u.searchParams.set(r.dataset.param, ids);
-        if (key !== "all") page.searchParams.append("filter", key);
+        u.searchParams.set(r.dataset.param, ids.join(","));
+        keys.forEach(function (k) { if (k !== "all") page.searchParams.append("filter", k); });
       });
       if (u.href !== bframe.src) bframe.src = u.href;
       history.replaceState(null, "", page.pathname + page.search);
@@ -120,12 +120,17 @@
       r.addEventListener("click", function (e) {
         var c = e.target.closest(".chip");
         if (!c) return;
-        bpick[r.dataset.param] = c.dataset.filter;
+        bpick[r.dataset.param] = [c.dataset.filter];
         bapply();
       });
     });
     new URLSearchParams(location.search).getAll("filter").forEach(function (f) {
-      brows.forEach(function (r) { if (r.querySelector('[data-filter="' + f + '"]')) bpick[r.dataset.param] = f; });
+      brows.forEach(function (r) {
+        if (!r.querySelector('[data-filter="' + f + '"]')) return;
+        var cur = bpick[r.dataset.param] || [];
+        if (cur.indexOf(f) < 0) cur.push(f);
+        bpick[r.dataset.param] = cur;
+      });
     });
     bapply();
   }
