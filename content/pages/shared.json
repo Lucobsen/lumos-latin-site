@@ -134,5 +134,21 @@
   "per_class": {
     "en": "Pay per class: punch card, membership or single class (€17)",
     "nl": "Je betaalt per les: strippenkaart, lidmaatschap of losse les (€17)"
+  },
+  "wa_hello": {
+    "en": "Hi! Do you have a question about our classes? Send us a message and we answer on WhatsApp.",
+    "nl": "Hoi! Heb je een vraag over onze lessen? Stuur ons een bericht, we antwoorden via WhatsApp."
+  },
+  "wa_placeholder": {
+    "en": "Type your message",
+    "nl": "Typ je bericht"
+  },
+  "wa_send": {
+    "en": "Send",
+    "nl": "Verstuur"
+  },
+  "wa_close": {
+    "en": "Close",
+    "nl": "Sluiten"
   }
 }

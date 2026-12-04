@@ -114,6 +114,7 @@ FOUNDED = S["founded_year"]
 HL_SHAPE = S["hl_shape"]    # A, B or C
 HL_COLOR = S["hl_color"]    # Pink, Purple, Lilac, Rose, Orchid or Moving
 BTN_COLOR = S["btn_color"]  # Pink or Purple
+NU_COLOR = S.get("nu_color", "Same")  # "Next up" colour: Same (as the buttons)
 Q_BG = S["q_bg"]            # White or Yellow
 GTM_ID = S["gtm_id"]        # empty drops the Tag Manager snippet
 # Tag Manager (Google Analytics, Google Ads, Meta pixel) loads only after the visitor clicks OK on the small
@@ -523,7 +524,10 @@ def next_up(lang):
     e = ev[0]
     when = long_date(lang, e["date"])
     when = when[0].upper() + when[1:] + (f", {e['time'].replace('–', ' - ')}" if e["time"] else "")
-    return f'<a class="next-up" href="{url(lang, "events")}#{e["kind"]}"><i>{label}</i><span><b>{tr(e["title"], lang)}</b> · {when}</span></a>'
+    # Amin, 21 Nov 2026: the end time must not drop to a line of its own. The date and time stay together (nu-when);
+    # on phones they get their own line under the title (style.css).
+    return (f'<a class="next-up" href="{url(lang, "events")}#{e["kind"]}"><i>{label}</i><span><b>{tr(e["title"], lang)}</b>'
+            f'<span class="nu-sep"> · </span><span class="nu-when">{when}</span></span></a>')
 
 
 def teaser(v, lang):
@@ -829,7 +833,7 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
     og_locale = dict(en="en_GB", nl="nl_NL")
     title, desc = cap(title), cap(desc)
     html = f"""<!doctype html>
-<html lang="{lang}" data-base="{base()}" data-shape="{HL_SHAPE}" data-color="{HL_COLOR}" data-btn="{BTN_COLOR}" data-qbg="{Q_BG}">
+<html lang="{lang}" data-base="{base()}" data-shape="{HL_SHAPE}" data-color="{HL_COLOR}" data-btn="{BTN_COLOR}" data-nu="{NU_COLOR}" data-qbg="{Q_BG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -864,7 +868,8 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
 {body}
 </main>
 {footer(lang, nav_page or key)}
-<a class="wa-float{' wa-float--up' if HIDDEN else ''}" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICONS['whatsapp']}</a>
+<a class="wa-float{' wa-float--up' if HIDDEN else ''}" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp" aria-controls="wa-chat" aria-expanded="false">{ICONS['whatsapp']}</a>
+{wa_chat(lang)}
 <script src="/assets/data.js"></script>
 <script src="/assets/app.js"></script>
 {FEEDBACK_JS}</body>
@@ -882,6 +887,18 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
             f.write(html)
 
 
+def wa_chat(lang):
+    """The small WhatsApp window the green button opens (Amin, 21 Nov 2026, option A). app.js opens it and sends the
+    typed text to WhatsApp; the texts are in content/pages/shared.json."""
+    t = P("shared", lang)
+    return (f'<div class="wa-chat" id="wa-chat" role="dialog" aria-label="WhatsApp" data-wa="{WA}" hidden>'
+            f'<div class="wa-chat-head"><img src="/assets/lumos-gem-icon.svg" alt=""><div><b>Lumos Latin</b><small>WhatsApp</small></div>'
+            f'<button type="button" class="wa-chat-x" aria-label="{esc(t["wa_close"])}">&times;</button></div>'
+            f'<div class="wa-chat-body"><p class="wa-chat-msg">{t["wa_hello"]}</p></div>'
+            f'<form class="wa-chat-form"><textarea rows="1" aria-label="{esc(t["wa_placeholder"])}" placeholder="{esc(t["wa_placeholder"])}"></textarea>'
+            f'<button type="submit">{t["wa_send"]}</button></form></div>')
+
+
 # The school's whole home video as one muted loop in a 16:9 tile under the intro text (written here, so it shows without JavaScript).
 # app.js gives it a play button instead when motion is turned off.
 HERO_VIDEO = ('<div class="hero-video"><video class="autoloop" autoplay muted loop playsinline poster="/assets/photos/video-poster.jpg" aria-hidden="true">'
@@ -890,18 +907,10 @@ HERO_VIDEO = ('<div class="hero-video"><video class="autoloop" autoplay muted lo
 # Switches under the first highlighted words (only with --switches): highlight shape and
 # highlight colour. feedback.js moves them under the highlight and changes data-shape and data-color on <html>;
 # style.css reads those attributes. Pages without a highlight drop them.
-FADE_VARY = ('<div class="vary vary-fade" data-vary="hl-shape" data-attr="shape" data-title="Highlight shape">'
-             '<div class="vary-opt" data-label="A"></div><div class="vary-opt" data-label="B"></div><div class="vary-opt" data-label="C"></div></div>'
-             '<div class="vary vary-fade" data-vary="hl-color" data-attr="color" data-title="Highlight colour">'
-             '<div class="vary-opt" data-label="Pink"></div><div class="vary-opt" data-label="Purple"></div>'
-             '<div class="vary-opt" data-label="Lilac"></div><div class="vary-opt" data-label="Rose"></div><div class="vary-opt" data-label="Orchid"></div><div class="vary-opt" data-label="Moving"></div></div>'
-             # Two more switches: button colour and the questions background.
-             # feedback.js sets <html data-btn="Pink|Purple"> and <html data-qbg="White|Yellow">; style.css reads them.
-             '<div class="vary vary-fade" data-vary="btn-color" data-attr="btn" data-title="Button colour">'
-             '<div class="vary-opt" data-label="Pink"></div><div class="vary-opt" data-label="Purple"></div></div>'
-             '<div class="vary vary-fade" data-vary="q-bg" data-attr="qbg" data-title="Questions background">'
-             '<div class="vary-opt" data-label="White"></div><div class="vary-opt" data-label="Yellow"></div></div>')
-FEEDBACK_JS = '<script src="/assets/feedback.js"></script>\n'
+# Amin, 21 Nov 2026: the colour round uses a fixed number bar at the bottom left (assets/colour-picker.js), not switches
+# under the title, so nothing on the page moves. The highlight, question background and button switches are out.
+FADE_VARY = ""
+FEEDBACK_JS = '<script src="/assets/colour-picker.js"></script>\n'
 # Without --switches the boxes and their script are left out; content/settings.json decides the look.
 if not SHOW_SWITCHES:
     FADE_VARY = FEEDBACK_JS = ""
