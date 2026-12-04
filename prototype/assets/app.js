@@ -151,7 +151,7 @@
     var lvl = c.level ? D.levels[c.level] : L.no_levels;
     var yi = youIf && c["yi_" + lang] ? '<span class="yi">' + h(c["yi_" + lang]) + "</span>" : "";
     var studio = D.studios[c.studio] + ", " + D.addrs[c.studio] + " (" + areaOf(c.studio) + ")";
-    var after = c.dance === "reggaeton" ? L.then_drop : L.then_course;
+    var after = c.dance === "reggaeton" || c.level > 1 ? L.then_drop : L.then_course;
     return '<li id="c-' + c.id + '"><div class="when"><small>' + h(L.try_word) + "</small>" + h(c["try_day_" + lang]) + "<span>" + h(c.try_time) + "</span></div>" +
       '<div class="what"><b>' + h(name) + " · " + h(lvl) + "</b>" + yi + "<span>" + h(studio) + " · " + h(teachers(c)) + "</span>" +
       '<span class="course">' + h(after) + ": " + h(c["course_" + lang]) + "</span>" + (c.level > 1 ? '<span class="course">' + h(L.per_class) + "</span>" : "") + "</div>" +
@@ -168,7 +168,7 @@
     var name = c.dance === "reggaeton" ? "Reggaeton drop-in" : c.dance.charAt(0).toUpperCase() + c.dance.slice(1) + " " + c.level;
     var lvl = c.level ? D.levels[c.level] : L.no_levels;
     var yi = youIf && c["yi_" + lang] ? '<p class="yi">' + h(c["yi_" + lang]) + "</p>" : "";
-    var after = c.dance === "reggaeton" ? L.then_drop : L.then_course;
+    var after = c.dance === "reggaeton" || c.level > 1 ? L.then_drop : L.then_course;
     return '<div class="day-detail" data-detail="' + i + '"' + (i === 0 ? "" : " hidden") + ">" +
       '<p class="dd-name"><b>' + h(name) + " · " + h(lvl) + "</b> · " + h(c["try_day_" + lang]) + ", " + h(c.try_time) + "</p>" + yi +
       '<p class="dd-where">' + ICON_PIN + h(D.studios[c.studio]) + ", " + h(D.addrs[c.studio]) + "</p>" +

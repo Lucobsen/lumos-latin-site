@@ -183,10 +183,15 @@ def try_label(lang, c):
     return f"{T[lang]['days'][d]} {n} {MONTHS[lang][m]}, {t}–{try_end(c)}"
 
 
+def is_drop_in(c):
+    """Reggaeton and every level from 2 up are drop-in classes; only level 1 (Beginners) is a 6-week course."""
+    return c["dance"] == "reggaeton" or c["level"] > 1
+
+
 def course_label(lang, c):
     t = T[lang]
     day_long = t["days_long"][c["day"]]
-    if c["dance"] == "reggaeton":  # drop-in: no course dates
+    if is_drop_in(c):  # drop-in: no course dates
         return f"{t['every']} {day_long}, {c['time']}–{c['end']}"
     (a, am), (b, bm) = COURSE_START[c["day"]], COURSE_END[c["day"]]
     return f"{day_long} {c['time']}–{c['end']}, {a} {MONTHS[lang][am]} {t['date_to']} {b} {MONTHS[lang][bm]}"
@@ -1088,6 +1093,8 @@ def dance_page(lang, dance):
         st = STUDIOS[c["studio"]]
         if dance == "reggaeton":
             then = dp["drop_in_line"] + f"{c['time']}–{c['end']}"
+        elif is_drop_in(c):  # levels 2 and 3: drop-in on their own day
+            then = dp["drop_in_level_line"] + course_label(lang, c)
         else:  # the course dates on their own line, easier to read
             when, _, dates = course_label(lang, c).rpartition(", ")
             then = dp["course_line"] + when + f"<small>{dates}</small>"
