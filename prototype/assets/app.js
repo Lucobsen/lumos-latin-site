@@ -114,7 +114,7 @@
         keys.forEach(function (k) { if (k !== "all") page.searchParams.append("filter", k); });
       });
       if (u.href !== bframe.src) bframe.src = u.href;
-      history.replaceState(null, "", page.pathname + page.search);
+      history.replaceState(null, "", page.pathname + page.search + page.hash);
     };
     brows.forEach(function (r) {
       r.addEventListener("click", function (e) {
@@ -125,8 +125,10 @@
       });
     });
     new URLSearchParams(location.search).getAll("filter").forEach(function (f) {
+      if (f === "all") return; /* a row with no pick already means all */
       brows.forEach(function (r) {
-        if (!r.querySelector('[data-filter="' + f + '"]')) return;
+        var has = Array.prototype.some.call(r.querySelectorAll(".chip"), function (c) { return c.dataset.filter === f; });
+        if (!has) return;
         var cur = bpick[r.dataset.param] || [];
         if (cur.indexOf(f) < 0) cur.push(f);
         bpick[r.dataset.param] = cur;
