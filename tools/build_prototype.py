@@ -797,10 +797,10 @@ def events_ld(lang, items=None):
                 "organizer": {"@type": "DanceSchool", "name": "Lumos Latin", "url": SITE + "/"},
                 "url": SITE + event_url(lang, e)}
         # "21:00–23:00" in the content: start and end with Amsterdam's offset (winter +01:00, summer +02:00)
-        times = _re.findall(r"\b(\d{1,2}):(\d{2})\b", e.get("time") or "")
+        times = [(int(h), int(m)) for h, m in _re.findall(r"\b(\d{1,2}):(\d{2})\b", e.get("time") or "")]
         if times:
             def at(hm, d=e["date"]):
-                t = datetime.datetime(d.year, d.month, d.day, int(hm[0]), int(hm[1]), tzinfo=AMS)
+                t = datetime.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=AMS)
                 return t.isoformat(timespec="minutes")
             item["startDate"] = at(times[0])
             if len(times) > 1:
@@ -947,6 +947,18 @@ if not SHOW_SWITCHES:
 COMMENTS_STORE = "https://lumos-latin.vercel.app/api/comments/"
 if HIDDEN:
     FEEDBACK_JS = '<script src="/assets/comments.js"></script>\n' + FEEDBACK_JS
+
+
+def short_desc(text, limit=155):
+    """A Google description of at most limit characters: whole sentences if they fit, else cut at a word."""
+    text = " ".join(_re.sub(r"<[^>]+>", " ", text).split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if end > 60:
+        return cut[:end + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:·-– ") + "…"
 
 
 def meta_desc(name, lang, fallback):
@@ -1124,7 +1136,7 @@ def home(lang, answer=None):
         a = ANSWER_COPY[lang][answer]
         title = f"{a['title']} | Lumos Latin"
         other = "en" if lang == "nl" else "nl"
-        page(lang, "home", title, a["intro"], body, other_href=f"{base()}/{other}/start/{answer}/", nav_page="start",
+        page(lang, "home", title, short_desc(a["intro"]), body, other_href=f"{base()}/{other}/start/{answer}/", nav_page="start",
              path=f"{lang}/start/{answer}/")
     else:
         page(lang, "home", p["meta_title"], p["meta_description"], body, nav_page="home", head=jsonld(school_ld()))
