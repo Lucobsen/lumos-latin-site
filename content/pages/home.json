@@ -1,11 +1,11 @@
 {
   "meta_title": {
-    "en": "Lumos Latin · Salsa, bachata and reggaeton in Amsterdam West",
-    "nl": "Lumos Latin · Salsa, bachata en reggaeton in Amsterdam West"
+    "en": "Lumos Latin · Salsa, bachata and reggaeton classes in Amsterdam",
+    "nl": "Lumos Latin · Salsa-, bachata- en reggaetonlessen in Amsterdam"
   },
   "meta_description": {
-    "en": "Salsa, bachata and reggaeton classes in Amsterdam West. No partner needed. €5 try-outs from 4 to 6 January.",
-    "nl": "Salsa-, bachata- en reggaetonlessen in Amsterdam West. Zonder partner. Proeflessen van €5 van 4 t/m 6 januari."
+    "en": "Salsa, bachata and reggaeton classes in Amsterdam. No partner needed. €5 try-outs from 4 to 6 January.",
+    "nl": "Salsa-, bachata- en reggaetonlessen in Amsterdam. Zonder partner. Proeflessen van €5 van 4 t/m 6 januari."
   },
   "title": "We teach, <span class=\"hl\">you shine!</span>",
   "dances_line": "Salsa - Bachata - Reggaeton",
@@ -110,5 +110,9 @@
   "studios_button": {
     "en": "See the studios",
     "nl": "Bekijk de studio's"
+  },
+  "seo_line": {
+    "en": "Salsa, Bachata & Reggaeton classes in Amsterdam",
+    "nl": "Salsa-, bachata- en reggaetonlessen in Amsterdam"
   }
 }

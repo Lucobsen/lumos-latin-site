@@ -1,7 +1,11 @@
 {
   "meta_title": {
-    "en": "Class schedule, salsa and bachata in Amsterdam",
-    "nl": "Lesrooster, salsa en bachata in Amsterdam"
+    "en": "Class schedule, salsa, bachata and reggaeton in Amsterdam",
+    "nl": "Lesrooster, salsa, bachata en reggaeton in Amsterdam"
+  },
+  "meta_description": {
+    "en": "Weekly salsa, bachata and reggaeton classes in Amsterdam. Book your first class for €8. Try-outs for €5 from 4 to 6 January.",
+    "nl": "Wekelijkse salsa-, bachata- en reggaetonlessen in Amsterdam. Boek je eerste les voor €8. Proeflessen van €5 van 4 t/m 6 januari."
   },
   "intro": {
     "en": "Book your first class for €8. During our official try-out weeks you pay only €5 per class (next try-out week: 4 to 6 January).",
@@ -42,5 +46,9 @@
   "open_in_bueno": {
     "en": "Open the schedule in Bueno",
     "nl": "Open het rooster in Bueno"
+  },
+  "h1_more": {
+    "en": "of salsa, bachata and reggaeton classes in Amsterdam",
+    "nl": "van salsa-, bachata- en reggaetonlessen in Amsterdam"
   }
 }

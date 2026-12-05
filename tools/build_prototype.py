@@ -658,8 +658,8 @@ def events(lang):
         d = e["date"]
         short = f"{d.day} {MONTH_SHORT[lang][d.month - 1]}" if nl else f"{MONTH_SHORT[lang][d.month - 1]} {d.day}"
         lead = f'<p class="ev-lead"><b>{p["first_label"]}:</b> {tr(e["title"], lang)}, {short}</p>'
-    body = page_head(T[lang]["nav_events"], intro, extra=lead + f'<div class="ev-nav">{jump}</div>') + "".join(secs)
-    page(lang, "events", f"{P('events', lang)['meta_title']} | Lumos Latin", intro, body, head=events_ld(lang))
+    body = page_head(T[lang]["nav_events"], intro, extra=lead + f'<div class="ev-nav">{jump}</div>', more=h1_more("events", lang)) + "".join(secs)
+    page(lang, "events", f"{P('events', lang)['meta_title']} | Lumos Latin", meta_desc("events", lang, intro), body, head=events_ld(lang))
     for e in shown_events():
         event_page(lang, e)
 
@@ -730,23 +730,23 @@ def footer(lang, page=None):
       <div>
         <a class="logo" href="{home_url(lang)}"><img src="/assets/lumos-logo.png" alt="Lumos Latin Dance School" width="331" height="275"></a>
       </div>
-      <div><h2 class="foot-h">{t['foot_contact']}</h2><ul>
+      <div><p class="foot-h">{t['foot_contact']}</p><ul>
         <li><a class="ico-link" href="{WA}">{ICONS['whatsapp']}WhatsApp</a></li>
         <li><a class="ico-link" href="{TEL}">{ICONS['phone']}{PHONE}</a></li>
         <li><a class="ico-link" href="mailto:{EMAIL}">{ICONS['mail']}{EMAIL}</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_dances']}</h2><ul>
+      <div><p class="foot-h">{t['foot_dances']}</p><ul>
         <li><a href="{url(lang, 'salsa')}">Salsa</a></li>
         <li><a href="{url(lang, 'bachata')}">Bachata</a></li>
         <li><a href="{url(lang, 'reggaeton')}">Reggaeton</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_classes']}</h2><ul>
+      <div><p class="foot-h">{t['foot_classes']}</p><ul>
         <li><a href="{url(lang, 'schedule')}">{t['nav_schedule']}</a></li>
         <li><a href="{url(lang, 'prices')}">{t['nav_prices']}</a></li>
         <li><a href="{url(lang, 'studios')}">{t['studios_word']}</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_school']}</h2><ul>
+      <div><p class="foot-h">{t['foot_school']}</p><ul>
         <li><a href="{url(lang, 'events')}">{t['nav_events']}</a></li>
         <li><a href="{url(lang, 'teachers')}">{t['nav_teachers']}</a></li>
         <li><a href="{url(lang, 'contact')}">{t['contact_word']}</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_follow']}</h2><ul>
+      <div><p class="foot-h">{t['foot_follow']}</p><ul>
         <li><a class="ico-link" href="{IG}">{ICONS['instagram']}Instagram</a></li>
         <li><a class="ico-link" href="{TT}">{ICONS['tiktok']}TikTok</a></li>
         <li><a class="ico-link" href="{FB}">{ICONS['facebook']}Facebook</a></li></ul></div>
@@ -922,8 +922,19 @@ if HIDDEN:
     FEEDBACK_JS = '<script src="/assets/comments.js"></script>\n' + FEEDBACK_JS
 
 
-def page_head(title, intro, crumbs=None, extra=""):
+def meta_desc(name, lang, fallback):
+    return P(name, lang).get("meta_description") or fallback
+
+
+def h1_more(name, lang):
+    return P(name, lang).get("h1_more", "")
+
+
+def page_head(title, intro, crumbs=None, extra="", more=""):
     c = f'<div class="crumbs">{crumbs}</div>' if crumbs else ""
+    # "more": the rest of the heading for Google ("Prices" + "for salsa ... in Amsterdam"), on its own smaller line
+    if more:
+        title += f' <span class="h1-more">{more}</span>'
     p = f"<p>{intro}</p>" if intro else ""
     # no intro (teachers page): title only, no line under it, the content starts higher
     cls = "page-head" if intro else "page-head no-line"
@@ -1027,7 +1038,7 @@ def teachers_page(lang):
     who = ", ".join(names[:-1]) + f" {T[lang]['and_']} " + names[-1] if len(names) > 1 else names[0]
     desc = (f"{who} geven salsa, bachata en reggaeton bij Lumos Latin in Amsterdam." if lang == "nl"
             else f"{who} teach salsa, bachata and reggaeton at Lumos Latin in Amsterdam.")
-    page(lang, "teachers", f"{P('teachers', lang)['meta_title']} | Lumos Latin", desc, page_head(title, "") + sec)
+    page(lang, "teachers", f"{P('teachers', lang)['meta_title']} | Lumos Latin", desc, page_head(title, "", more=h1_more("teachers", lang)) + sec)
 
 
 # ---------------------------------------------------------------- home
@@ -1042,7 +1053,7 @@ def home(lang, answer=None):
   {FADE_VARY}
   <div class="wrap hero-in">
     <div class="hero-text">
-      <h1>{p['title']}</h1>
+      <h1>{f'<span class="h1-eyebrow">{p["seo_line"]}</span>' if p.get("seo_line") else ""}{p['title']}</h1>
       <p class="hero-dances">{p['dances_line']}</p>
       <p class="hero-sub">{t['hero_sub']}<span class="hero-sub2">{t['hero_sub2']}</span></p>
       {HERO_VIDEO}
@@ -1152,7 +1163,7 @@ def dance_page(lang, dance):
   <div class="page-actions" style="margin-top:18px"><a class="btn" href="{home_url(lang, chooser())}">{dp['finder_button']}</a></div>
 </div></section>""" + (reggaeton_prices(lang) if dance == "reggaeton" else "") + worries_section(lang, dance) + f"""
 <section class="sec cta-band"><div class="wrap"><h2>{dp['cta_title']}</h2>{actions}</div></section>"""
-    page(lang, dance, f"{p['meta_title']} | Lumos Latin", intro[:150], body)
+    page(lang, dance, f"{p['meta_title']} | Lumos Latin", meta_desc(dance, lang, intro[:150]), body)
 
 
 # ---------------------------------------------------------------- schedule
@@ -1176,7 +1187,15 @@ def schedule(lang):
         f'<button type="button" class="chip on" data-ids="" data-filter="all" aria-pressed="true">{p["filter_all"]}</button>'
         + "".join(f'<button type="button" class="chip" data-ids="{ids}" data-filter="{key}" aria-pressed="false">{name}</button>' for ids, key, name in opts) + '</div>'
         for param, label, opts in bueno_groups)
-    body = page_head(t["nav_schedule"], intro) + f"""
+    # the weekly classes as plain text under the frame, so Google can read them (the frame is Bueno's page)
+    dp = P("dances", lang)
+    rows = "".join(
+        f'<li><b>{t["days_long"][c["day"]].capitalize()} {c["time"]}–{c["end"]}</b> · {class_name(c)}'
+        + (f' ({level_name(lang, c)})' if c["dance"] != "reggaeton" else "")
+        + f' · {STUDIOS[c["studio"]]["name"]}, {area(lang, STUDIOS[c["studio"]])} · {teachers(lang, c)}</li>'
+        for c in CLASSES)
+    week = f'<div class="sec-title"><h2><span class="hl">{dp["classes_title"]}</span></h2></div><ul class="week-list">{rows}</ul>'
+    body = page_head(t["nav_schedule"], intro, more=h1_more("schedule", lang)) + f"""
 <section class="sec sec-tight"><div class="wrap">
   <div class="chips chips-grouped bueno-filters" id="bueno-filters">{bueno_chips}</div>
   <div class="bueno-wrap">
@@ -1184,6 +1203,7 @@ def schedule(lang):
   </div>
   <p class="note-line"><a class="link" href="{bueno_src}" target="_blank" rel="noopener">{p['open_in_bueno']}</a></p>
 </div></section>
+<section class="sec sec-soft"><div class="wrap">{week}</div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.2/iframeResizer.min.js"></script>
 <script>
 /* When a class is opened inside the frame, Bueno asks the page to scroll to the frame. Two fixes here:
@@ -1195,7 +1215,7 @@ if(window.iFrameResize){{iFrameResize({{log:false,heightCalculationMethod:'lowes
   var hh=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0;
   window.scrollTo({{top:f.getBoundingClientRect().top+window.scrollY-hh-12,behavior:'smooth'}});return false;}}}},'#bueno-schedule');}}
 </script>"""
-    page(lang, "schedule", f"{P('schedule', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "schedule", f"{P('schedule', lang)['meta_title']} | Lumos Latin", meta_desc("schedule", lang, intro), body)
 
 
 # ---------------------------------------------------------------- prices questionnaire
@@ -1315,7 +1335,7 @@ def prices(lang):
              "".join(f"<tr><th>{r['name']}</th><td data-label='{th[1]}'>{r['classes_a_week']}</td><td data-label='{th[2]}'>{start_price(lang, r['monthly'], r.get('monthly_link'), p['members_start'])}</td><td data-label='{th[3]}'>{start_price(lang, r['six_months'], r.get('six_months_link'), p['members_start'])}</td><td data-label='{th[4]}'>{r.get('per_class', '').replace(' · ', '<br>')}</td><td data-label='{th[5]}'>{r['social_perk']}</td></tr>" for r in pr["memberships"]) +
              "</tbody></table></div>")
     intro = p["intro"]
-    body = page_head(T[lang]["nav_prices"], intro) + price_quiz(lang) + f"""
+    body = page_head(T[lang]["nav_prices"], intro, more=h1_more("prices", lang)) + price_quiz(lang) + f"""
 <section class="sec"><div class="wrap">
   <div class="grid g4 price-ladder" style="padding-top:12px">{''.join(html)}</div>
   <p class="note-line">{p['note']}</p>
@@ -1324,7 +1344,7 @@ def prices(lang):
   <div class="sec-title"><h2><span class="hl">{p['members_title']}</span></h2><p>{p['members_sub']}</p></div>
   {table}
 </div></section>"""
-    page(lang, "prices", f"{P('prices', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "prices", f"{P('prices', lang)['meta_title']} | Lumos Latin", meta_desc("prices", lang, intro), body)
 
 
 # ---------------------------------------------------------------- studios
@@ -1379,13 +1399,13 @@ def studios(lang):
   <a class="btn btn-sm" href="{maps}" target="_blank" rel="noopener">{p['directions_button']}</a></div>
 </details>""")
     intro = p["intro"]
-    body = page_head(t["studios_word"], intro) + f"""
+    body = page_head(t["studios_word"], intro, more=h1_more("studios", lang)) + f"""
 <section class="sec"><div class="wrap">
   <div class="studio-page studio-page--maps" id="classes">
     <div class="studio-folds">{''.join(blocks)}</div>
   </div>
 </div></section>"""
-    page(lang, "studios", f"{P('studios', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "studios", f"{P('studios', lang)['meta_title']} | Lumos Latin", meta_desc("studios", lang, intro), body)
 
 
 # ---------------------------------------------------------------- contact
@@ -1399,7 +1419,7 @@ def contact(lang):
                      for h, href, v, n in cards)
     f_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items(lang))
     title = T[lang]["contact_word"]
-    body = page_head(title, intro) + f"""
+    body = page_head(title, intro, more=h1_more("contact", lang)) + f"""
 <section class="sec"><div class="wrap">
   <div class="grid g3">{c_html}</div>
 </div></section>
@@ -1407,7 +1427,7 @@ def contact(lang):
   <div class="sec-title"><h2><span class="hl">{p['faq_title']}</span></h2></div>
   <div class="faq">{f_html}</div>
 </div></section>"""
-    page(lang, "contact", f"{P('contact', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "contact", f"{P('contact', lang)['meta_title']} | Lumos Latin", meta_desc("contact", lang, intro), body)
 
 
 # ---------------------------------------------------------------- privacy
@@ -1436,7 +1456,7 @@ def privacy(lang):
         secs.append(f'<section class="policy-sec">{h}{t}{ul}{n}</section>')
     body = page_head(p["title"], p["intro"]) + f"""
 <section class="sec"><div class="wrap policy" style="max-width:820px">{"".join(secs)}</div></section>"""
-    page(lang, "privacy", f"{p['title']} | Lumos Latin", p["intro"], body)
+    page(lang, "privacy", f"{p['title']} | Lumos Latin", meta_desc("privacy", lang, p["intro"]), body)
 
 
 def root_files():

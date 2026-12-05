@@ -3,6 +3,10 @@
     "en": "Dance studios in Amsterdam West, De Pijp and East",
     "nl": "Dansstudio's in Amsterdam West, De Pijp en Oost"
   },
+  "meta_description": {
+    "en": "Our four dance studios in Amsterdam: two in West (Houthavens), one in De Pijp and one in East. See every class at each studio.",
+    "nl": "Onze vier dansstudio's in Amsterdam: twee in West (Houthavens), één in De Pijp en één in Oost. Bekijk alle lessen per studio."
+  },
   "intro": {
     "en": "Four studios: two in Amsterdam West (Houthavens), one in De Pijp and one in East. TG Spaces in East hosts our workshops, not weekly classes. Open a studio to see every class there.",
     "nl": "Vier studio's: twee in Amsterdam West (Houthavens), één in De Pijp en één in Oost. In TG Spaces (Oost) geven we workshops, geen vaste lessen. Open een studio om alle lessen daar te zien."
@@ -78,5 +82,9 @@
   "directions_button": {
     "en": "Directions in Google Maps",
     "nl": "Route in Google Maps"
+  },
+  "h1_more": {
+    "en": "for Latin dance in Amsterdam West, De Pijp and East",
+    "nl": "voor Latin dans in Amsterdam West, De Pijp en Oost"
   }
 }

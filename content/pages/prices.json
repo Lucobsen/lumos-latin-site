@@ -3,6 +3,10 @@
     "en": "Prices of dance classes in Amsterdam",
     "nl": "Prijzen van danslessen in Amsterdam"
   },
+  "meta_description": {
+    "en": "Prices of salsa, bachata and reggaeton classes in Amsterdam: try-outs, punch cards and memberships. Start with a try-out.",
+    "nl": "Prijzen van salsa-, bachata- en reggaetonlessen in Amsterdam: proeflessen, strippenkaarten en lidmaatschappen. Begin met een proefles."
+  },
   "intro": {
     "en": "Start with a try-out. Then choose how you keep dancing.",
     "nl": "Begin met een proefles. Daarna kies je hoe je verder danst."
@@ -387,5 +391,9 @@
         ]
       }
     ]
+  },
+  "h1_more": {
+    "en": "for salsa, bachata and reggaeton classes in Amsterdam",
+    "nl": "van salsa-, bachata- en reggaetonlessen in Amsterdam"
   }
 }
