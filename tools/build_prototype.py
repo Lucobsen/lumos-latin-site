@@ -6,6 +6,11 @@ Add --switches to show the small switches under the title again, for comparing l
 Add --today YYYY-MM-DD to build as if it were that day (dated items and notices follow it).
 """
 import datetime
+try:
+    from zoneinfo import ZoneInfo
+    AMS = ZoneInfo("Europe/Amsterdam")
+except Exception:  # no time zone data on this machine: event times go out without an offset
+    AMS = None
 import urllib.parse
 import json
 import os
@@ -618,7 +623,9 @@ def event_page(lang, e):
 </div></section>"""
     desc = tr(e["text"], lang)[:150]
     title = f"{tr(e['title'], lang)}, {long_date(lang, e['date'])} | Lumos Latin"
-    page(lang, "events", title, desc, body, head=events_ld(lang, [e]), sub=e["slug"])
+    # a past event: no event data for Google (it would still say "scheduled") and not in the sitemap
+    is_past = e["date"] < TODAY
+    page(lang, "events", title, desc, body, head="" if is_past else events_ld(lang, [e]), sub=e["slug"], in_sitemap=not is_past)
 
 
 def events(lang):
@@ -776,14 +783,29 @@ def events_ld(lang, items=None):
     """Upcoming events with a real date and place (EVENT_ITEMS); past ones are left out. items: just these events."""
     out = []
     for e in sorted(upcoming_events() if items is None else items, key=lambda e: e["date"]):
+        # "Ceintuurtheater, Ceintuurbaan 282": the venue name, then the street (if the content has one); all in Amsterdam
+        parts = [x.strip() for x in e["place"].split(",")]
+        street = ", ".join(x for x in parts[1:] if x.lower() != "amsterdam")
+        address = {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"}
+        if street:
+            address["streetAddress"] = street
         item = {"@context": "https://schema.org", "@type": "Event", "name": tr(e["title"], lang),
                 "startDate": e["date"].isoformat(), "description": tr(e["text"], lang),
                 "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                 "eventStatus": "https://schema.org/EventScheduled",
-                "location": {"@type": "Place", "name": e["place"].split(",")[0],
-                             "address": {"@type": "PostalAddress", "streetAddress": e["place"], "addressCountry": "NL"}},
+                "location": {"@type": "Place", "name": parts[0], "address": address},
                 "organizer": {"@type": "DanceSchool", "name": "Lumos Latin", "url": SITE + "/"},
                 "url": SITE + event_url(lang, e)}
+        # "21:00–23:00" in the content: start and end with Amsterdam's offset (winter +01:00, summer +02:00)
+        times = _re.findall(r"\b(\d{1,2}):(\d{2})\b", e.get("time") or "")
+        if times:
+            def at(hm, d=e["date"]):
+                t = datetime.datetime(d.year, d.month, d.day, int(hm[0]), int(hm[1]), tzinfo=AMS)
+                return t.isoformat(timespec="minutes")
+            item["startDate"] = at(times[0])
+            if len(times) > 1:
+                end_day = e["date"] + datetime.timedelta(days=1) if times[1] <= times[0] else e["date"]  # past midnight
+                item["endDate"] = at(times[1], end_day)
         if e.get("img"):
             item["image"] = SITE + "/assets/photos/" + e["img"]
         # Google wants price, currency, availability and validFrom in every offer (Search Console, 20 Nov 2026).
@@ -819,7 +841,7 @@ def og_image():
     im.crop((left, 0, left + 1200, 630)).save(dst, "JPEG", quality=85, optimize=True, progressive=True)
 
 
-def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None, head="", sub=None):
+def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None, head="", sub=None, in_sitemap=True):
     """sub: a page of its own under the key's page, e.g. sub="2026-11-03-salsa-bachata-social" under events."""
     other = "en" if lang == "nl" else "nl"
     tail = sub + "/" if sub else ""
@@ -828,7 +850,12 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
     alts = {lang: self_href, other: other_href}
     # answer pages (/start/<answer>/) are thin variants of the home page: canonical to home, not in the sitemap
     canonical = url(lang, "home") if path else self_href
-    if not path:
+    if path:
+        # Google ignores hreflang when the canonical points elsewhere: these pages point to the home pages
+        alts = {lang: canonical, other: url(other, "home")}
+    elif not in_sitemap:
+        pass  # a past event keeps its page for old links, but is not offered to Google any more
+    else:
         SITEMAP.append((self_href, alts))
     og_locale = dict(en="en_GB", nl="nl_NL")
     title, desc = cap(title), cap(desc)
@@ -849,7 +876,7 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
 <meta property="og:site_name" content="Lumos Latin">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{SITE}{self_href}">
+<meta property="og:url" content="{SITE}{canonical}">
 <meta property="og:locale" content="{og_locale[lang]}">
 <meta property="og:locale:alternate" content="{og_locale[other]}">
 <meta property="og:image" content="{SITE}{OG_IMAGE}">
