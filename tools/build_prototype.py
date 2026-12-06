@@ -779,21 +779,46 @@ def school_ld():
             "sameAs": [IG, TT, FB]}
 
 
+# Venues of the events that come back, with the full address Google wants in event data (location.address).
+# Addresses from the venues' own sites, 6 Dec 2026: caferestaurantpika.nl (Ceintuur Theater) and
+# mooieboules.nl/amsterdamwest. An event whose "place" text contains a "match" word gets this address; an event with
+# no place at all gets its kind's venue, so a new Social or Game Night needs no address typed in the editing screen.
+# Any other place keeps the split below (venue name, then street), because no checked address exists for it.
+VENUES = [
+    dict(match=("ceintuur", "pika"), kinds=("socials",), name="Ceintuur Theater",
+         street="Ceintuurbaan 282", postcode="1072 GK"),
+    dict(match=("mooie boules",), kinds=("game-nights",), name="Mooie Boules Amsterdam West",
+         street="Danzigerkade 8", postcode="1013 AP"),
+]
+
+
+def event_place_ld(e):
+    """schema.org Place of an event: a known venue gets its full PostalAddress, with only the venue's name in name."""
+    place = (e.get("place") or "").strip()
+    low = place.lower()
+    v = next((v for v in VENUES if any(m in low for m in v["match"])), None) if place else \
+        next((v for v in VENUES if e.get("kind") in v["kinds"]), None)
+    address = {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"}
+    if v:
+        address.update(streetAddress=v["street"], postalCode=v["postcode"])
+        return {"@type": "Place", "name": v["name"], "address": address}
+    # "Café CHEF, Surinameplein 33, Amsterdam": the venue name, then the street (if the content has one)
+    parts = [x.strip() for x in place.split(",")]
+    street = ", ".join(x for x in parts[1:] if x.lower() != "amsterdam")
+    if street:
+        address["streetAddress"] = street
+    return {"@type": "Place", "name": parts[0], "address": address}
+
+
 def events_ld(lang, items=None):
     """Upcoming events with a real date and place (EVENT_ITEMS); past ones are left out. items: just these events."""
     out = []
     for e in sorted(upcoming_events() if items is None else items, key=lambda e: e["date"]):
-        # "Ceintuurtheater, Ceintuurbaan 282": the venue name, then the street (if the content has one); all in Amsterdam
-        parts = [x.strip() for x in e["place"].split(",")]
-        street = ", ".join(x for x in parts[1:] if x.lower() != "amsterdam")
-        address = {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"}
-        if street:
-            address["streetAddress"] = street
         item = {"@context": "https://schema.org", "@type": "Event", "name": tr(e["title"], lang),
                 "startDate": e["date"].isoformat(), "description": tr(e["text"], lang),
                 "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                 "eventStatus": "https://schema.org/EventScheduled",
-                "location": {"@type": "Place", "name": parts[0], "address": address},
+                "location": event_place_ld(e),
                 "organizer": {"@type": "DanceSchool", "name": "Lumos Latin", "url": SITE + "/"},
                 "url": SITE + event_url(lang, e)}
         # "21:00–23:00" in the content: start and end with Amsterdam's offset (winter +01:00, summer +02:00)
