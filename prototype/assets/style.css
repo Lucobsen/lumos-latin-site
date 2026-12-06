@@ -760,7 +760,8 @@ html { accent-color: var(--pink); }
 @media (max-width: 480px) { .days { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; } .day { padding: 9px 10px; } }
 
 /* footer: the logo column is as short as the link columns; the about line moves to the bottom row */
-.site-footer .logo img { height: 72px; }
+.site-footer .logo img { height: 140px; }
+/* top bar: the logo without its small "Latin Dance School" line (too small to read there), so LUMOS is bigger; the footer keeps the full logo, larger */
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 .hero-note .note-link { display: table; margin-top: 4px; }
 
