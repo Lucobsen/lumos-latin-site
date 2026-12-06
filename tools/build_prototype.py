@@ -708,7 +708,7 @@ def header(lang, page, other_href):
     return f"""
 <header class="site-header">
   <div class="wrap hdr">
-    <a class="logo" href="{home_url(lang)}"><img src="/assets/lumos-logo-mark.png" alt="Lumos Latin Dance School" width="263" height="208"></a>
+    <a class="logo" href="{home_url(lang)}"><img src="/assets/lumos-logo-mark.png" alt="Lumos Latin Dance School" width="263" height="233"></a>
     <nav class="main-nav" id="nav" aria-label="Menu">
       <a href="{url(lang, 'salsa')}"{on('salsa')}>Salsa</a>
       <a href="{url(lang, 'bachata')}"{on('bachata')}>Bachata</a>

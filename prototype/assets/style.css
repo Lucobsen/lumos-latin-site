@@ -708,8 +708,8 @@ html { accent-color: var(--pink); }
 
 /* ---------- taller header, four menu items, even footer, icons, All events beside its heading ---------- */
 .hdr { min-height: 96px; }
-.logo img { height: 80px; margin: 8px 0; }
-@media (max-width: 960px) { .hdr { min-height: 80px; } .logo img { height: 64px; margin: 8px 0; } }
+.logo img { height: 72px; margin: 6px 0 12px; }
+@media (max-width: 960px) { .hdr { min-height: 80px; } .logo img { height: 58px; margin: 6px 0 10px; } }
 .main-nav { margin-left: 28px; gap: 10px; }
 .foot-grid { grid-template-columns: 1.3fr repeat(5, 1fr); gap: 28px; }
 @media (max-width: 1100px) { .foot-grid { grid-template-columns: repeat(3, 1fr); } .foot-grid > div:first-child { grid-column: 1 / -1; } }
