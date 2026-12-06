@@ -2902,6 +2902,7 @@ singletons:
     - Lilac
     - Rose
     - Orchid
+    - Yellow
     - Moving
     required: true
   - name: btn_color
@@ -2910,6 +2911,7 @@ singletons:
     options:
     - Pink
     - Purple
+    - Yellow
     required: true
   - name: q_bg
     label: Questions background

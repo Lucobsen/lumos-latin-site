@@ -7,11 +7,13 @@
 (function () {
   var root = document.documentElement;
   /* buttons: [colour, hover, text]; every one is 4.5:1 or better with its text */
+  /* 6 Dec 2026: Pauline picked the yellow (was option 10), so it is option 1 now and the old pink is option 10.
+     The storage key changed with it, so an old saved number does not open on the wrong colour. */
   var BTN = [
-    ['#cf2c98', '#b72486', '#fff'], ['#9835b6', '#842e9e', '#fff'], ['#b0306a', '#962858', '#fff'],
+    ['#ffdb6e', '#ffd04a', '#141414'], ['#9835b6', '#842e9e', '#fff'], ['#b0306a', '#962858', '#fff'],
     ['#c0476c', '#a63a5b', '#fff'], ['#6d4fc2', '#5b40a8', '#fff'], ['#16756f', '#11605b', '#fff'],
     ['#a8487f', '#8f3d6c', '#fff'], ['#5b5fc7', '#4b4fb0', '#fff'], ['#f9d3e6', '#f4bfd9', '#141414'],
-    ['#ffdb6e', '#ffd04a', '#141414']
+    ['#cf2c98', '#b72486', '#fff']
   ];
   /* Next up: only the colour of its "NEXT UP" label, [label, label text]; the box itself keeps its design.
      Option 1 = as now (the button colour on a computer, white on a phone). */
@@ -51,7 +53,7 @@
   function nuFromCode(h) { return [h, ink(h)]; }
 
   var rows = [
-    { label: 'Buttons', key: 'lumos-pick-btn', list: BTN, set: setBtn, fromCode: btnFromCode, code: function (i) { return BTN[i][0]; } },
+    { label: 'Buttons', key: 'lumos-pick-btn2', list: BTN, set: setBtn, fromCode: btnFromCode, code: function (i) { return BTN[i][0]; } },
     { label: 'Next up', key: 'lumos-pick-nu', list: NU, set: setNu, fromCode: nuFromCode,
       code: function (i) { return NU[i] ? NU[i][0] : ''; } }
   ];

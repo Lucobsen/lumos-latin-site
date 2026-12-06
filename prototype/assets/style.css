@@ -821,8 +821,9 @@ html[data-color="Orchid"] { --pink: #9f4ab4; --pink-hover: #8a3e9d; --fade-a: #e
 /* all buttons a little rounder (not pills) */
 :root { --rb: 11px; }
 .btn, .menu-btn, .q-opt, .day, .next-up, .q-back { border-radius: var(--rb); }
-/* the second line of the intro on its own line */
-.hero-sub2 { display: block; margin-top: 8px; font-weight: 600; }
+/* Pauline, 5 Dec 2026: "Can the 'no partner needed…' be right next to the previous phrase? So no white space".
+   It runs on straight after the intro sentence, still bold. */
+.hero-sub2 { display: inline; margin-left: .3em; font-weight: 600; }
 /* Reggaeton straight away, set a little apart from the three level answers */
 .q-opt-reggaeton { border-style: dashed; }
 /* the "Next up" tag in the button colour */
@@ -969,6 +970,17 @@ html[data-qbg="Yellow"] .q-card .extra, html[data-qbg="Yellow"] .q-card .chips-o
    The curtain in photos/kristina.jpg measures #cd79e7 to #d476e6 on the left (violet side), #bb83c9 on the right.
    Same violet (hue 286), deep enough for white text: #9835b6 = 5.97:1, hover #842e9e = 7.33:1. */
 html[data-btn="Purple"] { --btn: #9835b6; --btn-hover: #842e9e; }
+/* Pauline, 5 Dec 2026: preview option 10, yellow with black text ("I want to stick to colors yellow, orange, black, white").
+   Black on #ffdb6e = 14:1. A darker yellow edge keeps the button visible on the soft yellow sections. */
+html[data-btn="Yellow"] { --btn: #ffdb6e; --btn-hover: #ffd04a; --btn-ink: #141414; }
+html[data-btn="Yellow"] .btn-pink { border-color: #e8b730; }
+html[data-btn="Yellow"] .btn-pink:hover { border-color: #d9a520; }
+/* Pauline, 5 Dec 2026, on the heading highlight: "Also the same orange color". The highlight follows the yellow buttons;
+   the small labels that used pink become black, because yellow text cannot be read on white. */
+html[data-color="Yellow"] { --pink: #141414; --pink-hover: #000; --fade-a: #ffd04a; --fade-m: #ffdb6e; --fade-b: #ffeaa8; --swish: #ffdb6e; }
+/* Pauline, 5 Dec 2026 (desktop): "Can this button be white?" The "Book a class" button in the yellow top bar. */
+.btn-pink.hdr-cta { background: #fff; border-color: #fff; color: var(--ink); }
+.btn-pink.hdr-cta:hover { background: #fffaea; border-color: var(--ink); }
 
 /* ---------- The hero ---------- */
 video { display: block; width: 100%; height: 100%; object-fit: cover; }

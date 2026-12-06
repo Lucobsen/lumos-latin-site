@@ -117,8 +117,8 @@ FOUNDED = S["founded_year"]
 
 # The look: each value goes on the <html> tag of every page; style.css holds the CSS for every option.
 HL_SHAPE = S["hl_shape"]    # A, B or C
-HL_COLOR = S["hl_color"]    # Pink, Purple, Lilac, Rose, Orchid or Moving
-BTN_COLOR = S["btn_color"]  # Pink or Purple
+HL_COLOR = S["hl_color"]    # Pink, Purple, Lilac, Rose, Orchid, Yellow or Moving
+BTN_COLOR = S["btn_color"]  # Pink, Purple or Yellow
 NU_COLOR = S.get("nu_color", "Same")  # "Next up" colour: Same (as the buttons)
 Q_BG = S["q_bg"]            # White or Yellow
 GTM_ID = S["gtm_id"]        # empty drops the Tag Manager snippet
