@@ -828,15 +828,18 @@ def events_ld(lang, items=None):
                 "organizer": {"@type": "DanceSchool", "name": "Lumos Latin", "url": SITE + "/"},
                 "url": SITE + event_url(lang, e)}
         # "21:00–23:00" in the content: start and end with Amsterdam's offset (winter +01:00, summer +02:00)
-        times = [(int(h), int(m)) for h, m in _re.findall(r"\b(\d{1,2}):(\d{2})\b", e.get("time") or "")]
+        # "24:00" counts as 00:00 (the next day, below); an impossible time such as "25:00" is left out, so a typo in
+        # the editing screen never stops the nightly build. With several times ("20:00–21:00, 21:00–01:00") the last is the end.
+        times = [(int(h) % 24, int(m)) for h, m in _re.findall(r"\b(\d{1,2}):(\d{2})\b", e.get("time") or "")
+                 if int(h) <= 24 and int(m) < 60 and not (int(h) == 24 and int(m))]
         if times:
             def at(hm, d=e["date"]):
                 t = datetime.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=AMS)
                 return t.isoformat(timespec="minutes")
             item["startDate"] = at(times[0])
             if len(times) > 1:
-                end_day = e["date"] + datetime.timedelta(days=1) if times[1] <= times[0] else e["date"]  # past midnight
-                item["endDate"] = at(times[1], end_day)
+                end_day = e["date"] + datetime.timedelta(days=1) if times[-1] <= times[0] else e["date"]  # past midnight
+                item["endDate"] = at(times[-1], end_day)
         if e.get("img"):
             item["image"] = SITE + "/assets/photos/" + e["img"]
         # Google wants price, currency, availability and validFrom in every offer (Search Console, 20 Nov 2026).
