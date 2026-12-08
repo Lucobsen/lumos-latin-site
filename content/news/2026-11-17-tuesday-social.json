@@ -7,14 +7,15 @@
     "nl": "Tuesday Social - Salsa & Bachata avond"
   },
   "when": {
-    "en": "Tuesday December 8 · 21:00–23:00",
+    "en": "Tuesday 8 December · 21:00–23:00",
     "nl": "Dinsdag 8 december · 21:00–23:00"
   },
   "text": {
-    "en": "Another Latin Night on Tuesday, December 8! A perfect mix of Salsa & Bachata in this beautiful location in De Pijp. Dance your dances, catch up with friends and enjoy some drinks. \n\nFree Entrance!",
-    "nl": "Onze Latin Night op dinsdag 8 december! Een perfecte mix van Salsa en Bachata op deze prachtige locatie in De Pijp. Dans met vrienden (of vreemden) en geniet van een drankje. \n\nGratis entree!"
+    "en": "Another Latin Night on Tuesday, December 8! A perfect mix of Salsa & Bachata in this beautiful location in De Pijp. Dance your dances, catch up with friends and enjoy some drinks.\n\nFree Entrance!",
+    "nl": "Onze Latin Night op dinsdag 8 december! Een perfecte mix van Salsa en Bachata op deze prachtige locatie in De Pijp. Dans met vrienden (of vreemden) en geniet van een drankje.\n\nGratis entree!"
   },
   "image": "loop-couple.jpg",
+  "video": "loop-couple.mp4",
   "badge": {
     "en": "",
     "nl": ""
@@ -28,6 +29,5 @@
     "en": "More info",
     "nl": "Meer info"
   },
-  "link": "events#socials",
-  "video": "loop-couple.mp4"
+  "link": "events#socials"
 }

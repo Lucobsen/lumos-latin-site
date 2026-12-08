@@ -68,7 +68,7 @@ p { margin: 0 0 .75em; }
   transition: background .15s, border-color .15s;
 }
 .btn:hover { background: var(--yellow-soft); }
-.btn-pink { background: var(--btn); border-color: var(--btn); color: #fff; }
+.btn-pink { background: var(--btn); border-color: var(--btn); color: var(--btn-ink, #fff); }
 .btn-pink:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
 .btn-yellow { background: var(--yellow); border-color: var(--yellow); }
 .btn-yellow:hover { background: #ffd04a; }
@@ -662,7 +662,7 @@ h1, h2 { text-wrap: balance; }
 .site-footer { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
 /* ---------- craft check: heading order, keyboard focus, anchors, touch targets, reduced motion ---------- */
-.site-footer h2.foot-h { font: 600 16px/1.2 var(--head); margin: 0 0 10px; letter-spacing: .02em; }
+.site-footer .foot-h { font: 600 16px/1.2 var(--head); margin: 0 0 10px; letter-spacing: .02em; }
 h2.card-h { font-size: 20px; margin-bottom: .4em; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .btn:focus-visible { outline-offset: 2px; }
@@ -708,8 +708,8 @@ html { accent-color: var(--pink); }
 
 /* ---------- taller header, four menu items, even footer, icons, All events beside its heading ---------- */
 .hdr { min-height: 96px; }
-.logo img { height: 80px; margin: 8px 0; }
-@media (max-width: 960px) { .hdr { min-height: 80px; } .logo img { height: 64px; margin: 8px 0; } }
+.logo img { height: 72px; margin: 6px 0 12px; }
+@media (max-width: 960px) { .hdr { min-height: 80px; } .logo img { height: 58px; margin: 6px 0 10px; } }
 .main-nav { margin-left: 28px; gap: 10px; }
 .foot-grid { grid-template-columns: 1.3fr repeat(5, 1fr); gap: 28px; }
 @media (max-width: 1100px) { .foot-grid { grid-template-columns: repeat(3, 1fr); } .foot-grid > div:first-child { grid-column: 1 / -1; } }
@@ -760,7 +760,8 @@ html { accent-color: var(--pink); }
 @media (max-width: 480px) { .days { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; } .day { padding: 9px 10px; } }
 
 /* footer: the logo column is as short as the link columns; the about line moves to the bottom row */
-.site-footer .logo img { height: 72px; }
+.site-footer .logo img { height: 140px; }
+/* top bar: the logo without its small "Latin Dance School" line (too small to read there), so LUMOS is bigger; the footer keeps the full logo, larger */
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 .hero-note .note-link { display: table; margin-top: 4px; }
 
@@ -821,12 +822,13 @@ html[data-color="Orchid"] { --pink: #9f4ab4; --pink-hover: #8a3e9d; --fade-a: #e
 /* all buttons a little rounder (not pills) */
 :root { --rb: 11px; }
 .btn, .menu-btn, .q-opt, .day, .next-up, .q-back { border-radius: var(--rb); }
-/* the second line of the intro on its own line */
-.hero-sub2 { display: block; margin-top: 8px; font-weight: 600; }
+/* Pauline, 5 Dec 2026: "Can the 'no partner needed…' be right next to the previous phrase? So no white space".
+   It runs on straight after the intro sentence, still bold. */
+.hero-sub2 { display: inline; margin-left: .3em; font-weight: 600; }
 /* Reggaeton straight away, set a little apart from the three level answers */
 .q-opt-reggaeton { border-style: dashed; }
 /* the "Next up" tag in the button colour */
-.next-up i { background: var(--btn); color: #fff; }
+.next-up i { background: var(--btn); color: var(--btn-ink, #fff); }
 /* the €5 card on the left, bigger, it pops out */
 .news-grid { grid-template-columns: 1.5fr 1fr 1fr; }
 .news-card.nc-big .nc-price { aspect-ratio: auto; min-height: 210px; background: radial-gradient(circle at 30% 30%, #fff3c4 0%, #ffe58f 55%, #ffdb6e 100%); }
@@ -969,6 +971,17 @@ html[data-qbg="Yellow"] .q-card .extra, html[data-qbg="Yellow"] .q-card .chips-o
    The curtain in photos/kristina.jpg measures #cd79e7 to #d476e6 on the left (violet side), #bb83c9 on the right.
    Same violet (hue 286), deep enough for white text: #9835b6 = 5.97:1, hover #842e9e = 7.33:1. */
 html[data-btn="Purple"] { --btn: #9835b6; --btn-hover: #842e9e; }
+/* Pauline, 5 Dec 2026: preview option 10, yellow with black text ("I want to stick to colors yellow, orange, black, white").
+   Black on #ffdb6e = 14:1. A darker yellow edge keeps the button visible on the soft yellow sections. */
+html[data-btn="Yellow"] { --btn: #ffdb6e; --btn-hover: #ffd04a; --btn-ink: #141414; }
+html[data-btn="Yellow"] .btn-pink { border-color: #e8b730; }
+html[data-btn="Yellow"] .btn-pink:hover { border-color: #d9a520; }
+/* Pauline, 5 Dec 2026, on the heading highlight: "Also the same orange color". The highlight follows the yellow buttons;
+   the small labels that used pink become black, because yellow text cannot be read on white. */
+html[data-color="Yellow"] { --pink: #141414; --pink-hover: #000; --fade-a: #ffd04a; --fade-m: #ffdb6e; --fade-b: #ffeaa8; --swish: #ffdb6e; }
+/* Pauline, 5 Dec 2026 (desktop): "Can this button be white?" The "Book a class" button in the yellow top bar. */
+.btn-pink.hdr-cta { background: #fff; border-color: #fff; color: var(--ink); }
+.btn-pink.hdr-cta:hover { background: #fffaea; border-color: var(--ink); }
 
 /* ---------- The hero ---------- */
 video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -1009,9 +1022,9 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; }
   /* the intro text is centred under the dances line */
   .hero-sub { max-width: 34em; margin: 0 auto; }
   /* "Next up" as a button for the try-outs, a bit lower */
-  .next-up { display: flex; width: min(100%, 360px); margin: 18px auto 0; padding: 12px 14px; gap: 10px; text-align: left; background: var(--btn); border-color: var(--btn); color: #fff; font-size: 15px; box-shadow: 0 8px 20px rgba(69,102,238,.25); }
+  .next-up { display: flex; width: min(100%, 360px); margin: 18px auto 0; padding: 12px 14px; gap: 10px; text-align: left; background: var(--btn); border-color: var(--btn); color: var(--btn-ink, #fff); font-size: 15px; box-shadow: 0 8px 20px rgba(69,102,238,.25); }
   .next-up span { flex: 1; }
-  .next-up::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid #fff; border-top: 2px solid #fff; transform: rotate(45deg); margin-right: 4px; }
+  .next-up::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); margin-right: 4px; }
   .next-up i { background: #fff; color: var(--ink); }
   .next-up:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
   /* the questions further down */
@@ -1097,3 +1110,74 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ck button[data-ck="yes"]:hover { background: #ffd04a; border-color: #d9a520; }
 .ck button:focus-visible { outline: 2px solid #1f1d1a; outline-offset: 2px; }
 main[tabindex="-1"]:focus { outline: none; } /* focus lands here after the cookie choice; no frame around the page */
+
+/* Amin, 21 Nov 2026: "im not happy with button colours + next up colour". The buttons read --btn, --btn-hover and
+   --btn-ink (text, white by default). "Next up" keeps its design exactly; only the colour of its label ("NEXT UP") can
+   change: data-nu="Same" (the default) leaves it as it is, any other data-nu takes --nu-tag and --nu-tag-ink.
+   In the preview, assets/colour-picker.js sets these. */
+html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); color: var(--nu-tag-ink); }
+/* Amin, 21 Nov 2026: "why does it now go to two lines? And only PM goes to the next line". Date and time stay together;
+   on phones they sit on their own line under the event name. */
+.nu-when { white-space: nowrap; }
+@media (max-width: 960px) { .next-up .nu-sep { display: none; } .next-up .nu-when { display: block; font-size: 14px; } }
+
+/* Preview only: the colour picker, small numbers fixed at the bottom left (Amin, 21 Nov 2026) */
+.cpick { position: fixed; left: 12px; bottom: 12px; z-index: 8100; display: grid; gap: 6px; padding: 8px 10px;
+  background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.14);
+  font: 600 11px/1 var(--body); color: var(--muted); }
+.cpick-row span { display: block; margin: 0 0 4px 2px; letter-spacing: .04em; text-transform: uppercase; font-size: 10px; }
+.cpick-row div { display: flex; align-items: center; gap: 3px; }
+.cpick-row div input { margin-left: 5px; }
+@media (max-width: 640px) {
+  .cpick { left: 8px; padding: 7px 8px; }
+  .cpick-row div { gap: 2px; }
+  .cpick button { width: 19px !important; height: 20px !important; font-size: 10px !important; }
+  .cpick input { width: 64px !important; height: 20px !important; }
+}
+/* Amin, 21 Nov 2026: a box for typing a colour code; it shows the code of the number picked, dark when a typed code is in use */
+.cpick input { width: 74px; height: 22px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; background: #fff;
+  font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--ink); text-transform: lowercase; }
+.cpick input:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+.cpick input.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cpick input.bad { border-color: #c0392b; background: #fdecea; }
+.cpick button { width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: #fff;
+  font: 600 11px/1 var(--body); color: var(--ink); cursor: pointer; }
+.cpick button:hover { border-color: var(--ink); }
+.cpick button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.has-cpick .ck { bottom: 110px; }
+@media (max-width: 640px) { .has-cpick .ck, .has-cpick .wa-chat { bottom: 118px; } }
+
+/* WhatsApp chat window (Amin, 21 Nov 2026, option A): the green button opens a small window; the visitor types a message
+   and "Send" opens WhatsApp with it already written. Without JavaScript the button still goes straight to WhatsApp. */
+.wa-chat { position: fixed; right: 16px; bottom: 80px; z-index: 8002; width: 320px; max-width: calc(100% - 32px);
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.18);
+  overflow: hidden; font: 15px/1.4 var(--body); color: var(--ink); }
+.wa-chat[hidden] { display: none; }
+.wa-float--up ~ .wa-chat { bottom: 130px; }
+.wa-chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #e7f8ee; border-bottom: 1px solid #cdeedb; }
+.wa-chat-head img { width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: #fff; }
+.wa-chat-head b { display: block; font-size: 15px; }
+.wa-chat-head small { display: block; font-size: 12.5px; color: var(--muted); }
+.wa-chat-x { margin-left: auto; width: 30px; height: 30px; border: 0; border-radius: 6px; background: transparent; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+.wa-chat-x:hover { background: rgba(255,255,255,.7); color: var(--ink); }
+.wa-chat-body { padding: 14px; background: #fffaea; }
+.wa-chat-msg { margin: 0; padding: 10px 12px; max-width: 88%; background: #fff; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.wa-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+.wa-chat-form textarea { flex: 1; min-height: 42px; max-height: 120px; resize: none; padding: 10px 12px; border: 1px solid #d8d4cf; border-radius: 8px; font: 15px/1.35 var(--body); }
+.wa-chat-form textarea:focus { outline: 2px solid #117a43; outline-offset: 0; border-color: transparent; }
+.wa-chat-form button { flex-shrink: 0; padding: 0 14px; border: 0; border-radius: 8px; background: #117a43; color: #fff; font: 700 14px/1 var(--body); cursor: pointer; }
+.wa-chat-form button:hover { background: #0e6638; }
+@media (max-width: 640px) { .wa-chat { left: 16px; right: 16px; width: auto; max-width: none; } }
+
+/* SEO headings: the search words are part of the H1, in a smaller line, so the big word or slogan looks the same */
+.hero-text h1 .h1-eyebrow { display: block; white-space: normal; font: 600 15px/1.3 var(--body); letter-spacing: .04em; margin: 0 0 10px; }
+.h1-more { display: block; font: 500 17px/1.35 var(--body); color: var(--muted); letter-spacing: 0; margin-top: 6px; }
+/* the weekly classes as plain text on the schedule page */
+.week-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 16px; }
+/* footer on tablets and phones (Amin, 6 Dec 2026): the logo sits in the middle on its own row; on phones
+   "Follow us" spans both columns with its three links side by side, so no column stands alone */
+@media (max-width: 1100px) { .foot-grid > div:first-child .logo { display: flex; justify-content: center; } }
+@media (max-width: 560px) {
+  .foot-grid > div:last-child { grid-column: 1 / -1; }
+  .foot-grid > div:last-child ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+}

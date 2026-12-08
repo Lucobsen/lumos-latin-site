@@ -3,13 +3,17 @@
     "en": "Prices of dance classes in Amsterdam",
     "nl": "Prijzen van danslessen in Amsterdam"
   },
+  "meta_description": {
+    "en": "Prices of salsa, bachata and reggaeton classes in Amsterdam: try-outs, punch cards and memberships. Start with a try-out.",
+    "nl": "Prijzen van salsa-, bachata- en reggaetonlessen in Amsterdam: proeflessen, strippenkaarten en lidmaatschappen. Begin met een proefles."
+  },
   "intro": {
     "en": "Start with a try-out. Then choose how you keep dancing.",
     "nl": "Begin met een proefles. Daarna kies je hoe je verder danst."
   },
   "note": {
-    "en": "<b>Course or punch card?</b> With the course you dance 6 weeks in the same group. With a punch card you pick your own day. Single class (drop-in): €17. You can join a running Beginners or Improvers course up to week 3.",
-    "nl": "<b>Cursus of strippenkaart?</b> Met de cursus dans je 6 weken in dezelfde groep. Met een strippenkaart kies je zelf je dag. Losse les (drop-in): €17. Instromen in een lopende Beginners- of Improverscursus kan tot en met week 3."
+    "en": "<b>Course or drop-in?</b> Beginners dance a 6-week course in the same group. Improvers and Intermediate are drop-in classes: you pick your own day with a punch card, a membership or a single class (€17). You can join a running Beginners course up to week 3.",
+    "nl": "<b>Cursus of drop-in?</b> Beginners dansen een cursus van 6 weken in dezelfde groep. Improvers en Intermediate zijn drop-in lessen: je kiest zelf je dag, met een strippenkaart, een lidmaatschap of een losse les (€17). Instromen in een lopende Beginnerscursus kan tot en met week 3."
   },
   "table_headings": {
     "classes_a_week": {
@@ -124,8 +128,8 @@
           "nl": "+ €17 per les"
         },
         "line": {
-          "en": "Start with a €5 try-out (4 to 8 January). You can join a running Beginners course up to week 3 at €17 a class.",
-          "nl": "Begin met een proefles van €5 (4 t/m 8 januari). Instromen in een lopende Beginnerscursus kan tot en met week 3, voor €17 per les."
+          "en": "Start with a €5 try-out (4 to 6 January). You can join a running Beginners course up to week 3 at €17 a class.",
+          "nl": "Begin met een proefles van €5 (4 t/m 6 januari). Instromen in een lopende Beginnerscursus kan tot en met week 3, voor €17 per les."
         },
         "button_label": {
           "en": "See the schedule",
@@ -184,8 +188,8 @@
           "nl": "voor 6 weken"
         },
         "line": {
-          "en": "A fixed group for 6 weeks, salsa or bachata, every level. Discount if you book during your try-out.",
-          "nl": "Een vaste groep, 6 weken lang, salsa of bachata, elk niveau. Korting als je boekt tijdens je proefles."
+          "en": "A fixed beginners group for 6 weeks, salsa or bachata. Discount if you book during your try-out.",
+          "nl": "Een vaste beginnersgroep, 6 weken lang, salsa of bachata. Korting als je boekt tijdens je proefles."
         },
         "button_label": {
           "en": "See the courses",
@@ -387,5 +391,9 @@
         ]
       }
     ]
+  },
+  "h1_more": {
+    "en": "for salsa, bachata and reggaeton classes in Amsterdam",
+    "nl": "van salsa-, bachata- en reggaetonlessen in Amsterdam"
   }
 }

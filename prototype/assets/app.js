@@ -102,30 +102,37 @@
       var page = new URL(location.href);
       page.searchParams.delete("filter");
       brows.forEach(function (r) {
-        var key = bpick[r.dataset.param] || "all";
-        var ids = "";
+        var keys = bpick[r.dataset.param] || ["all"]; /* a link can pick two in one row: ?filter=improvers&filter=intermediate */
+        var ids = [];
         r.querySelectorAll(".chip").forEach(function (c) {
-          var on = c.dataset.filter === key;
+          var on = keys.indexOf(c.dataset.filter) > -1;
           c.classList.toggle("on", on);
           c.setAttribute("aria-pressed", on);
-          if (on) ids = c.dataset.ids;
+          if (on && c.dataset.ids) ids.push(c.dataset.ids);
         });
-        u.searchParams.set(r.dataset.param, ids);
-        if (key !== "all") page.searchParams.append("filter", key);
+        u.searchParams.set(r.dataset.param, ids.join(","));
+        keys.forEach(function (k) { if (k !== "all") page.searchParams.append("filter", k); });
       });
       if (u.href !== bframe.src) bframe.src = u.href;
-      history.replaceState(null, "", page.pathname + page.search);
+      history.replaceState(null, "", page.pathname + page.search + page.hash);
     };
     brows.forEach(function (r) {
       r.addEventListener("click", function (e) {
         var c = e.target.closest(".chip");
         if (!c) return;
-        bpick[r.dataset.param] = c.dataset.filter;
+        bpick[r.dataset.param] = [c.dataset.filter];
         bapply();
       });
     });
     new URLSearchParams(location.search).getAll("filter").forEach(function (f) {
-      brows.forEach(function (r) { if (r.querySelector('[data-filter="' + f + '"]')) bpick[r.dataset.param] = f; });
+      if (f === "all") return; /* a row with no pick already means all */
+      brows.forEach(function (r) {
+        var has = Array.prototype.some.call(r.querySelectorAll(".chip"), function (c) { return c.dataset.filter === f; });
+        if (!has) return;
+        var cur = bpick[r.dataset.param] || [];
+        if (cur.indexOf(f) < 0) cur.push(f);
+        bpick[r.dataset.param] = cur;
+      });
     });
     bapply();
   }
@@ -151,7 +158,7 @@
     var lvl = c.level ? D.levels[c.level] : L.no_levels;
     var yi = youIf && c["yi_" + lang] ? '<span class="yi">' + h(c["yi_" + lang]) + "</span>" : "";
     var studio = D.studios[c.studio] + ", " + D.addrs[c.studio] + " (" + areaOf(c.studio) + ")";
-    var after = c.dance === "reggaeton" ? L.then_drop : L.then_course;
+    var after = c.dance === "reggaeton" || c.level > 1 ? L.then_drop : L.then_course;
     return '<li id="c-' + c.id + '"><div class="when"><small>' + h(L.try_word) + "</small>" + h(c["try_day_" + lang]) + "<span>" + h(c.try_time) + "</span></div>" +
       '<div class="what"><b>' + h(name) + " · " + h(lvl) + "</b>" + yi + "<span>" + h(studio) + " · " + h(teachers(c)) + "</span>" +
       '<span class="course">' + h(after) + ": " + h(c["course_" + lang]) + "</span>" + (c.level > 1 ? '<span class="course">' + h(L.per_class) + "</span>" : "") + "</div>" +
@@ -168,7 +175,7 @@
     var name = c.dance === "reggaeton" ? "Reggaeton drop-in" : c.dance.charAt(0).toUpperCase() + c.dance.slice(1) + " " + c.level;
     var lvl = c.level ? D.levels[c.level] : L.no_levels;
     var yi = youIf && c["yi_" + lang] ? '<p class="yi">' + h(c["yi_" + lang]) + "</p>" : "";
-    var after = c.dance === "reggaeton" ? L.then_drop : L.then_course;
+    var after = c.dance === "reggaeton" || c.level > 1 ? L.then_drop : L.then_course;
     return '<div class="day-detail" data-detail="' + i + '"' + (i === 0 ? "" : " hidden") + ">" +
       '<p class="dd-name"><b>' + h(name) + " · " + h(lvl) + "</b> · " + h(c["try_day_" + lang]) + ", " + h(c.try_time) + "</p>" + yi +
       '<p class="dd-where">' + ICON_PIN + h(D.studios[c.studio]) + ", " + h(D.addrs[c.studio]) + "</p>" +
@@ -736,5 +743,29 @@
       b.setAttribute("data-alt", t);
       b.setAttribute("aria-expanded", open ? "true" : "false");
     });
+  });
+})();
+
+/* WhatsApp chat window (Amin, 21 Nov 2026, option A): the green button opens a small window instead of leaving the site;
+   "Send" opens WhatsApp with the typed message already written (wa.me/?text=). Esc or the cross closes it. */
+(function () {
+  var btn = document.querySelector('.wa-float'), box = document.getElementById('wa-chat');
+  if (!btn || !box) return;
+  var ta = box.querySelector('textarea');
+  function open(on) {
+    box.hidden = !on;
+    btn.setAttribute('aria-expanded', on);
+    if (on) ta.focus(); else btn.focus();
+  }
+  btn.addEventListener('click', function (e) { e.preventDefault(); open(box.hidden); });
+  box.querySelector('.wa-chat-x').addEventListener('click', function () { open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) open(false); });
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.querySelector('form').requestSubmit(); } });
+  box.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = ta.value.trim();
+    window.open(box.getAttribute('data-wa') + (msg ? '?text=' + encodeURIComponent(msg) : ''), '_blank', 'noopener');
+    ta.value = '';
+    open(false);
   });
 })();

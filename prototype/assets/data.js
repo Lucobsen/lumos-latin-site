@@ -39,8 +39,8 @@ window.LUMOS = {
    ],
    "try_nl": "Ma 26 okt, 19:00–19:55",
    "try_en": "Mon 26 Oct, 19:00–19:55",
-   "course_nl": "maandag 19:00–20:00, 2 nov t/m 7 dec",
-   "course_en": "Monday 19:00–20:00, 2 Nov to 7 Dec",
+   "course_nl": "maandag 19:00–20:00, 11 jan t/m 15 feb",
+   "course_en": "Monday 19:00–20:00, 11 Jan to 15 Feb",
    "book": "",
    "try_day_nl": "elke maandag",
    "try_day_en": "every Monday",
@@ -68,8 +68,8 @@ window.LUMOS = {
    ],
    "try_nl": "Ma 26 okt, 20:05–21:00",
    "try_en": "Mon 26 Oct, 20:05–21:00",
-   "course_nl": "maandag 20:10–21:10, 2 nov t/m 7 dec",
-   "course_en": "Monday 20:10–21:10, 2 Nov to 7 Dec",
+   "course_nl": "elke maandag, 20:10–21:10",
+   "course_en": "every Monday, 20:10–21:10",
    "book": "",
    "try_day_nl": "elke maandag",
    "try_day_en": "every Monday",
@@ -97,8 +97,8 @@ window.LUMOS = {
    ],
    "try_nl": "Ma 26 okt, 21:05–22:00",
    "try_en": "Mon 26 Oct, 21:05–22:00",
-   "course_nl": "maandag 21:15–22:15, 2 nov t/m 7 dec",
-   "course_en": "Monday 21:15–22:15, 2 Nov to 7 Dec",
+   "course_nl": "elke maandag, 21:15–22:15",
+   "course_en": "every Monday, 21:15–22:15",
    "book": "",
    "try_day_nl": "elke maandag",
    "try_day_en": "every Monday",
@@ -126,8 +126,8 @@ window.LUMOS = {
    ],
    "try_nl": "Di 3 nov, 19:00–19:55",
    "try_en": "Tue 3 Nov, 19:00–19:55",
-   "course_nl": "dinsdag 19:00–20:00, 3 nov t/m 8 dec",
-   "course_en": "Tuesday 19:00–20:00, 3 Nov to 8 Dec",
+   "course_nl": "dinsdag 19:00–20:00, 12 jan t/m 16 feb",
+   "course_en": "Tuesday 19:00–20:00, 12 Jan to 16 Feb",
    "book": "",
    "try_day_nl": "elke dinsdag",
    "try_day_en": "every Tuesday",
@@ -155,8 +155,8 @@ window.LUMOS = {
    ],
    "try_nl": "Di 27 okt, 19:00–19:55",
    "try_en": "Tue 27 Oct, 19:00–19:55",
-   "course_nl": "dinsdag 19:00–20:00, 3 nov t/m 8 dec",
-   "course_en": "Tuesday 19:00–20:00, 3 Nov to 8 Dec",
+   "course_nl": "elke dinsdag, 19:00–20:00",
+   "course_en": "every Tuesday, 19:00–20:00",
    "book": "",
    "try_day_nl": "elke dinsdag",
    "try_day_en": "every Tuesday",
@@ -184,8 +184,8 @@ window.LUMOS = {
    ],
    "try_nl": "Di 3 nov, 20:10–21:05",
    "try_en": "Tue 3 Nov, 20:10–21:05",
-   "course_nl": "dinsdag 20:10–21:10, 3 nov t/m 8 dec",
-   "course_en": "Tuesday 20:10–21:10, 3 Nov to 8 Dec",
+   "course_nl": "dinsdag 20:10–21:10, 12 jan t/m 16 feb",
+   "course_en": "Tuesday 20:10–21:10, 12 Jan to 16 Feb",
    "book": "",
    "try_day_nl": "elke dinsdag",
    "try_day_en": "every Tuesday",
@@ -241,8 +241,8 @@ window.LUMOS = {
    ],
    "try_nl": "Wo 28 okt, 20:05–21:00",
    "try_en": "Wed 28 Oct, 20:05–21:00",
-   "course_nl": "woensdag 20:10–21:10, 4 nov t/m 9 dec",
-   "course_en": "Wednesday 20:10–21:10, 4 Nov to 9 Dec",
+   "course_nl": "elke woensdag, 20:10–21:10",
+   "course_en": "every Wednesday, 20:10–21:10",
    "book": "",
    "try_day_nl": "elke woensdag",
    "try_day_en": "every Wednesday",
@@ -270,8 +270,8 @@ window.LUMOS = {
    ],
    "try_nl": "Wo 28 okt, 21:05–22:00",
    "try_en": "Wed 28 Oct, 21:05–22:00",
-   "course_nl": "woensdag 21:15–22:15, 4 nov t/m 9 dec",
-   "course_en": "Wednesday 21:15–22:15, 4 Nov to 9 Dec",
+   "course_nl": "elke woensdag, 21:15–22:15",
+   "course_en": "every Wednesday, 21:15–22:15",
    "book": "",
    "try_day_nl": "elke woensdag",
    "try_day_en": "every Wednesday",
@@ -359,12 +359,12 @@ window.LUMOS = {
   "answers": {
    "beginner-salsa": {
     "eyebrow": "Hier begin je",
-    "title": "Salsa 1 · Beginners · proefles €5 van 4 t/m 8 jan",
-    "intro": "Alleen op feestjes gedanst? Dan is dit je niveau. Salsa 1 begint bij de allereerste stap, samen met andere beginners. Je kunt tot en met week 3 instappen in een lopende cursus, of beginnen met een proefles van €5 (4 t/m 8 januari). Kies de avond en studio die je het beste uitkomen.",
+    "title": "Salsa 1 · Beginners · proefles €5 van 4 t/m 6 jan",
+    "intro": "Alleen op feestjes gedanst? Dan is dit je niveau. Salsa 1 begint bij de allereerste stap, samen met andere beginners. Je kunt tot en met week 3 instappen in een lopende cursus, of beginnen met een proefles van €5 (4 t/m 6 januari). Kies de avond en studio die je het beste uitkomen.",
     "ticks": [
      "Geen partner nodig: we wisselen tijdens de les.",
      "Neem gratis een vriend(in) mee.",
-     "Je betaalt €5 voor de proefles, de volgende zijn van 4 t/m 8 januari. Wil je verder, dan volg je de cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles."
+     "Je betaalt €5 voor de proefles, de volgende zijn van 4 t/m 6 januari. Wil je verder, dan volg je de cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles."
     ],
     "tip": "",
     "extras": [],
@@ -380,12 +380,12 @@ window.LUMOS = {
    },
    "beginner-bachata": {
     "eyebrow": "Hier begin je",
-    "title": "Bachata 1 · Beginners · proefles €5 van 4 t/m 8 jan",
-    "intro": "Alleen op feestjes gedanst? Dan is dit je niveau. Bachata 1 is op dinsdag in het Ceintuurtheater en begint bij de allereerste stap, samen met andere beginners. Je kunt tot en met week 3 instappen in een lopende cursus, of beginnen met een proefles van €5 (4 t/m 8 januari). In niveau 1 dans je een evenwichtige stijl, vanaf niveau 2 meer richting Sensual.",
+    "title": "Bachata 1 · Beginners · proefles €5 van 4 t/m 6 jan",
+    "intro": "Alleen op feestjes gedanst? Dan is dit je niveau. Bachata 1 is op dinsdag in het Ceintuurtheater en begint bij de allereerste stap, samen met andere beginners. Je kunt tot en met week 3 instappen in een lopende cursus, of beginnen met een proefles van €5 (4 t/m 6 januari). In niveau 1 dans je een evenwichtige stijl, vanaf niveau 2 meer richting Sensual.",
     "ticks": [
      "Geen partner nodig: we wisselen tijdens de les.",
      "Neem gratis een vriend(in) mee.",
-     "Je betaalt €5 voor de proefles, de volgende zijn van 4 t/m 8 januari. Wil je verder, dan volg je de cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles."
+     "Je betaalt €5 voor de proefles, de volgende zijn van 4 t/m 6 januari. Wil je verder, dan volg je de cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles."
     ],
     "tip": "",
     "extras": [],
@@ -400,7 +400,7 @@ window.LUMOS = {
    },
    "reggaeton": {
     "eyebrow": "Hier begin je",
-    "title": "Reggaeton-drop-in · geen partner · proefles €5 van 4 t/m 8 jan",
+    "title": "Reggaeton-drop-in · geen partner · proefles €5 van 4 t/m 6 jan",
     "intro": "Je danst solo, dus je komt gewoon alleen. Er zijn geen niveaus: je kunt elke week instappen.",
     "ticks": [
      "Geen partner nodig.",
@@ -423,10 +423,10 @@ window.LUMOS = {
     "title": "Salsa 2 · Improvers",
     "intro": "Je kent de basis. Hier leer je inside en outside turns, de copa en de open break.",
     "ticks": [
-     "Proefles €5 (4 t/m 8 januari), daarna de cursus van 6 weken voor €95.",
-     "Of betaal per les: strippenkaart (6 lessen €95) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden."
+     "Proefles €5 (4 t/m 6 januari). Daarna is het drop-in: geen cursus, je boekt per les.",
+     "Betaal per les: strippenkaart (6 lessen €95) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden."
     ],
-    "tip": "Twijfel je? In de proeflesweek, 4 t/m 8 januari, kun je de proeflessen Salsa 1 en 2 allebei volgen, €5 per les.",
+    "tip": "Twijfel je? In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Salsa 1 en 2 allebei volgen, €5 per les.",
     "extras": [],
     "cta": "Boek een les",
     "second": {
@@ -443,11 +443,11 @@ window.LUMOS = {
     "title": "Bachata 2 · Improvers",
     "intro": "Je kent de basis van Bachata. In niveau 2 gaan we meer richting Sensual.",
     "ticks": [
-     "Proefles €5 (4 t/m 8 januari), daarna de cursus van 6 weken voor €95.",
-     "Of betaal per les: strippenkaart (6 lessen €95) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden.",
+     "Proefles €5 (4 t/m 6 januari). Daarna is het drop-in: geen cursus, je boekt per les.",
+     "Betaal per les: strippenkaart (6 lessen €95) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden.",
      "Bachata 2 is ons hoogste Bachataniveau."
     ],
-    "tip": "Twijfel je? In de proeflesweek, 4 t/m 8 januari, kun je de proeflessen Bachata 1 en 2 allebei volgen, €5 per les.",
+    "tip": "Twijfel je? In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Bachata 1 en 2 allebei volgen, €5 per les.",
     "extras": [],
     "cta": "Boek een les",
     "second": {
@@ -463,10 +463,10 @@ window.LUMOS = {
     "title": "Salsa voor wie al danst",
     "intro": "Salsa 3 (Intermediate) is op maandag om 21:15 in De Veemvloer en op woensdag om 21:15 in Latin Flow Studio. Salsa 2 (Improvers) is op maandag in De Veemvloer en op woensdag in Latin Flow Studio. We dansen Salsa LA On1 (cross body).",
     "ticks": [
-     "Geen cursus nodig: vanaf Improvers dans je ook per les.",
+     "Geen cursus nodig: vanaf Improvers is elke les drop-in.",
      "Salsa 3 is ons hoogste Salsaniveau."
     ],
-    "tip": "Twijfel je tussen 2 en 3? In de proeflesweek, 4 t/m 8 januari, kun je ze allebei proberen, €5 per les.",
+    "tip": "Twijfel je tussen 2 en 3? In de proeflesweek, 4 t/m 6 januari, kun je ze allebei proberen, €5 per les.",
     "extras": [
      [
       "Strippenkaart",
@@ -495,7 +495,7 @@ window.LUMOS = {
     "intro": "Bachata 2 Improvers, op dinsdag in De Veemvloer.",
     "ticks": [
      "Bachata 2 is ons hoogste Bachataniveau.",
-     "Volgende proeflessen Bachata 2: 4 t/m 8 januari."
+     "Volgende proeflessen Bachata 2: 4 t/m 6 januari."
     ],
     "tip": "",
     "extras": [
@@ -520,10 +520,10 @@ window.LUMOS = {
    "between-salsa": {
     "eyebrow": "Hier begin je",
     "title": "Salsa 1 of 2? Probeer ze allebei",
-    "intro": "In de proeflesweek, 4 t/m 8 januari, kun je de proeflessen Salsa 1 en Salsa 2 volgen. Volg ze allebei en kijk welke het beste past.",
+    "intro": "In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Salsa 1 en Salsa 2 volgen. Volg ze allebei en kijk welke het beste past.",
     "ticks": [
      "€5 per proefles, dus €10 voor allebei. Neem gratis een vriend(in) mee.",
-     "Daarna kies je wat past: de cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Voor niveau 2 kan het ook per les, met een strippenkaart (6 lessen €95) of lidmaatschap (vanaf €50 per maand)."
+     "Daarna kies je wat past: niveau 1 is een cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Niveau 2 is drop-in: je betaalt per les, met een strippenkaart (6 lessen €95) of lidmaatschap (vanaf €50 per maand)."
     ],
     "tip": "",
     "extras": [],
@@ -542,10 +542,10 @@ window.LUMOS = {
    "between-bachata": {
     "eyebrow": "Hier begin je",
     "title": "Bachata 1 of 2? Probeer ze allebei",
-    "intro": "In de proeflesweek, 4 t/m 8 januari, kun je de proeflessen Bachata 1 en Bachata 2 volgen. Volg ze allebei en kijk welke het beste past.",
+    "intro": "In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Bachata 1 en Bachata 2 volgen. Volg ze allebei en kijk welke het beste past.",
     "ticks": [
      "€5 per proefles, dus €10 voor allebei. Neem gratis een vriend(in) mee.",
-     "Daarna kies je wat past: de cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Voor niveau 2 kan het ook per les, met een strippenkaart (6 lessen €95) of lidmaatschap (vanaf €50 per maand)."
+     "Daarna kies je wat past: niveau 1 is een cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Niveau 2 is drop-in: je betaalt per les, met een strippenkaart (6 lessen €95) of lidmaatschap (vanaf €50 per maand)."
     ],
     "tip": "",
     "extras": [],
@@ -572,7 +572,7 @@ window.LUMOS = {
   "then_course": "Daarna de cursus",
   "then_drop": "Daarna drop-in",
   "pick_note": "",
-  "per_class": "Of per les: strippenkaart of losse les (€17)",
+  "per_class": "Je betaalt per les: strippenkaart, lidmaatschap of losse les (€17)",
   "book_row": "Boek een les",
   "between_link": "",
   "book": "/nl/rooster/",
@@ -648,12 +648,12 @@ window.LUMOS = {
   "answers": {
    "beginner-salsa": {
     "eyebrow": "Start here",
-    "title": "Salsa 1 · Beginners · €5 try-outs 4 to 8 Jan",
-    "intro": "Only danced at parties? Then this is your level. Salsa 1 starts from the very first step, with other beginners. You can join a running course up to week 3, or start with a €5 try-out from 4 to 8 January. Pick the evening and studio that suit you.",
+    "title": "Salsa 1 · Beginners · €5 try-outs 4 to 6 Jan",
+    "intro": "Only danced at parties? Then this is your level. Salsa 1 starts from the very first step, with other beginners. You can join a running course up to week 3, or start with a €5 try-out from 4 to 6 January. Pick the evening and studio that suit you.",
     "ticks": [
      "No partner needed: partners rotate in class.",
      "Bring a friend for free.",
-     "You pay €5 for the try-out, the next ones are 4 to 8 January. If you want to continue, the 6-week course is €95, with a discount if you book during your try-out."
+     "You pay €5 for the try-out, the next ones are 4 to 6 January. If you want to continue, the 6-week course is €95, with a discount if you book during your try-out."
     ],
     "tip": "",
     "extras": [],
@@ -669,12 +669,12 @@ window.LUMOS = {
    },
    "beginner-bachata": {
     "eyebrow": "Start here",
-    "title": "Bachata 1 · Beginners · €5 try-outs 4 to 8 Jan",
-    "intro": "Only danced at parties? Then this is your level. Bachata 1 is on Tuesdays at the Ceintuurtheater and starts from the very first step, with other beginners. You can join a running course up to week 3, or start with a €5 try-out from 4 to 8 January. Level 1 is a balanced style; from level 2 it leans more towards Sensual.",
+    "title": "Bachata 1 · Beginners · €5 try-outs 4 to 6 Jan",
+    "intro": "Only danced at parties? Then this is your level. Bachata 1 is on Tuesdays at the Ceintuurtheater and starts from the very first step, with other beginners. You can join a running course up to week 3, or start with a €5 try-out from 4 to 6 January. Level 1 is a balanced style; from level 2 it leans more towards Sensual.",
     "ticks": [
      "No partner needed: partners rotate in class.",
      "Bring a friend for free.",
-     "You pay €5 for the try-out, the next ones are 4 to 8 January. If you want to continue, the 6-week course is €95, with a discount if you book during your try-out."
+     "You pay €5 for the try-out, the next ones are 4 to 6 January. If you want to continue, the 6-week course is €95, with a discount if you book during your try-out."
     ],
     "tip": "",
     "extras": [],
@@ -689,7 +689,7 @@ window.LUMOS = {
    },
    "reggaeton": {
     "eyebrow": "Start here",
-    "title": "Reggaeton drop-in · no partner · €5 try-outs 4 to 8 Jan",
+    "title": "Reggaeton drop-in · no partner · €5 try-outs 4 to 6 Jan",
     "intro": "You dance solo, so just come on your own. There are no levels, so you can join any week.",
     "ticks": [
      "No partner needed.",
@@ -712,10 +712,10 @@ window.LUMOS = {
     "title": "Salsa 2 · Improvers",
     "intro": "You know the basics. Here you learn inside and outside turns, the copa and the open break.",
     "ticks": [
-     "€5 try-out (4 to 8 January), then the 6-week course for €95.",
-     "Or pay per class: punch card (6 classes €95) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan."
+     "€5 try-out (4 to 6 January). After that it is drop-in: no course, you book per class.",
+     "Pay per class: punch card (6 classes €95) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan."
     ],
-    "tip": "Not sure? In the try-out week, 4 to 8 January, you can do the Salsa 1 and 2 try-outs, €5 each.",
+    "tip": "Not sure? In the try-out week, 4 to 6 January, you can do the Salsa 1 and 2 try-outs, €5 each.",
     "extras": [],
     "cta": "Book a class",
     "second": {
@@ -732,11 +732,11 @@ window.LUMOS = {
     "title": "Bachata 2 · Improvers",
     "intro": "You know the Bachata basics. Level 2 leans more towards Sensual.",
     "ticks": [
-     "€5 try-out (4 to 8 January), then the 6-week course for €95.",
-     "Or pay per class: punch card (6 classes €95) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan.",
+     "€5 try-out (4 to 6 January). After that it is drop-in: no course, you book per class.",
+     "Pay per class: punch card (6 classes €95) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan.",
      "Bachata 2 is our highest Bachata level."
     ],
-    "tip": "Not sure? In the try-out week, 4 to 8 January, you can do the Bachata 1 and 2 try-outs, €5 each.",
+    "tip": "Not sure? In the try-out week, 4 to 6 January, you can do the Bachata 1 and 2 try-outs, €5 each.",
     "extras": [],
     "cta": "Book a class",
     "second": {
@@ -752,10 +752,10 @@ window.LUMOS = {
     "title": "Salsa for people who already dance",
     "intro": "Salsa 3 (Intermediate) is on Mondays at 21:15 at De Veemvloer and Wednesdays at 21:15 at Latin Flow Studio. Salsa 2 (Improvers) is on Mondays at De Veemvloer and Wednesdays at Latin Flow Studio. We dance Salsa LA On1 (cross body).",
     "ticks": [
-     "No course needed: from Improvers up you can also dance per class.",
+     "No course needed: from Improvers up, every class is drop-in.",
      "Salsa 3 is our highest Salsa level."
     ],
-    "tip": "Torn between 2 and 3? In the try-out week, 4 to 8 January, you can try both, €5 each.",
+    "tip": "Torn between 2 and 3? In the try-out week, 4 to 6 January, you can try both, €5 each.",
     "extras": [
      [
       "Punch card",
@@ -784,7 +784,7 @@ window.LUMOS = {
     "intro": "Bachata 2 Improvers, on Tuesday at De Veemvloer.",
     "ticks": [
      "Bachata 2 is our highest Bachata level.",
-     "Next Bachata 2 try-outs: 4 to 8 January."
+     "Next Bachata 2 try-outs: 4 to 6 January."
     ],
     "tip": "",
     "extras": [
@@ -809,10 +809,10 @@ window.LUMOS = {
    "between-salsa": {
     "eyebrow": "Start here",
     "title": "Salsa 1 or 2? Try both",
-    "intro": "In the try-out week, 4 to 8 January, you can do the Salsa 1 and Salsa 2 try-outs. Do both and see which fits best.",
+    "intro": "In the try-out week, 4 to 6 January, you can do the Salsa 1 and Salsa 2 try-outs. Do both and see which fits best.",
     "ticks": [
      "€5 per try-out, so €10 for both. Bring a friend for free.",
-     "Then pick what fits: the 6-week course for €95, with a discount if you book during your try-out. For level 2 you can also go per class, with a punch card (6 classes €95) or membership (from €50 a month)."
+     "Then pick what fits: level 1 is a 6-week course for €95, with a discount if you book during your try-out. Level 2 is drop-in: you pay per class, with a punch card (6 classes €95) or membership (from €50 a month)."
     ],
     "tip": "",
     "extras": [],
@@ -831,10 +831,10 @@ window.LUMOS = {
    "between-bachata": {
     "eyebrow": "Start here",
     "title": "Bachata 1 or 2? Try both",
-    "intro": "In the try-out week, 4 to 8 January, you can do the Bachata 1 and Bachata 2 try-outs. Do both and see which fits best.",
+    "intro": "In the try-out week, 4 to 6 January, you can do the Bachata 1 and Bachata 2 try-outs. Do both and see which fits best.",
     "ticks": [
      "€5 per try-out, so €10 for both. Bring a friend for free.",
-     "Then pick what fits: the 6-week course for €95, with a discount if you book during your try-out. For level 2 you can also go per class, with a punch card (6 classes €95) or membership (from €50 a month)."
+     "Then pick what fits: level 1 is a 6-week course for €95, with a discount if you book during your try-out. Level 2 is drop-in: you pay per class, with a punch card (6 classes €95) or membership (from €50 a month)."
     ],
     "tip": "",
     "extras": [],
@@ -861,7 +861,7 @@ window.LUMOS = {
   "then_course": "Then the course",
   "then_drop": "Then drop-in",
   "pick_note": "",
-  "per_class": "Or per class: punch card or single class (€17)",
+  "per_class": "Pay per class: punch card, membership or single class (€17)",
   "book_row": "Book a class",
   "between_link": "",
   "book": "/en/schedule/",

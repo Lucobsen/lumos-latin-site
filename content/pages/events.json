@@ -3,6 +3,10 @@
     "en": "Latin dance events in Amsterdam",
     "nl": "Latin dansevenementen in Amsterdam"
   },
+  "meta_description": {
+    "en": "Latin dance events in Amsterdam: Lumos Socials, salsa and bachata workshops and Game Nights. The next one is at the top.",
+    "nl": "Latin dansevenementen in Amsterdam: Lumos Socials, salsa- en bachataworkshops en Game Nights. Het eerstvolgende staat bovenaan."
+  },
   "intro": {
     "en": "Lumos Socials, Workshops and Game Nights. The next one is at the top.",
     "nl": "Socials, Workshops en Game Nights van Lumos. Het eerstvolgende staat bovenaan."
@@ -67,6 +71,10 @@
   "up_next_label": {
     "en": "Our next event",
     "nl": "Ons volgende evenement"
+  },
+  "h1_more": {
+    "en": "for Latin dancers in Amsterdam",
+    "nl": "voor Latin dansers in Amsterdam"
   },
   "past_note": {
     "en": "This event has already taken place.",

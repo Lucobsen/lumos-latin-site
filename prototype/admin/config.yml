@@ -1925,6 +1925,11 @@ collections:
       label: Drop in line
       widget: object
       fields: *english_dutch
+    - name: drop_in_level_line
+      label: Drop in line, levels 2 and 3
+      hint: 'Shown before the day and time of a level 2 or 3 class, for example "Drop-in: Every Monday, 20:10–21:10".'
+      widget: object
+      fields: *english_dutch
     - name: levels_title
       label: Levels title
       widget: object
@@ -2897,6 +2902,7 @@ singletons:
     - Lilac
     - Rose
     - Orchid
+    - Yellow
     - Moving
     required: true
   - name: btn_color
@@ -2905,6 +2911,7 @@ singletons:
     options:
     - Pink
     - Purple
+    - Yellow
     required: true
   - name: q_bg
     label: Questions background

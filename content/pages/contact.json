@@ -3,6 +3,10 @@
     "en": "Contact, Latin dance school in Amsterdam",
     "nl": "Contact, Latin dansschool in Amsterdam"
   },
+  "meta_description": {
+    "en": "Contact Lumos Latin, the salsa, bachata and reggaeton school in Amsterdam. Send a WhatsApp, call or email. We're happy to help.",
+    "nl": "Contact met Lumos Latin, de salsa-, bachata- en reggaetonschool in Amsterdam. Stuur een WhatsApp, bel of mail. We helpen je graag."
+  },
   "intro": {
     "en": "Questions? Send a WhatsApp, call or email. We're happy to help.",
     "nl": "Vragen? Stuur een WhatsApp, bel of mail. We helpen je graag."
@@ -26,5 +30,9 @@
   "faq_title": {
     "en": "Frequently asked questions",
     "nl": "Veelgestelde vragen"
+  },
+  "h1_more": {
+    "en": "Lumos Latin dance school in Amsterdam",
+    "nl": "Lumos Latin dansschool in Amsterdam"
   }
 }

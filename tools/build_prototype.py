@@ -6,6 +6,11 @@ Add --switches to show the small switches under the title again, for comparing l
 Add --today YYYY-MM-DD to build as if it were that day (dated items and notices follow it).
 """
 import datetime
+try:
+    from zoneinfo import ZoneInfo
+    AMS = ZoneInfo("Europe/Amsterdam")
+except Exception:  # no time zone data on this machine: event times go out without an offset
+    AMS = None
 import urllib.parse
 import json
 import os
@@ -112,8 +117,9 @@ FOUNDED = S["founded_year"]
 
 # The look: each value goes on the <html> tag of every page; style.css holds the CSS for every option.
 HL_SHAPE = S["hl_shape"]    # A, B or C
-HL_COLOR = S["hl_color"]    # Pink, Purple, Lilac, Rose, Orchid or Moving
-BTN_COLOR = S["btn_color"]  # Pink or Purple
+HL_COLOR = S["hl_color"]    # Pink, Purple, Lilac, Rose, Orchid, Yellow or Moving
+BTN_COLOR = S["btn_color"]  # Pink, Purple or Yellow
+NU_COLOR = S.get("nu_color", "Same")  # "Next up" colour: Same (as the buttons)
 Q_BG = S["q_bg"]            # White or Yellow
 GTM_ID = S["gtm_id"]        # empty drops the Tag Manager snippet
 # Tag Manager (Google Analytics, Google Ads, Meta pixel) loads only after the visitor clicks OK on the small
@@ -141,6 +147,12 @@ GTM_HEAD = ("<!-- Google Tag Manager, only after consent -->\n<script>(function(
             "var m=d.querySelector('main')||d.body;m.setAttribute('tabindex','-1');m.focus({preventScroll:true});});"
             "d.body.insertBefore(b,d.body.firstChild);});})(window,document);</script>") if GTM_ID else ""  # card goes first in <body>, so Tab reaches it first
 GTM_BODY = ""  # the <noscript> Tag Manager frame is gone: without JavaScript nobody can say yes
+# Cloudflare Web Analytics: counts visits and page views without cookies or local storage, so it needs no cookie
+# card and also counts the visitors who click No. Lumos Cloudflare account, site lumoslatin.nl (added 21 Nov 2026).
+# Left out of the hidden vercel.app copy, so test visits are not counted.
+CF_TOKEN = "c73b906ff928407895adc0bf3398ab25"
+CF_HEAD = ("<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+           "data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n") if CF_TOKEN and not HIDDEN else ""
 SHOW_SWITCHES = "--switches" in sys.argv  # True shows the small switches under the title, for picking
 
 # ---------------------------------------------------------------- data
@@ -183,10 +195,15 @@ def try_label(lang, c):
     return f"{T[lang]['days'][d]} {n} {MONTHS[lang][m]}, {t}–{try_end(c)}"
 
 
+def is_drop_in(c):
+    """Reggaeton and every level from 2 up are drop-in classes; only level 1 (Beginners) is a 6-week course."""
+    return c["dance"] == "reggaeton" or c["level"] > 1
+
+
 def course_label(lang, c):
     t = T[lang]
     day_long = t["days_long"][c["day"]]
-    if c["dance"] == "reggaeton":  # drop-in: no course dates
+    if is_drop_in(c):  # drop-in: no course dates
         return f"{t['every']} {day_long}, {c['time']}–{c['end']}"
     (a, am), (b, bm) = COURSE_START[c["day"]], COURSE_END[c["day"]]
     return f"{day_long} {c['time']}–{c['end']}, {a} {MONTHS[lang][am]} {t['date_to']} {b} {MONTHS[lang][bm]}"
@@ -518,7 +535,10 @@ def next_up(lang):
     e = ev[0]
     when = long_date(lang, e["date"])
     when = when[0].upper() + when[1:] + (f", {e['time'].replace('–', ' - ')}" if e["time"] else "")
-    return f'<a class="next-up" href="{url(lang, "events")}#{e["kind"]}"><i>{label}</i><span><b>{tr(e["title"], lang)}</b> · {when}</span></a>'
+    # Amin, 21 Nov 2026: the end time must not drop to a line of its own. The date and time stay together (nu-when);
+    # on phones they get their own line under the title (style.css).
+    return (f'<a class="next-up" href="{url(lang, "events")}#{e["kind"]}"><i>{label}</i><span><b>{tr(e["title"], lang)}</b>'
+            f'<span class="nu-sep"> · </span><span class="nu-when">{when}</span></span></a>')
 
 
 def teaser(v, lang):
@@ -609,7 +629,9 @@ def event_page(lang, e):
 </div></section>"""
     desc = tr(e["text"], lang)[:150]
     title = f"{tr(e['title'], lang)}, {long_date(lang, e['date'])} | Lumos Latin"
-    page(lang, "events", title, desc, body, head=events_ld(lang, [e]), sub=e["slug"])
+    # a past event: no event data for Google (it would still say "scheduled") and not in the sitemap
+    is_past = e["date"] < TODAY
+    page(lang, "events", title, desc, body, head="" if is_past else events_ld(lang, [e]), sub=e["slug"], in_sitemap=not is_past)
 
 
 def events(lang):
@@ -649,8 +671,8 @@ def events(lang):
         d = e["date"]
         short = f"{d.day} {MONTH_SHORT[lang][d.month - 1]}" if nl else f"{MONTH_SHORT[lang][d.month - 1]} {d.day}"
         lead = f'<p class="ev-lead"><b>{p["first_label"]}:</b> {tr(e["title"], lang)}, {short}</p>'
-    body = page_head(T[lang]["nav_events"], intro, extra=lead + f'<div class="ev-nav">{jump}</div>') + "".join(secs)
-    page(lang, "events", f"{P('events', lang)['meta_title']} | Lumos Latin", intro, body, head=events_ld(lang))
+    body = page_head(T[lang]["nav_events"], intro, extra=lead + f'<div class="ev-nav">{jump}</div>', more=h1_more("events", lang)) + "".join(secs)
+    page(lang, "events", f"{P('events', lang)['meta_title']} | Lumos Latin", meta_desc("events", lang, intro), body, head=events_ld(lang))
     for e in shown_events():
         event_page(lang, e)
 
@@ -692,7 +714,7 @@ def header(lang, page, other_href):
     return f"""
 <header class="site-header">
   <div class="wrap hdr">
-    <a class="logo" href="{home_url(lang)}"><img src="/assets/lumos-logo.png" alt="Lumos Latin Dance School" width="331" height="275"></a>
+    <a class="logo" href="{home_url(lang)}"><img src="/assets/lumos-logo-mark.png" alt="Lumos Latin Dance School" width="263" height="233"></a>
     <nav class="main-nav" id="nav" aria-label="Menu">
       <a href="{url(lang, 'salsa')}"{on('salsa')}>Salsa</a>
       <a href="{url(lang, 'bachata')}"{on('bachata')}>Bachata</a>
@@ -721,23 +743,23 @@ def footer(lang, page=None):
       <div>
         <a class="logo" href="{home_url(lang)}"><img src="/assets/lumos-logo.png" alt="Lumos Latin Dance School" width="331" height="275"></a>
       </div>
-      <div><h2 class="foot-h">{t['foot_contact']}</h2><ul>
+      <div><p class="foot-h">{t['foot_contact']}</p><ul>
         <li><a class="ico-link" href="{WA}">{ICONS['whatsapp']}WhatsApp</a></li>
         <li><a class="ico-link" href="{TEL}">{ICONS['phone']}{PHONE}</a></li>
         <li><a class="ico-link" href="mailto:{EMAIL}">{ICONS['mail']}{EMAIL}</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_dances']}</h2><ul>
+      <div><p class="foot-h">{t['foot_dances']}</p><ul>
         <li><a href="{url(lang, 'salsa')}">Salsa</a></li>
         <li><a href="{url(lang, 'bachata')}">Bachata</a></li>
         <li><a href="{url(lang, 'reggaeton')}">Reggaeton</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_classes']}</h2><ul>
+      <div><p class="foot-h">{t['foot_classes']}</p><ul>
         <li><a href="{url(lang, 'schedule')}">{t['nav_schedule']}</a></li>
         <li><a href="{url(lang, 'prices')}">{t['nav_prices']}</a></li>
         <li><a href="{url(lang, 'studios')}">{t['studios_word']}</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_school']}</h2><ul>
+      <div><p class="foot-h">{t['foot_school']}</p><ul>
         <li><a href="{url(lang, 'events')}">{t['nav_events']}</a></li>
         <li><a href="{url(lang, 'teachers')}">{t['nav_teachers']}</a></li>
         <li><a href="{url(lang, 'contact')}">{t['contact_word']}</a></li></ul></div>
-      <div><h2 class="foot-h">{t['foot_follow']}</h2><ul>
+      <div><p class="foot-h">{t['foot_follow']}</p><ul>
         <li><a class="ico-link" href="{IG}">{ICONS['instagram']}Instagram</a></li>
         <li><a class="ico-link" href="{TT}">{ICONS['tiktok']}TikTok</a></li>
         <li><a class="ico-link" href="{FB}">{ICONS['facebook']}Facebook</a></li></ul></div>
@@ -763,6 +785,37 @@ def school_ld():
             "sameAs": [IG, TT, FB]}
 
 
+# Venues of the events that come back, with the full address Google wants in event data (location.address).
+# Addresses from the venues' own sites, 6 Dec 2026: caferestaurantpika.nl (Ceintuur Theater) and
+# mooieboules.nl/amsterdamwest. An event whose "place" text contains a "match" word gets this address; an event with
+# no place at all gets its kind's venue, so a new Social or Game Night needs no address typed in the editing screen.
+# Any other place keeps the split below (venue name, then street), because no checked address exists for it.
+VENUES = [
+    dict(match=("ceintuur", "pika"), kinds=("socials",), name="Ceintuur Theater",
+         street="Ceintuurbaan 282", postcode="1072 GK"),
+    dict(match=("mooie boules",), kinds=("game-nights",), name="Mooie Boules Amsterdam West",
+         street="Danzigerkade 8", postcode="1013 AP"),
+]
+
+
+def event_place_ld(e):
+    """schema.org Place of an event: a known venue gets its full PostalAddress, with only the venue's name in name."""
+    place = (e.get("place") or "").strip()
+    low = place.lower()
+    v = next((v for v in VENUES if any(m in low for m in v["match"])), None) if place else \
+        next((v for v in VENUES if e.get("kind") in v["kinds"]), None)
+    address = {"@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL"}
+    if v:
+        address.update(streetAddress=v["street"], postalCode=v["postcode"])
+        return {"@type": "Place", "name": v["name"], "address": address}
+    # "Café CHEF, Surinameplein 33, Amsterdam": the venue name, then the street (if the content has one)
+    parts = [x.strip() for x in place.split(",")]
+    street = ", ".join(x for x in parts[1:] if x.lower() != "amsterdam")
+    if street:
+        address["streetAddress"] = street
+    return {"@type": "Place", "name": parts[0], "address": address}
+
+
 def events_ld(lang, items=None):
     """Upcoming events with a real date and place (EVENT_ITEMS); past ones are left out. items: just these events."""
     out = []
@@ -771,10 +824,22 @@ def events_ld(lang, items=None):
                 "startDate": e["date"].isoformat(), "description": tr(e["text"], lang),
                 "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                 "eventStatus": "https://schema.org/EventScheduled",
-                "location": {"@type": "Place", "name": e["place"].split(",")[0],
-                             "address": {"@type": "PostalAddress", "streetAddress": e["place"], "addressCountry": "NL"}},
+                "location": event_place_ld(e),
                 "organizer": {"@type": "DanceSchool", "name": "Lumos Latin", "url": SITE + "/"},
                 "url": SITE + event_url(lang, e)}
+        # "21:00–23:00" in the content: start and end with Amsterdam's offset (winter +01:00, summer +02:00)
+        # "24:00" counts as 00:00 (the next day, below); an impossible time such as "25:00" is left out, so a typo in
+        # the editing screen never stops the nightly build. With several times ("20:00–21:00, 21:00–01:00") the last is the end.
+        times = [(int(h) % 24, int(m)) for h, m in _re.findall(r"\b(\d{1,2}):(\d{2})\b", e.get("time") or "")
+                 if int(h) <= 24 and int(m) < 60 and not (int(h) == 24 and int(m))]
+        if times:
+            def at(hm, d=e["date"]):
+                t = datetime.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=AMS)
+                return t.isoformat(timespec="minutes")
+            item["startDate"] = at(times[0])
+            if len(times) > 1:
+                end_day = e["date"] + datetime.timedelta(days=1) if times[-1] <= times[0] else e["date"]  # past midnight
+                item["endDate"] = at(times[-1], end_day)
         if e.get("img"):
             item["image"] = SITE + "/assets/photos/" + e["img"]
         # Google wants price, currency, availability and validFrom in every offer (Search Console, 20 Nov 2026).
@@ -810,7 +875,7 @@ def og_image():
     im.crop((left, 0, left + 1200, 630)).save(dst, "JPEG", quality=85, optimize=True, progressive=True)
 
 
-def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None, head="", sub=None):
+def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None, head="", sub=None, in_sitemap=True):
     """sub: a page of its own under the key's page, e.g. sub="2026-11-03-salsa-bachata-social" under events."""
     other = "en" if lang == "nl" else "nl"
     tail = sub + "/" if sub else ""
@@ -819,17 +884,22 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
     alts = {lang: self_href, other: other_href}
     # answer pages (/start/<answer>/) are thin variants of the home page: canonical to home, not in the sitemap
     canonical = url(lang, "home") if path else self_href
-    if not path:
+    if path:
+        # Google ignores hreflang when the canonical points elsewhere: these pages point to the home pages
+        alts = {lang: canonical, other: url(other, "home")}
+    elif not in_sitemap:
+        pass  # a past event keeps its page for old links, but is not offered to Google any more
+    else:
         SITEMAP.append((self_href, alts))
     og_locale = dict(en="en_GB", nl="nl_NL")
     title, desc = cap(title), cap(desc)
     html = f"""<!doctype html>
-<html lang="{lang}" data-base="{base()}" data-shape="{HL_SHAPE}" data-color="{HL_COLOR}" data-btn="{BTN_COLOR}" data-qbg="{Q_BG}">
+<html lang="{lang}" data-base="{base()}" data-shape="{HL_SHAPE}" data-color="{HL_COLOR}" data-btn="{BTN_COLOR}" data-nu="{NU_COLOR}" data-qbg="{Q_BG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {GTM_HEAD}
-<noscript><style>.news-card .nc-text{{display:block;-webkit-line-clamp:unset;line-clamp:unset}}</style></noscript>
+{CF_HEAD}<noscript><style>.news-card .nc-text{{display:block;-webkit-line-clamp:unset;line-clamp:unset}}</style></noscript>
 {ROBOTS_META}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{canonical}">
@@ -840,7 +910,7 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
 <meta property="og:site_name" content="Lumos Latin">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{SITE}{self_href}">
+<meta property="og:url" content="{SITE}{canonical}">
 <meta property="og:locale" content="{og_locale[lang]}">
 <meta property="og:locale:alternate" content="{og_locale[other]}">
 <meta property="og:image" content="{SITE}{OG_IMAGE}">
@@ -859,7 +929,8 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
 {body}
 </main>
 {footer(lang, nav_page or key)}
-<a class="wa-float{' wa-float--up' if HIDDEN else ''}" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICONS['whatsapp']}</a>
+<a class="wa-float{' wa-float--up' if HIDDEN else ''}" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp" aria-controls="wa-chat" aria-expanded="false">{ICONS['whatsapp']}</a>
+{wa_chat(lang)}
 <script src="/assets/data.js"></script>
 <script src="/assets/app.js"></script>
 {FEEDBACK_JS}</body>
@@ -877,6 +948,18 @@ def page(lang, key, title, desc, body, other_href=None, nav_page=None, path=None
             f.write(html)
 
 
+def wa_chat(lang):
+    """The small WhatsApp window the green button opens (Amin, 21 Nov 2026, option A). app.js opens it and sends the
+    typed text to WhatsApp; the texts are in content/pages/shared.json."""
+    t = P("shared", lang)
+    return (f'<div class="wa-chat" id="wa-chat" role="dialog" aria-label="WhatsApp" data-wa="{WA}" hidden>'
+            f'<div class="wa-chat-head"><img src="/assets/lumos-gem-icon.svg" alt=""><div><b>Lumos Latin</b><small>WhatsApp</small></div>'
+            f'<button type="button" class="wa-chat-x" aria-label="{esc(t["wa_close"])}">&times;</button></div>'
+            f'<div class="wa-chat-body"><p class="wa-chat-msg">{t["wa_hello"]}</p></div>'
+            f'<form class="wa-chat-form"><textarea rows="1" aria-label="{esc(t["wa_placeholder"])}" placeholder="{esc(t["wa_placeholder"])}"></textarea>'
+            f'<button type="submit">{t["wa_send"]}</button></form></div>')
+
+
 # The school's whole home video as one muted loop in a 16:9 tile under the intro text (written here, so it shows without JavaScript).
 # app.js gives it a play button instead when motion is turned off.
 HERO_VIDEO = ('<div class="hero-video"><video class="autoloop" autoplay muted loop playsinline poster="/assets/photos/video-poster.jpg" aria-hidden="true">'
@@ -885,25 +968,46 @@ HERO_VIDEO = ('<div class="hero-video"><video class="autoloop" autoplay muted lo
 # Switches under the first highlighted words (only with --switches): highlight shape and
 # highlight colour. feedback.js moves them under the highlight and changes data-shape and data-color on <html>;
 # style.css reads those attributes. Pages without a highlight drop them.
-FADE_VARY = ('<div class="vary vary-fade" data-vary="hl-shape" data-attr="shape" data-title="Highlight shape">'
-             '<div class="vary-opt" data-label="A"></div><div class="vary-opt" data-label="B"></div><div class="vary-opt" data-label="C"></div></div>'
-             '<div class="vary vary-fade" data-vary="hl-color" data-attr="color" data-title="Highlight colour">'
-             '<div class="vary-opt" data-label="Pink"></div><div class="vary-opt" data-label="Purple"></div>'
-             '<div class="vary-opt" data-label="Lilac"></div><div class="vary-opt" data-label="Rose"></div><div class="vary-opt" data-label="Orchid"></div><div class="vary-opt" data-label="Moving"></div></div>'
-             # Two more switches: button colour and the questions background.
-             # feedback.js sets <html data-btn="Pink|Purple"> and <html data-qbg="White|Yellow">; style.css reads them.
-             '<div class="vary vary-fade" data-vary="btn-color" data-attr="btn" data-title="Button colour">'
-             '<div class="vary-opt" data-label="Pink"></div><div class="vary-opt" data-label="Purple"></div></div>'
-             '<div class="vary vary-fade" data-vary="q-bg" data-attr="qbg" data-title="Questions background">'
-             '<div class="vary-opt" data-label="White"></div><div class="vary-opt" data-label="Yellow"></div></div>')
-FEEDBACK_JS = '<script src="/assets/feedback.js"></script>\n'
+# Amin, 21 Nov 2026: the colour round uses a fixed number bar at the bottom left (assets/colour-picker.js), not switches
+# under the title, so nothing on the page moves. The highlight, question background and button switches are out.
+FADE_VARY = ""
+FEEDBACK_JS = '<script src="/assets/colour-picker.js"></script>\n'
 # Without --switches the boxes and their script are left out; content/settings.json decides the look.
 if not SHOW_SWITCHES:
     FADE_VARY = FEEDBACK_JS = ""
+# Review comments (Amin, 4 Dec 2026, the standard comment box): only on a hidden vercel.app copy, never on the live site.
+# Each comment is saved at once through /api/comments/, which vercel.json passes on to the store of lumos-latin.vercel.app,
+# so `python tools/pull_comments.py` in the main repo pulls them with the others.
+COMMENTS_STORE = "https://lumos-latin.vercel.app/api/comments/"
+if HIDDEN:
+    FEEDBACK_JS = '<script src="/assets/comments.js"></script>\n' + FEEDBACK_JS
 
 
-def page_head(title, intro, crumbs=None, extra=""):
+def short_desc(text, limit=155):
+    """A Google description of at most limit characters: whole sentences if they fit, else cut at a word."""
+    text = " ".join(_re.sub(r"<[^>]+>", " ", text).split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if end > 60:
+        return cut[:end + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:·-– ") + "…"
+
+
+def meta_desc(name, lang, fallback):
+    return P(name, lang).get("meta_description") or fallback
+
+
+def h1_more(name, lang):
+    return P(name, lang).get("h1_more", "")
+
+
+def page_head(title, intro, crumbs=None, extra="", more=""):
     c = f'<div class="crumbs">{crumbs}</div>' if crumbs else ""
+    # "more": the rest of the heading for Google ("Prices" + "for salsa ... in Amsterdam"), on its own smaller line
+    if more:
+        title += f' <span class="h1-more">{more}</span>'
     p = f"<p>{intro}</p>" if intro else ""
     # no intro (teachers page): title only, no line under it, the content starts higher
     cls = "page-head" if intro else "page-head no-line"
@@ -1007,7 +1111,7 @@ def teachers_page(lang):
     who = ", ".join(names[:-1]) + f" {T[lang]['and_']} " + names[-1] if len(names) > 1 else names[0]
     desc = (f"{who} geven salsa, bachata en reggaeton bij Lumos Latin in Amsterdam." if lang == "nl"
             else f"{who} teach salsa, bachata and reggaeton at Lumos Latin in Amsterdam.")
-    page(lang, "teachers", f"{P('teachers', lang)['meta_title']} | Lumos Latin", desc, page_head(title, "") + sec)
+    page(lang, "teachers", f"{P('teachers', lang)['meta_title']} | Lumos Latin", desc, page_head(title, "", more=h1_more("teachers", lang)) + sec)
 
 
 # ---------------------------------------------------------------- home
@@ -1022,7 +1126,7 @@ def home(lang, answer=None):
   {FADE_VARY}
   <div class="wrap hero-in">
     <div class="hero-text">
-      <h1>{p['title']}</h1>
+      <h1>{f'<span class="h1-eyebrow">{p["seo_line"]}</span>' if p.get("seo_line") else ""}{p['title']}</h1>
       <p class="hero-dances">{p['dances_line']}</p>
       <p class="hero-sub">{t['hero_sub']}<span class="hero-sub2">{t['hero_sub2']}</span></p>
       {HERO_VIDEO}
@@ -1066,7 +1170,7 @@ def home(lang, answer=None):
         a = ANSWER_COPY[lang][answer]
         title = f"{a['title']} | Lumos Latin"
         other = "en" if lang == "nl" else "nl"
-        page(lang, "home", title, a["intro"], body, other_href=f"{base()}/{other}/start/{answer}/", nav_page="start",
+        page(lang, "home", title, short_desc(a["intro"]), body, other_href=f"{base()}/{other}/start/{answer}/", nav_page="start",
              path=f"{lang}/start/{answer}/")
     else:
         page(lang, "home", p["meta_title"], p["meta_description"], body, nav_page="home", head=jsonld(school_ld()))
@@ -1088,6 +1192,8 @@ def dance_page(lang, dance):
         st = STUDIOS[c["studio"]]
         if dance == "reggaeton":
             then = dp["drop_in_line"] + f"{c['time']}–{c['end']}"
+        elif is_drop_in(c):  # levels 2 and 3: drop-in on their own day
+            then = dp["drop_in_level_line"] + course_label(lang, c)
         else:  # the course dates on their own line, easier to read
             when, _, dates = course_label(lang, c).rpartition(", ")
             then = dp["course_line"] + when + f"<small>{dates}</small>"
@@ -1130,7 +1236,7 @@ def dance_page(lang, dance):
   <div class="page-actions" style="margin-top:18px"><a class="btn" href="{home_url(lang, chooser())}">{dp['finder_button']}</a></div>
 </div></section>""" + (reggaeton_prices(lang) if dance == "reggaeton" else "") + worries_section(lang, dance) + f"""
 <section class="sec cta-band"><div class="wrap"><h2>{dp['cta_title']}</h2>{actions}</div></section>"""
-    page(lang, dance, f"{p['meta_title']} | Lumos Latin", intro[:150], body)
+    page(lang, dance, f"{p['meta_title']} | Lumos Latin", meta_desc(dance, lang, intro[:150]), body)
 
 
 # ---------------------------------------------------------------- schedule
@@ -1154,7 +1260,15 @@ def schedule(lang):
         f'<button type="button" class="chip on" data-ids="" data-filter="all" aria-pressed="true">{p["filter_all"]}</button>'
         + "".join(f'<button type="button" class="chip" data-ids="{ids}" data-filter="{key}" aria-pressed="false">{name}</button>' for ids, key, name in opts) + '</div>'
         for param, label, opts in bueno_groups)
-    body = page_head(t["nav_schedule"], intro) + f"""
+    # the weekly classes as plain text under the frame, so Google can read them (the frame is Bueno's page)
+    dp = P("dances", lang)
+    rows = "".join(
+        f'<li><b>{t["days_long"][c["day"]].capitalize()} {c["time"]}–{c["end"]}</b> · {class_name(c)}'
+        + (f' ({level_name(lang, c)})' if c["dance"] != "reggaeton" else "")
+        + f' · {STUDIOS[c["studio"]]["name"]}, {area(lang, STUDIOS[c["studio"]])} · {teachers(lang, c)}</li>'
+        for c in CLASSES)
+    week = f'<div class="sec-title"><h2><span class="hl">{dp["classes_title"]}</span></h2></div><ul class="week-list">{rows}</ul>'
+    body = page_head(t["nav_schedule"], intro, more=h1_more("schedule", lang)) + f"""
 <section class="sec sec-tight"><div class="wrap">
   <div class="chips chips-grouped bueno-filters" id="bueno-filters">{bueno_chips}</div>
   <div class="bueno-wrap">
@@ -1162,6 +1276,7 @@ def schedule(lang):
   </div>
   <p class="note-line"><a class="link" href="{bueno_src}" target="_blank" rel="noopener">{p['open_in_bueno']}</a></p>
 </div></section>
+<section class="sec sec-soft"><div class="wrap">{week}</div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.2/iframeResizer.min.js"></script>
 <script>
 /* When a class is opened inside the frame, Bueno asks the page to scroll to the frame. Two fixes here:
@@ -1173,7 +1288,7 @@ if(window.iFrameResize){{iFrameResize({{log:false,heightCalculationMethod:'lowes
   var hh=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0;
   window.scrollTo({{top:f.getBoundingClientRect().top+window.scrollY-hh-12,behavior:'smooth'}});return false;}}}},'#bueno-schedule');}}
 </script>"""
-    page(lang, "schedule", f"{P('schedule', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "schedule", f"{P('schedule', lang)['meta_title']} | Lumos Latin", meta_desc("schedule", lang, intro), body)
 
 
 # ---------------------------------------------------------------- prices questionnaire
@@ -1293,7 +1408,7 @@ def prices(lang):
              "".join(f"<tr><th>{r['name']}</th><td data-label='{th[1]}'>{r['classes_a_week']}</td><td data-label='{th[2]}'>{start_price(lang, r['monthly'], r.get('monthly_link'), p['members_start'])}</td><td data-label='{th[3]}'>{start_price(lang, r['six_months'], r.get('six_months_link'), p['members_start'])}</td><td data-label='{th[4]}'>{r.get('per_class', '').replace(' · ', '<br>')}</td><td data-label='{th[5]}'>{r['social_perk']}</td></tr>" for r in pr["memberships"]) +
              "</tbody></table></div>")
     intro = p["intro"]
-    body = page_head(T[lang]["nav_prices"], intro) + price_quiz(lang) + f"""
+    body = page_head(T[lang]["nav_prices"], intro, more=h1_more("prices", lang)) + price_quiz(lang) + f"""
 <section class="sec"><div class="wrap">
   <div class="grid g4 price-ladder" style="padding-top:12px">{''.join(html)}</div>
   <p class="note-line">{p['note']}</p>
@@ -1302,7 +1417,7 @@ def prices(lang):
   <div class="sec-title"><h2><span class="hl">{p['members_title']}</span></h2><p>{p['members_sub']}</p></div>
   {table}
 </div></section>"""
-    page(lang, "prices", f"{P('prices', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "prices", f"{P('prices', lang)['meta_title']} | Lumos Latin", meta_desc("prices", lang, intro), body)
 
 
 # ---------------------------------------------------------------- studios
@@ -1357,13 +1472,13 @@ def studios(lang):
   <a class="btn btn-sm" href="{maps}" target="_blank" rel="noopener">{p['directions_button']}</a></div>
 </details>""")
     intro = p["intro"]
-    body = page_head(t["studios_word"], intro) + f"""
+    body = page_head(t["studios_word"], intro, more=h1_more("studios", lang)) + f"""
 <section class="sec"><div class="wrap">
   <div class="studio-page studio-page--maps" id="classes">
     <div class="studio-folds">{''.join(blocks)}</div>
   </div>
 </div></section>"""
-    page(lang, "studios", f"{P('studios', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "studios", f"{P('studios', lang)['meta_title']} | Lumos Latin", meta_desc("studios", lang, intro), body)
 
 
 # ---------------------------------------------------------------- contact
@@ -1377,7 +1492,7 @@ def contact(lang):
                      for h, href, v, n in cards)
     f_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items(lang))
     title = T[lang]["contact_word"]
-    body = page_head(title, intro) + f"""
+    body = page_head(title, intro, more=h1_more("contact", lang)) + f"""
 <section class="sec"><div class="wrap">
   <div class="grid g3">{c_html}</div>
 </div></section>
@@ -1385,7 +1500,7 @@ def contact(lang):
   <div class="sec-title"><h2><span class="hl">{p['faq_title']}</span></h2></div>
   <div class="faq">{f_html}</div>
 </div></section>"""
-    page(lang, "contact", f"{P('contact', lang)['meta_title']} | Lumos Latin", intro, body)
+    page(lang, "contact", f"{P('contact', lang)['meta_title']} | Lumos Latin", meta_desc("contact", lang, intro), body)
 
 
 # ---------------------------------------------------------------- privacy
@@ -1414,7 +1529,7 @@ def privacy(lang):
         secs.append(f'<section class="policy-sec">{h}{t}{ul}{n}</section>')
     body = page_head(p["title"], p["intro"]) + f"""
 <section class="sec"><div class="wrap policy" style="max-width:820px">{"".join(secs)}</div></section>"""
-    page(lang, "privacy", f"{p['title']} | Lumos Latin", p["intro"], body)
+    page(lang, "privacy", f"{p['title']} | Lumos Latin", meta_desc("privacy", lang, p["intro"]), body)
 
 
 def root_files():
@@ -1464,6 +1579,7 @@ def root_files():
     vercel = {"cleanUrls": False, "trailingSlash": True, "redirects": redirects}
     if HIDDEN:
         vercel["headers"] = [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}]}]
+        vercel["rewrites"] = [{"source": "/api/comments/", "destination": COMMENTS_STORE}]
     with open(os.path.join(ROOT, "vercel.json"), "w", encoding="utf-8") as f:
         json.dump(vercel, f, indent=2)
         f.write("\n")

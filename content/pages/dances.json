@@ -100,5 +100,9 @@
   "cta_title": {
     "en": "Ready to start?",
     "nl": "Klaar om te beginnen?"
+  },
+  "drop_in_level_line": {
+    "en": "Drop-in: ",
+    "nl": "Drop-in: "
   }
 }
