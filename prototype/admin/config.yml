@@ -2767,6 +2767,7 @@ collections:
       - {name: level_media, label: Level photos or videos (clear when the real ones are in), widget: string, required: false}
       - {name: hour_media, label: First hour photo or video (clear when the real one is in), widget: string, required: false}
       - {name: nerves_media, label: Nerves photo or video (clear when the real one is in), widget: string, required: false}
+      - {name: tip_media, label: Photo beside the tip (clear when the real one is in), widget: string, required: false}
       - {name: during_media, label: Social photo or video (clear when the real one is in), widget: string, required: false}
       - {name: quiz, label: Quiz, widget: text}
   - name: privacy

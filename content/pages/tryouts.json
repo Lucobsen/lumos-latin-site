@@ -391,7 +391,8 @@
     "head_media": "Photo or video for the top of the page, for example a try-out class.",
     "hour_media": "Photo or video of a first class, for example the check-in at the door or a 60-second beginners try-out.",
     "level_media": "Photo or video of this level, for example a 10 to 20 second loop of the class.",
-    "nerves_media": "Photo or video of beginners having fun in class."
+    "nerves_media": "Photo or video of beginners having fun in class.",
+    "tip_media": "Photo of Pauline"
   },
   "rhythm_text": {
     "en": "Maybe other dance styles didn't work for you. In salsa and bachata every step, especially the basic step, follows the music and repeats all the time, so it is more muscle memory than choreography. If you come once or twice a week, your ears get used to the music. Listening to it at home helps too.",

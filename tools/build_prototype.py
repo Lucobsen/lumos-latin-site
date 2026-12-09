@@ -1524,13 +1524,13 @@ def media(img, video, label, cls):
     return f'<div class="{cls}" style="background-image:url(/assets/photos/{img})" role="img" aria-label="{esc(label)}"></div>'
 
 
-def slot(img, video, label, cls, note):
+def slot(img, video, label, cls, note, kind="Photo or video"):
     """A photo or video spot on the try-out page. On the hidden vercel.app copy, while its note in placeholders is
     filled, a marked box the same size says a photo or a video goes here (Amin, 9 Dec 2026: every image is a
     placeholder until Pauline sends the real one). Clear the note once the real photo or video is in.
     The live site always shows the photo or video (never an empty box)."""
     if HIDDEN and (note or "").strip():
-        return f'<div class="{cls} ph-media" role="note"><b>Photo or video</b><span>{esc(note)}</span></div>'
+        return f'<div class="{cls} ph-media" role="note"><b>{kind}</b><span>{esc(note)}</span></div>'
     return media(img, video, label, cls)
 
 
@@ -1670,8 +1670,8 @@ def tryouts(lang):
         during = f"""<section class="sec"><div class="wrap"><p class="note-line">{p['during_sub']} <a class="link" href="{url(lang, 'events')}">{t['nav_events']}</a></p></div></section>"""
 
     # -- Pauline's tip, with her face beside her name (Amin, 9 Dec 2026)
-    face = p.get("tip_image", "")
-    face = f'<span class="tw-face" style="background-image:url(/assets/photos/{face})" role="img" aria-label="{esc(p["tip_name"])}"></span>' if face else ""
+    # a placeholder on the preview until Pauline sends a new photo (Amin, 9 Dec 2026)
+    face = slot(p.get("tip_image", ""), "", p["tip_name"], "tw-face", ph.get("tip_media"), kind="Photo")
     tip = f"""<section class="sec sec-soft"><div class="wrap" style="max-width:820px">
   <figure class="tw-quote"><blockquote>{p['tip']}</blockquote><figcaption>{face}<span><b>{p['tip_title']}</b> · {p['tip_name']}</span></figcaption></figure>
 </div></section>"""
