@@ -2681,7 +2681,6 @@ collections:
       - {name: image, label: Photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
       - {name: video, label: Video loop of this level, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
       - {name: link, label: Link (page key, e.g. salsa#level-1), widget: string}
-    - {name: finder_button, label: Questions button, widget: object, fields: *english_dutch}
     - {name: hour_title, label: First hour title, widget: object, fields: *english_dutch}
     - {name: hour_sub, label: First hour intro, widget: object, fields: *english_dutch}
     - name: hour

@@ -81,10 +81,6 @@
       "classes": "Drop-in"
     }
   ],
-  "finder_button": {
-    "en": "Find your level in two questions",
-    "nl": "Vind je niveau met twee vragen"
-  },
   "cta_title": {
     "en": "Book your try-out",
     "nl": "Boek je proefles"
@@ -263,8 +259,8 @@
         "nl": "Welk niveau kies ik?"
       },
       "answer": {
-        "en": "If you have never danced, pick Beginners. If you have had classes at another school, try Improvers. You can also read the class description in Bueno, answer the two questions on our home page, or send us a WhatsApp.",
-        "nl": "Heb je nog nooit gedanst, kies dan Beginners. Heb je lessen gehad bij een andere school, probeer dan Improvers. Je kunt ook de beschrijving in Bueno lezen, de twee vragen op onze homepage beantwoorden, of ons een WhatsApp sturen."
+        "en": "If you have never danced, pick Beginners. If you have had classes at another school, try Improvers. You can also read the class description in Bueno, or send us a WhatsApp.",
+        "nl": "Heb je nog nooit gedanst, kies dan Beginners. Heb je lessen gehad bij een andere school, probeer dan Improvers. Je kunt ook de beschrijving in Bueno lezen, of ons een WhatsApp sturen."
       }
     },
     {

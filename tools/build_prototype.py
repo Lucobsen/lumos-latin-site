@@ -1601,7 +1601,6 @@ def tryouts(lang):
   <div class="sec-title"><h2><span class="hl">{p['levels_title']}</span></h2><p>{p['levels_sub']}</p></div>
   <div class="grid g4 tw-levels">{''.join(lv)}</div>
   {placeholder(raw["placeholders"]["quiz"])}
-  <div class="page-actions"><a class="btn" href="{home_url(lang, chooser())}">{p['finder_button']}</a></div>
 </div></section>"""
 
     # -- the first hour, as a timeline beside a class photo
