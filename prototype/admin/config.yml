@@ -2648,6 +2648,8 @@ collections:
     - {name: no_week, label: Text when no try-out week is planned, widget: object, fields: *english_dutch_long}
     - {name: no_week_button, label: Button when no try-out week is planned, widget: object, fields: *english_dutch}
     - {name: prices_button, label: Prices button, widget: object, fields: *english_dutch}
+    - {name: head_image, label: Top photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+    - {name: head_video, label: Top video loop, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
     - name: sessions
       label: Try-out classes of the week
       widget: list
@@ -2691,6 +2693,7 @@ collections:
       - {name: title, label: Title, widget: object, fields: *english_dutch}
       - {name: text, label: Text, widget: object, fields: *english_dutch_long}
     - {name: hour_image, label: First hour photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+    - {name: hour_video, label: First hour video loop, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
     - {name: nerves_title, label: Nerves title, widget: object, fields: *english_dutch}
     - {name: nerves_text, label: Nerves text (one paragraph per line), widget: object, fields: *english_dutch_long}
     - {name: nerves_video, label: Nerves video loop, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
@@ -2744,6 +2747,7 @@ collections:
     - {name: tip_title, label: Tip title, widget: object, fields: *english_dutch}
     - {name: tip, label: Tip, widget: object, fields: *english_dutch_long}
     - {name: tip_name, label: Tip by, widget: object, fields: *english_dutch}
+    - {name: tip_image, label: Photo of the person with the tip, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
     - {name: faq_title, label: Questions title, widget: object, fields: *english_dutch}
     - name: faq
       label: Questions (also sent to Google as FAQ data)
@@ -2758,10 +2762,12 @@ collections:
       label: Notes for missing parts (only on the hidden preview)
       widget: object
       fields:
-      - {name: level_video, label: Level video, widget: string}
+      - {name: head_media, label: Top photo or video (clear when the real one is in), widget: string, required: false}
+      - {name: level_media, label: Level photos or videos (clear when the real ones are in), widget: string, required: false}
+      - {name: hour_media, label: First hour photo or video (clear when the real one is in), widget: string, required: false}
+      - {name: nerves_media, label: Nerves photo or video (clear when the real one is in), widget: string, required: false}
+      - {name: during_media, label: Social photo or video (clear when the real one is in), widget: string, required: false}
       - {name: quiz, label: Quiz, widget: text}
-      - {name: welcome_photo, label: Welcome photo, widget: string}
-      - {name: first_class_video, label: First class video, widget: string}
   - name: privacy
     label: Privacy
     file: content/pages/privacy.json

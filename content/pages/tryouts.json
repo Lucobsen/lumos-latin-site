@@ -299,6 +299,8 @@
     "en": "Salsa, bachata and reggaeton, no partner needed",
     "nl": "In Amsterdam, zonder partner"
   },
+  "head_image": "photo-output-43.webp",
+  "head_video": "",
   "hour": [
     {
       "title": {
@@ -360,6 +362,7 @@
     "en": "Your first hour",
     "nl": "Je eerste uur"
   },
+  "hour_video": "",
   "levels_sub": {
     "en": "In a try-out week you can try every class: salsa, bachata and reggaeton.",
     "nl": "In een proefweek kun je elke les proberen: salsa, bachata en reggaeton."
@@ -384,9 +387,11 @@
   },
   "placeholders": {
     "quiz": "Pauline's idea: a short quiz here that picks your class, a bit more detailed than the home page, including how nervous you are. Not built yet.",
-    "first_class_video": "60-second video of a beginners try-out (the content plan's 'first class' video): still to come",
-    "level_video": "Video of this level, 10 to 20 seconds: still to come from Pauline",
-    "welcome_photo": "Photo of the welcome at the door (check-in with a team member): still to come"
+    "during_media": "Photo or video of the social.",
+    "head_media": "Photo or video for the top of the page, for example a try-out class.",
+    "hour_media": "Photo or video of a first class, for example the check-in at the door or a 60-second beginners try-out.",
+    "level_media": "Photo or video of this level, for example a 10 to 20 second loop of the class.",
+    "nerves_media": "Photo or video of beginners having fun in class."
   },
   "rhythm_text": {
     "en": "Maybe other dance styles didn't work for you. In salsa and bachata every step, especially the basic step, follows the music and repeats all the time, so it is more muscle memory than choreography. If you come once or twice a week, your ears get used to the music. Listening to it at home helps too.",
@@ -510,7 +515,7 @@
   "stories": [
     {
       "name": "Google review",
-      "quote": "When I was fifteen, I took a few ballroom dancing lessons. My teacher at the time ended my lessons with the statement: rhythm isn't for me. I won't be able to do this. When my fiancé uttered the dreaded words: “I want to learn salsa,” I felt a deep-seated panic. But five lessons later, we are dancing salsa all evening in our house, and he spins me around the entire living room. Salsa is definitely something you can learn, especially at Lumos."
+      "quote": "When I was fifteen, I took a few ballroom dancing lessons. My teacher at the time ended my lessons with the statement: rhythm isn't for me. […] Salsa is definitely something you can learn, especially at Lumos."
     },
     {
       "name": "Google review",
@@ -529,13 +534,14 @@
     "en": "If you're nervous, remember that every new hobby is hard at first. Somehow people expect perfection in their first salsa or bachata class, and feel frustrated or embarrassed when it doesn't work straight away. Compare it to a painting course, or playing an instrument for the first time.",
     "nl": "Ben je zenuwachtig, onthoud dan dat elke nieuwe hobby in het begin moeilijk is. Op de een of andere manier verwachten mensen perfectie in hun eerste salsa- of bachatales, en raken ze gefrustreerd of beschaamd als het niet meteen lukt. Vergelijk het met een schildercursus, of de eerste keer een instrument spelen."
   },
+  "tip_image": "pauline-face.jpg",
   "tip_name": {
     "en": "Pauline, founder of Lumos Latin",
     "nl": "Pauline, oprichter van Lumos Latin"
   },
   "tip_title": {
-    "en": "Pauline's tip",
-    "nl": "De tip van Pauline"
+    "en": "A tip",
+    "nl": "Een tip"
   },
   "wear": [
     {

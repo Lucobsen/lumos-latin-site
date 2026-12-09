@@ -1524,12 +1524,23 @@ def media(img, video, label, cls):
     return f'<div class="{cls}" style="background-image:url(/assets/photos/{img})" role="img" aria-label="{esc(label)}"></div>'
 
 
+def slot(img, video, label, cls, note):
+    """A photo or video spot on the try-out page. On the hidden vercel.app copy, while its note in placeholders is
+    filled, a marked box the same size says a photo or a video goes here (Amin, 9 Dec 2026: every image is a
+    placeholder until Pauline sends the real one). Clear the note once the real photo or video is in.
+    The live site always shows the photo or video (never an empty box)."""
+    if HIDDEN and note:
+        return f'<div class="{cls} ph-media" role="note"><b>Photo or video</b><span>{esc(note)}</span></div>'
+    return media(img, video, label, cls)
+
+
 def tryouts(lang):
     """The try-out page (/en/try-outs/, /nl/proefles/), texts in content/pages/tryouts.json, mostly in Pauline's words
     (9 Dec 2026). The dated part (the next try-out week and its classes) leaves the page after week.hide_after; the page
     then says the first class is €8 and points to the schedule, so ads that outlive the week still land on a true page."""
     t, p = T[lang], P("tryouts", lang)
     raw = page_data("tryouts")
+    ph = raw.get("placeholders") or {}
     check(raw["week"], f"{where('pages', 'tryouts.json')} week", dates=("show_from", "hide_after"))
     week_on = shown(raw["week"])
     w = p["week"]
@@ -1556,7 +1567,7 @@ def tryouts(lang):
     crumbs = f'<a href="{home_url(lang)}">Home</a> · {t["nav_tryouts"]}'
     head = f"""<section class="page-head tw-head"><div class="wrap tw-head-in">
   <div><div class="crumbs">{crumbs}</div><h1>{p['title']} <span class="h1-more">{title_more}</span></h1><p>{p['intro']}</p>{box}</div>
-  <div class="tw-photo">{media("photo-output-43.webp", "", meta_title, "tw-img")}</div>
+  <div class="tw-photo">{slot(p.get("head_image", ""), p.get("head_video", ""), meta_title, "tw-img", ph.get("head_media"))}</div>
 </div></section>"""
 
     # -- how it works: four numbered steps
@@ -1594,9 +1605,8 @@ def tryouts(lang):
     lv = []
     for x in p["levels"]:
         vid = x.get("video", "")
-        lv.append(f'<a class="card tw-level" href="{link_href(lang, x["link"])}">{media(x["image"], vid, x["name"], "tw-level-img")}'
-                  f'<div class="tw-level-body"><span class="tw-tag">{x["classes"]}</span><h3>{x["name"]}</h3><p>{x["text"]}</p>'
-                  f'{"" if vid else placeholder(raw["placeholders"]["level_video"])}</div></a>')
+        lv.append(f'<a class="card tw-level" href="{link_href(lang, x["link"])}">{slot(x["image"], vid, x["name"], "tw-level-img", ph.get("level_media"))}'
+                  f'<div class="tw-level-body"><span class="tw-tag">{x["classes"]}</span><h3>{x["name"]}</h3><p>{x["text"]}</p></div></a>')
     levels = f"""<section class="sec"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['levels_title']}</span></h2><p>{p['levels_sub']}</p></div>
   <div class="grid g4 tw-levels">{''.join(lv)}</div>
@@ -1608,12 +1618,12 @@ def tryouts(lang):
     hour = f"""<section class="sec sec-soft"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['hour_title']}</span></h2><p>{p['hour_sub']}</p></div>
   <div class="tw-split"><ol class="tw-timeline">{hour_items}</ol>
-  <div>{media(p["hour_image"], "", p["hour_title"], "tw-img tw-img-tall")}{placeholder(raw["placeholders"]["welcome_photo"])}{placeholder(raw["placeholders"]["first_class_video"])}</div></div>
+  <div>{slot(p["hour_image"], p.get("hour_video", ""), p["hour_title"], "tw-img tw-img-tall", ph.get("hour_media"))}</div></div>
 </div></section>"""
 
     # -- nerves and rhythm: Pauline's own answers, with the smiling loop from a social
     nerves = f"""<section class="sec"><div class="wrap">
-  <div class="tw-split tw-split-rev"><div>{media(p["nerves_image"], p["nerves_video"], p["nerves_title"], "tw-img")}</div>
+  <div class="tw-split tw-split-rev"><div>{slot(p["nerves_image"], p["nerves_video"], p["nerves_title"], "tw-img", ph.get("nerves_media"))}</div>
   <div><div class="sec-title"><h2><span class="hl">{p['nerves_title']}</span></h2></div>{paras(p['nerves_text'], lang)}
   <div class="tip tw-rhythm"><b>{p['rhythm_title']}</b> {p['rhythm_text']}</div></div></div>
 </div></section>"""
@@ -1651,7 +1661,7 @@ def tryouts(lang):
             ev.append(f'<article class="ev-item"><div class="date-box"><div class="m">{MONTH_SHORT[lang][d.month - 1]}</div><div class="d">{d.day}</div>'
                       f'<div class="w">{WEEKDAY[lang][d.weekday()]}</div></div><div><h3><a href="{link_href(lang, x["link"])}">{x["title"]}</a></h3>'
                       f'<ul class="meta"><li>{x["time"]}</li><li>{maps_link(lang, x["place"])}</li></ul><p>{x["text"]}</p></div>'
-                      f'{media(x["image"], x["video"], x["title"], "ev-img")}</article>')
+                      f'{slot(x["image"], x["video"], x["title"], "ev-img", ph.get("during_media"))}</article>')
         during = f"""<section class="sec"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['during_title']}</span></h2><p>{p['during_sub']}</p></div>
   <div class="ev-list">{''.join(ev)}</div>
@@ -1659,9 +1669,11 @@ def tryouts(lang):
     else:
         during = f"""<section class="sec"><div class="wrap"><p class="note-line">{p['during_sub']} <a class="link" href="{url(lang, 'events')}">{t['nav_events']}</a></p></div></section>"""
 
-    # -- Pauline's tip
+    # -- Pauline's tip, with her face beside her name (Amin, 9 Dec 2026)
+    face = p.get("tip_image", "")
+    face = f'<span class="tw-face" style="background-image:url(/assets/photos/{face})" role="img" aria-label="{esc(p["tip_name"])}"></span>' if face else ""
     tip = f"""<section class="sec sec-soft"><div class="wrap" style="max-width:820px">
-  <figure class="tw-quote"><blockquote>{p['tip']}</blockquote><figcaption><b>{p['tip_title']}</b> · {p['tip_name']}</figcaption></figure>
+  <figure class="tw-quote"><blockquote>{p['tip']}</blockquote><figcaption>{face}<span><b>{p['tip_title']}</b> · {p['tip_name']}</span></figcaption></figure>
 </div></section>"""
 
     # -- questions: shown on the page and, word for word, as FAQPage data for Google; dated ones leave after their date
