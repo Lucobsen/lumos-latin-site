@@ -12,16 +12,16 @@
     "nl": "<span class=\"mark\">Proefles</span> salsa, bachata en reggaeton"
   },
   "intro": {
-    "en": "In our try-out week you can try every class for €5, with no strings attached. Come and see if you like it, then decide.",
-    "nl": "In onze proefweek probeer je elke les voor €5, zonder verdere verplichtingen. Kom kijken of je het leuk vindt, en beslis daarna."
+    "en": "In our try-out week every class costs €5, and you don't have to commit to anything afterwards.",
+    "nl": "In onze proefweek kost elke les €5, en je zit daarna nergens aan vast."
   },
   "prices_button": {
     "en": "See all prices",
     "nl": "Bekijk alle prijzen"
   },
   "levels_title": {
-    "en": "Which class should you try?",
-    "nl": "Welke les probeer je?"
+    "en": "The classes you can try",
+    "nl": "De lessen die je kunt proberen"
   },
   "levels": [
     {
@@ -30,8 +30,8 @@
         "nl": "Beginners"
       },
       "text": {
-        "en": "For people with zero experience. We start from scratch, so in one hour you get a nice introduction to salsa or bachata.",
-        "nl": "Voor mensen zonder ervaring. We beginnen bij nul, dus in een uur krijg je een fijne kennismaking met salsa of bachata."
+        "en": "For people with no dance experience. We start from scratch, and in one hour you learn the first steps of salsa or bachata.",
+        "nl": "Voor mensen zonder danservaring. We beginnen bij nul, en in een uur leer je de eerste passen van salsa of bachata."
       },
       "image": "photo-output-8.webp",
       "video": "",
@@ -58,8 +58,8 @@
         "nl": "Intermediate"
       },
       "text": {
-        "en": "A drop-in class. The try-out week is a good moment to give yourself that extra push and come by.",
-        "nl": "Een drop-in les. De proefweek is een mooi moment voor dat extra duwtje om langs te komen."
+        "en": "A drop-in class, so you can come any week. In the try-out week it costs €5, like every other class.",
+        "nl": "Een drop-in les, dus je kunt elke week komen. In de proefweek kost deze les €5, net als elke andere les."
       },
       "image": "img_4477.webp",
       "video": "",
@@ -72,8 +72,8 @@
         "nl": "Reggaeton"
       },
       "text": {
-        "en": "Party vibes and choreographies. We dance solo, so you don't need a partner. In a try-out week, bringing a friend is €5 per person here.",
-        "nl": "Party vibes en choreografieën. We dansen solo, dus je hebt geen partner nodig. In een proefweek kost iemand meenemen hier €5 per persoon."
+        "en": "Choreographies to reggaeton music. We dance solo, so you don't need a partner. In a try-out week, bringing a friend is €5 per person here.",
+        "nl": "Choreografieën op reggaeton. We dansen solo, dus je hebt geen partner nodig. In een proefweek kost iemand meenemen hier €5 per persoon."
       },
       "image": "reggaeton.jpg",
       "video": "",
@@ -82,12 +82,12 @@
     }
   ],
   "finder_button": {
-    "en": "Not sure? Answer two questions",
-    "nl": "Twijfel je? Beantwoord twee vragen"
+    "en": "Find your level in two questions",
+    "nl": "Vind je niveau met twee vragen"
   },
   "cta_title": {
-    "en": "Ready to try?",
-    "nl": "Zin om het te proberen?"
+    "en": "Book your try-out",
+    "nl": "Boek je proefles"
   },
   "faq_title": {
     "en": "Questions about the try-out",
@@ -100,8 +100,8 @@
         "nl": "Lidmaatschap"
       },
       "text": {
-        "en": "Dance every week on the same day, or switch days. The best choice, and cheaper per class. Pause it for holidays. A missed class stays saved for a month, so you can catch up.",
-        "nl": "Dans elke week op dezelfde dag, of wissel van dag. De beste keuze, en goedkoper per les. Op vakantie zet je het op pauze. Een gemiste les blijft een maand bewaard, zodat je hem kunt inhalen."
+        "en": "Dance every week on the same day, or switch days. Cheaper per class. You can pause it for holidays, and a missed class stays saved for a month, so you can catch up.",
+        "nl": "Dans elke week op dezelfde dag, of wissel van dag. Goedkoper per les. Op vakantie zet je het op pauze, en een gemiste les blijft een maand bewaard, zodat je hem kunt inhalen."
       },
       "price": {
         "en": "from €45 a month",
@@ -119,8 +119,8 @@
         "nl": "Strippenkaart"
       },
       "text": {
-        "en": "Hop into a class whenever it suits you, for the most flexibility. On holiday? Your credits can be extended.",
-        "nl": "Stap in wanneer het jou uitkomt, voor de meeste vrijheid. Op vakantie? Je tegoed kan verlengd worden."
+        "en": "Come to a class whenever it suits you. If you go on holiday, you can extend your credits.",
+        "nl": "Kom naar een les wanneer het jou uitkomt. Ga je op vakantie, dan kun je je tegoed verlengen."
       },
       "price": {
         "en": "€95 for 6 classes",
@@ -151,8 +151,8 @@
       },
       "link": "schedule",
       "week_text": {
-        "en": "Missed the try-out week? You can still join the first class the week after.",
-        "nl": "Proefweek gemist? Je kunt nog instappen bij de eerste les, de week erna."
+        "en": "If you miss the try-out week, you can still join the first class the week after.",
+        "nl": "Mis je de proefweek, dan kun je nog instappen bij de eerste les, de week erna."
       }
     }
   ],
@@ -178,8 +178,8 @@
       },
       "place": "Ceintuurtheater, Ceintuurbaan 282",
       "text": {
-        "en": "Right after the Tuesday try-outs, in De Pijp. Dance, catch up and enjoy a drink. Free entrance!",
-        "nl": "Direct na de proeflessen op dinsdag, in De Pijp. Dansen, bijpraten en een drankje doen. Gratis entree!"
+        "en": "Right after the Tuesday try-out classes, at the Ceintuurtheater in De Pijp. You can dance and have a drink. Free entry.",
+        "nl": "Direct na de proeflessen op dinsdag, in het Ceintuurtheater in De Pijp. Je kunt dansen en wat drinken. Gratis entree."
       },
       "image": "loop-spin.jpg",
       "video": "loop-spin.mp4",
@@ -263,8 +263,8 @@
         "nl": "Welk niveau kies ik?"
       },
       "answer": {
-        "en": "Never danced? Pick Beginners. Had classes at another school? Try Improvers. Read the class description in Bueno, or answer two questions on our home page. Still not sure? Send us a WhatsApp.",
-        "nl": "Nog nooit gedanst? Kies Beginners. Lessen gehad bij een andere school? Probeer Improvers. Lees de beschrijving in Bueno, of beantwoord twee vragen op onze homepage. Twijfel je nog? Stuur ons een WhatsApp."
+        "en": "If you have never danced, pick Beginners. If you have had classes at another school, try Improvers. You can also read the class description in Bueno, answer the two questions on our home page, or send us a WhatsApp.",
+        "nl": "Heb je nog nooit gedanst, kies dan Beginners. Heb je lessen gehad bij een andere school, probeer dan Improvers. Je kunt ook de beschrijving in Bueno lezen, de twee vragen op onze homepage beantwoorden, of ons een WhatsApp sturen."
       }
     },
     {
@@ -284,8 +284,8 @@
         "nl": "Ik heb geen ritmegevoel. Kan ik het toch leren?"
       },
       "answer": {
-        "en": "Yes. In salsa and bachata every step follows the music and repeats all the time, so it is more muscle memory than choreography. With one or two classes a week, your ears get used to the music sooner than you think.",
-        "nl": "Ja. Bij salsa en bachata hoort elke pas bij de muziek en komt steeds terug, dus het is meer spiergeheugen dan choreografie. Met een of twee lessen per week wennen je oren sneller aan de muziek dan je denkt."
+        "en": "Yes. In salsa and bachata every step follows the music and repeats all the time, so it is more muscle memory than choreography. With one or two classes a week, your ears get used to the music.",
+        "nl": "Ja. Bij salsa en bachata hoort elke pas bij de muziek en komt steeds terug, dus het is meer spiergeheugen dan choreografie. Met een of twee lessen per week wennen je oren aan de muziek."
       }
     },
     {
@@ -294,8 +294,8 @@
         "nl": "Mag ik naar een social of game night als ik geen lid ben?"
       },
       "answer": {
-        "en": "Absolutely. Our socials, game nights and workshops are open to everyone.",
-        "nl": "Zeker. Onze socials, game nights en workshops zijn voor iedereen."
+        "en": "Yes. Our socials, game nights and workshops are open to everyone.",
+        "nl": "Ja. Onze socials, game nights en workshops zijn voor iedereen."
       }
     }
   ],
@@ -306,32 +306,32 @@
   "hour": [
     {
       "title": {
-        "en": "A warm welcome",
-        "nl": "Een warm welkom"
+        "en": "Check-in",
+        "nl": "Inchecken"
       },
       "text": {
-        "en": "A Lumos team member welcomes you with a friendly smile and checks you in.",
-        "nl": "Iemand van het Lumos-team ontvangt je met een vriendelijke glimlach en checkt je in."
+        "en": "Someone from the Lumos team checks you in.",
+        "nl": "Iemand van het Lumos-team checkt je in."
       }
     },
     {
       "title": {
-        "en": "The music is already on",
-        "nl": "De muziek staat al aan"
+        "en": "Before the class",
+        "nl": "Voor de les"
       },
       "text": {
-        "en": "Time to use the bathroom or change your shoes. The teachers say when the class starts.",
-        "nl": "Tijd om naar de wc te gaan of je schoenen te wisselen. De docenten zeggen wanneer de les begint."
+        "en": "The music is already playing. There is time to use the toilet or change your shoes. The teachers say when the class starts.",
+        "nl": "De muziek staat al aan. Je hebt tijd om naar de wc te gaan of van schoenen te wisselen. De docenten zeggen wanneer de les begint."
       }
     },
     {
       "title": {
-        "en": "What to expect",
-        "nl": "Wat je kunt verwachten"
+        "en": "Short intro",
+        "nl": "Korte uitleg"
       },
       "text": {
-        "en": "A fun introduction to the hour ahead. Nervous? The teachers make you feel at ease as soon as they can.",
-        "nl": "Een leuke introductie op het uur dat komt. Zenuwachtig? De docenten zorgen dat je je zo snel mogelijk op je gemak voelt."
+        "en": "The teachers explain what the hour looks like.",
+        "nl": "De docenten vertellen hoe het uur eruitziet."
       }
     },
     {
@@ -340,18 +340,18 @@
         "nl": "De basis, solo"
       },
       "text": {
-        "en": "First you learn the basic steps on your own, then you practise them to the music.",
-        "nl": "Eerst leer je de basispassen in je eentje, daarna oefen je ze op muziek."
+        "en": "You learn the basic steps on your own, then practise them to the music.",
+        "nl": "Je leert de basispassen alleen, daarna oefen je ze op muziek."
       }
     },
     {
       "title": {
-        "en": "Part 2: partnerwork",
-        "nl": "Deel 2: partnerwerk"
+        "en": "Partnerwork",
+        "nl": "Partnerwerk"
       },
       "text": {
-        "en": "Once the first steps feel familiar, you dance them with a partner.",
-        "nl": "Als de eerste passen vertrouwd voelen, dans je ze met een partner."
+        "en": "Once you know the first steps, you dance them with a partner. You change partners often during the class.",
+        "nl": "Als je de eerste passen kent, dans je ze met een partner. Je wisselt tijdens de les vaak van partner."
       }
     }
   ],
@@ -370,12 +370,12 @@
   },
   "nerves_image": "loop-smiles.jpg",
   "nerves_text": {
-    "en": "You don't need a partner. Come on your own: we make a big circle of couples and switch partners many times during class.\nWith beginners, almost everyone feels awkward or shy at first, so that's completely normal. Our teachers break the ice with plenty of jokes and clear instructions on where to step. You never have to do more than feels right.\nOnce you notice everyone is just as nervous as you, and you've switched partners twice, dancing with strangers feels a lot less scary.",
-    "nl": "Je hebt geen partner nodig. Kom gewoon alleen: we maken een grote kring van danskoppels en wisselen tijdens de les vaak van partner.\nBij beginners voelt bijna iedereen zich in het begin onwennig of verlegen, dat is heel normaal. Onze docenten breken het ijs met veel grapjes en duidelijke uitleg over waar je stapt. Je hoeft nooit meer te doen dan goed voelt.\nZodra je merkt dat iedereen net zo zenuwachtig is als jij, en je twee keer van partner bent gewisseld, voelt dansen met onbekenden een stuk minder spannend."
+    "en": "You don't need a partner. You can come on your own. We dance in a big circle of couples and switch partners many times during the class.\nIn a beginners' class almost everyone feels awkward at first. The teachers make jokes and explain clearly where to step. You never have to do more than you want to.\nAfter a few partner changes you see that everyone is just as nervous as you, and dancing with strangers gets a lot easier.",
+    "nl": "Je hebt geen partner nodig. Je kunt gewoon alleen komen. We dansen in een grote kring van koppels en wisselen tijdens de les vaak van partner.\nIn een beginnersles voelt bijna iedereen zich in het begin onwennig. De docenten maken grapjes en leggen duidelijk uit waar je stapt. Je hoeft nooit meer te doen dan je wilt.\nNa een paar keer wisselen zie je dat iedereen net zo zenuwachtig is als jij, en dansen met onbekenden wordt een stuk makkelijker."
   },
   "nerves_title": {
-    "en": "Shy, nervous, no partner?",
-    "nl": "Verlegen, zenuwachtig, geen partner?"
+    "en": "Coming alone or feeling shy",
+    "nl": "Alleen komen of verlegen zijn"
   },
   "nerves_video": "loop-smiles.mp4",
   "no_week": {
@@ -393,8 +393,8 @@
     "welcome_photo": "Photo of the welcome at the door (check-in with a team member): still to come"
   },
   "rhythm_text": {
-    "en": "Don't give up yet, even if that's how it went with other dance styles. In salsa and bachata every step, the basic step above all, follows the music and repeats all the time. Less choreography, more muscle memory. Come once or twice a week and your ears get used to the music sooner than you think. Listening to it at home helps a lot too.",
-    "nl": "Geef nog niet op, ook niet als het zo ging bij andere dansstijlen. Bij salsa en bachata hoort elke pas, vooral de basispas, bij de muziek en komt steeds terug. Minder choreografie, meer spiergeheugen. Kom een of twee keer per week en je oren wennen sneller aan de muziek dan je denkt. Thuis de muziek luisteren helpt ook veel."
+    "en": "Maybe other dance styles didn't work for you. In salsa and bachata every step, especially the basic step, follows the music and repeats all the time, so it is more muscle memory than choreography. If you come once or twice a week, your ears get used to the music. Listening to it at home helps too.",
+    "nl": "Misschien lukte het bij andere dansstijlen niet. Bij salsa en bachata hoort elke pas, vooral de basispas, bij de muziek en komt steeds terug, dus het is meer spiergeheugen dan choreografie. Kom je een of twee keer per week, dan wennen je oren aan de muziek. Thuis naar de muziek luisteren helpt ook."
   },
   "rhythm_title": {
     "en": "\"I have no rhythm\"",
@@ -472,8 +472,8 @@
         "nl": "Kies een les en boek"
       },
       "text": {
-        "en": "Sign up online in our Bueno schedule with your name and email. Bringing a friend? They come for free.",
-        "nl": "Schrijf je online in via ons Bueno-rooster met je naam en e-mail. Neem je iemand mee? Die komt gratis."
+        "en": "Sign up online in our Bueno schedule with your name and email. If you bring a friend, they come for free.",
+        "nl": "Schrijf je online in via ons Bueno-rooster met je naam en e-mail. Neem je iemand mee, dan komt die gratis."
       }
     },
     {
@@ -498,8 +498,8 @@
     },
     {
       "title": {
-        "en": "Liked it? Stay",
-        "nl": "Vond je het leuk? Blijf"
+        "en": "Keep dancing",
+        "nl": "Blijf dansen"
       },
       "text": {
         "en": "Join the school with a punch card or a membership.",
@@ -548,8 +548,8 @@
         "nl": "Frisse kleding waarin je kunt bewegen"
       },
       "text": {
-        "en": "Wear something you feel comfortable in. Coming straight from work? Bring a fresh shirt.",
-        "nl": "Draag iets waarin je je prettig voelt. Kom je direct van je werk? Neem een schoon shirt mee."
+        "en": "Wear something you feel comfortable in. If you come straight from work, bring a fresh shirt.",
+        "nl": "Draag iets waarin je je prettig voelt. Kom je direct van je werk, neem dan een schoon shirt mee."
       }
     },
     {
@@ -564,8 +564,8 @@
     },
     {
       "title": {
-        "en": "Get in the mood",
-        "nl": "Kom in de stemming"
+        "en": "Before you come",
+        "nl": "Voor je komt"
       },
       "text": {
         "en": "Read the class description in Bueno carefully, listen to some salsa or bachata at home, and have a look at our Instagram.",
