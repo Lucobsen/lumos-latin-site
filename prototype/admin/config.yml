@@ -2636,6 +2636,8 @@ collections:
       fields:
       - {name: show_from, label: Show from, widget: datetime, type: date, format: YYYY-MM-DD, required: false}
       - {name: hide_after, label: Hide after (last day of the try-out week), widget: datetime, type: date, format: YYYY-MM-DD, required: false}
+      - {name: meta_title, label: Title in Google during the week (with the price), widget: object, fields: *english_dutch}
+      - {name: h1_more, label: Line under the page title during the week, widget: object, fields: *english_dutch}
       - {name: meta_description, label: Description in Google during the week, widget: object, fields: *english_dutch_long}
       - {name: label, label: Label, widget: object, fields: *english_dutch}
       - {name: dates, label: Dates, widget: object, fields: *english_dutch}

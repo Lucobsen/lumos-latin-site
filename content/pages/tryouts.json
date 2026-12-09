@@ -1,7 +1,7 @@
 {
   "meta_title": {
-    "en": "Try-out class salsa & bachata in Amsterdam, €5",
-    "nl": "Proefles salsa en bachata in Amsterdam, €5"
+    "en": "Try-out class salsa & bachata in Amsterdam",
+    "nl": "Proefles salsa en bachata in Amsterdam"
   },
   "meta_description": {
     "en": "Try a salsa, bachata or reggaeton class at Lumos Latin in Amsterdam. No partner or experience needed. Your first class is €8, in try-out weeks €5.",
@@ -243,6 +243,7 @@
       }
     },
     {
+      "hide_after": "2027-01-06",
       "question": {
         "en": "I can't make it that week. What now?",
         "nl": "Ik kan die week niet. Wat nu?"
@@ -258,8 +259,19 @@
         "nl": "Welk niveau kies ik?"
       },
       "answer": {
-        "en": "Never danced? Pick Beginners. Had classes at another school? Try Improvers. Read the class description in Bueno, or answer two questions on our home page. Torn between two levels? In the try-out week you can try both, €5 each.",
-        "nl": "Nog nooit gedanst? Kies Beginners. Lessen gehad bij een andere school? Probeer Improvers. Lees de beschrijving in Bueno, of beantwoord twee vragen op onze homepage. Twijfel je tussen twee niveaus? In de proefweek probeer je ze allebei, €5 per les."
+        "en": "Never danced? Pick Beginners. Had classes at another school? Try Improvers. Read the class description in Bueno, or answer two questions on our home page. Still not sure? Send us a WhatsApp.",
+        "nl": "Nog nooit gedanst? Kies Beginners. Lessen gehad bij een andere school? Probeer Improvers. Lees de beschrijving in Bueno, of beantwoord twee vragen op onze homepage. Twijfel je nog? Stuur ons een WhatsApp."
+      }
+    },
+    {
+      "hide_after": "2027-01-06",
+      "question": {
+        "en": "Can I try two levels?",
+        "nl": "Kan ik twee niveaus proberen?"
+      },
+      "answer": {
+        "en": "Yes. In the try-out week you can try both levels, €5 each, and see which one fits.",
+        "nl": "Ja. In de proefweek probeer je allebei de niveaus, €5 per les, en kijk je welke past."
       }
     },
     {
@@ -284,8 +296,8 @@
     }
   ],
   "h1_more": {
-    "en": "Salsa, bachata and reggaeton for €5",
-    "nl": "In Amsterdam, voor €5"
+    "en": "Salsa, bachata and reggaeton, no partner needed",
+    "nl": "In Amsterdam, zonder partner"
   },
   "hour": [
     {
@@ -567,6 +579,10 @@
   "week": {
     "show_from": "",
     "hide_after": "2027-01-06",
+    "meta_title": {
+      "en": "Try-out class salsa & bachata in Amsterdam, €5",
+      "nl": "Proefles salsa en bachata in Amsterdam, €5"
+    },
     "meta_description": {
       "en": "Try every Lumos class for €5 in our try-out week, 4 to 6 January. Salsa, bachata and reggaeton in Amsterdam. No partner or experience needed.",
       "nl": "Probeer elke Lumos-les voor €5 in onze proefweek, 4 t/m 6 januari. Salsa, bachata en reggaeton in Amsterdam. Geen partner of ervaring nodig."
@@ -582,6 +598,10 @@
     "dates": {
       "en": "Monday 4 to Wednesday 6 January",
       "nl": "Maandag 4 t/m woensdag 6 januari"
+    },
+    "h1_more": {
+      "en": "Salsa, bachata and reggaeton for €5",
+      "nl": "In Amsterdam, voor €5"
     },
     "lines": [
       {

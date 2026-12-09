@@ -1513,7 +1513,10 @@ def placeholder(text):
 
 
 def media(img, video, label, cls):
-    """A photo, or a silent loop with the photo as its poster (the same way as the news and event cards)."""
+    """A photo, or a silent loop with the photo as its poster (the same way as the news and event cards).
+    Neither one (a photo field cleared in the editing screen): nothing, rather than an empty box."""
+    if not img and not video:
+        return ""
     if video:
         poster = f' poster="/assets/photos/{img}"' if img else ""
         return (f'<video class="{cls} autoloop" autoplay muted loop playsinline preload="metadata"{poster} aria-label="{esc(label)}">'
@@ -1531,7 +1534,14 @@ def tryouts(lang):
     week_on = shown(raw["week"])
     w = p["week"]
     by_id = {c["id"]: c for c in CLASSES}
-    nl = lang == "nl"
+    # a wrong class id stops the build at once, also while the week is not shown yet (Neon check, 9 Dec 2026)
+    for i, s in enumerate(raw["sessions"]):
+        check(s, f"{where('pages', 'tryouts.json')} sessions[{i}]", dates=("date",))
+        if s["class"] not in by_id:
+            raise ValueError(f"{where('pages', 'tryouts.json')} sessions[{i}]: unknown class id {s['class']!r}")
+    # the price in the title and the line under the heading only while a try-out week is shown
+    title_more = w["h1_more"] if week_on else p["h1_more"]
+    meta_title = w["meta_title"] if week_on else p["meta_title"]
 
     # -- the head: title, intro, the next try-out week, buttons; a photo beside it
     if week_on:
@@ -1545,8 +1555,8 @@ def tryouts(lang):
                f'<a class="btn" href="{url(lang, "prices")}">{p["prices_button"]}</a></div></div>')
     crumbs = f'<a href="{home_url(lang)}">Home</a> · {t["nav_tryouts"]}'
     head = f"""<section class="page-head tw-head"><div class="wrap tw-head-in">
-  <div><div class="crumbs">{crumbs}</div><h1>{p['title']} <span class="h1-more">{p['h1_more']}</span></h1><p>{p['intro']}</p>{box}</div>
-  <div class="tw-photo">{media("photo-output-43.webp", "", p['meta_title'], "tw-img")}</div>
+  <div><div class="crumbs">{crumbs}</div><h1>{p['title']} <span class="h1-more">{title_more}</span></h1><p>{p['intro']}</p>{box}</div>
+  <div class="tw-photo">{media("photo-output-43.webp", "", meta_title, "tw-img")}</div>
 </div></section>"""
 
     # -- how it works: four numbered steps
@@ -1674,7 +1684,7 @@ def tryouts(lang):
 
     body = head + how + table + levels + hour + nerves + wear + stories + after + during + tip + faq_sec + cta
     desc = w["meta_description"] if week_on else p["meta_description"]
-    page(lang, "tryouts", f"{p['meta_title']} | Lumos Latin", desc, body, head=faq_ld)
+    page(lang, "tryouts", f"{meta_title} | Lumos Latin", desc, body, head=faq_ld)
 
 
 # ---------------------------------------------------------------- privacy
