@@ -1688,7 +1688,7 @@ def tryouts(lang):
 
     first = f'<a class="btn btn-pink" href="#book">{w["button"]}</a>' if week_on else f'<a class="btn btn-pink" href="{url(lang, "schedule")}">{p["no_week_button"]}</a>'
     cta = f"""<section class="sec cta-band"><div class="wrap"><h2>{p['cta_title']}</h2><div class="page-actions">{first}
-  <a class="btn" href="{url(lang, 'prices')}">{p['prices_button']}</a><a class="btn" href="{WA}">WhatsApp</a></div></div></section>"""
+  <a class="btn" href="{url(lang, 'prices')}">{p['prices_button']}</a><a class="btn" href="{WA}">{p.get('whatsapp_button') or 'WhatsApp'}</a></div></div></section>"""
 
     body = head + how + table + levels + hour + nerves + wear + stories + after + during + tip + faq_sec + cta
     desc = w["meta_description"] if week_on else p["meta_description"]

@@ -628,5 +628,9 @@
       "en": "Try-out classes, 4 to 6 January",
       "nl": "Proeflessen, 4 t/m 6 januari"
     }
+  },
+  "whatsapp_button": {
+    "en": "WhatsApp us",
+    "nl": "WhatsApp ons"
   }
 }

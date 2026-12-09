@@ -2758,6 +2758,7 @@ collections:
       - {name: answer, label: Answer, widget: object, fields: *english_dutch_long}
       - {name: hide_after, label: Hide after, widget: datetime, type: date, format: YYYY-MM-DD, required: false}
     - {name: cta_title, label: Closing title, widget: object, fields: *english_dutch}
+    - {name: whatsapp_button, label: WhatsApp button, widget: object, fields: *english_dutch}
     - name: placeholders
       label: Notes for missing parts (only on the hidden preview)
       widget: object
