@@ -74,4 +74,3 @@
 - One pink button per view. Yellow is a highlight, not a fill for big areas.
 - Calm: Pauline asked for white and yellow with black text, easier to read than the old site.
 - Keyboard focus: 2px black outline, 3px offset. Mobile nav menu opens as a list below 960px.
-- Personality (fun, funky, sticker-style) is not shown much yet. Where to add it: to confirm.

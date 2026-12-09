@@ -1637,7 +1637,7 @@ def tryouts(lang):
 </div></section>"""
 
     # -- after the try-out: membership, punch card, beginners course
-    a_cards = "".join(f'<div class="card price-card tw-after"><h3>{x["name"]}</h3><div class="what">{x["price"]}</div><p>{x["text"]}</p>'
+    a_cards = "".join(f'<div class="card price-card tw-after"><h3>{x["name"]}</h3><div class="what">{x["price"]}</div><p>{x["text"]}{" " + x["week_text"] if week_on and x.get("week_text") else ""}</p>'
                       f'<a class="btn" href="{link_href(lang, x["link"])}">{x["button"]}</a></div>' for x in p["after"])
     after = f"""<section class="sec sec-soft"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['after_title']}</span></h2><p>{p['after_sub']}</p></div>

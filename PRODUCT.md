@@ -54,5 +54,5 @@
 ## Open items
 - Real photo and video style: to confirm.
 - Whether the colours in Pauline's Canva examples replace the current palette: to confirm.
-- Go-live date and final address: to confirm (README says www.lumoslatin.nl at launch).
+- Live at www.lumoslatin.nl since 8 Dec 2026 (Luke's site repo, rebuilt every night).
 - Who builds and hosts at launch: Luke (builder, Pauline 22 Oct); Vercel and hosting logins to confirm.
