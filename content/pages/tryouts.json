@@ -97,7 +97,7 @@
       },
       "text": {
         "en": "Dance every week on the same day, or switch days. Cheaper per class. You can pause it for holidays, and a missed class stays saved for a month, so you can catch up.",
-        "nl": "Dans elke week op dezelfde dag, of wissel van dag. Goedkoper per les. Op vakantie zet je het op pauze, en een gemiste les blijft een maand bewaard, zodat je hem kunt inhalen."
+        "nl": "Dans elke week op dezelfde dag, of wissel van dag. Goedkoper per les. Ga je op vakantie, dan kun je je lidmaatschap pauzeren, en een gemiste les blijft een maand bewaard, zodat je die kunt inhalen."
       },
       "price": {
         "en": "from €45 a month",
@@ -228,8 +228,8 @@
         "nl": "Wat trek ik aan?"
       },
       "answer": {
-        "en": "Fresh clothes you can move in. Beginners: shoes with a smooth sole you can turn in. For levels 2 and 3, dance shoes are best.",
-        "nl": "Frisse kleding waarin je kunt bewegen. Beginners: schoenen met een gladde zool waarop je kunt draaien. Voor niveau 2 en 3 zijn dansschoenen het best."
+        "en": "Fresh clothes you can move in. Beginners: shoes with a smooth sole you can turn in. For Improvers and Intermediate, dance shoes are best.",
+        "nl": "Frisse kleding waarin je kunt bewegen. Beginners: schoenen met een gladde zool waarop je kunt draaien. Voor Improvers en Intermediate zijn dansschoenen het best."
       }
     },
     {
@@ -271,7 +271,7 @@
       },
       "answer": {
         "en": "Yes. In the try-out week you can try both levels, €5 each, and see which one fits.",
-        "nl": "Ja. In de proefweek probeer je allebei de niveaus, €5 per les, en kijk je welke past."
+        "nl": "Ja. In de proefweek probeer je allebei de niveaus, €5 per les, en kijk je welk niveau past."
       }
     },
     {
@@ -281,7 +281,7 @@
       },
       "answer": {
         "en": "Yes. In salsa and bachata every step follows the music and repeats all the time, so it is more muscle memory than choreography. With one or two classes a week, your ears get used to the music.",
-        "nl": "Ja. Bij salsa en bachata hoort elke pas bij de muziek en komt steeds terug, dus het is meer spiergeheugen dan choreografie. Met een of twee lessen per week wennen je oren aan de muziek."
+        "nl": "Ja. Bij salsa en bachata volgt elke pas de muziek en komt die steeds terug, dus het is meer spiergeheugen dan choreografie. Met een of twee lessen per week wennen je oren aan de muziek."
       }
     },
     {
@@ -348,8 +348,8 @@
         "nl": "Partnerwerk"
       },
       "text": {
-        "en": "Once you know the first steps, you dance them with a partner. You change partners often during the class.",
-        "nl": "Als je de eerste passen kent, dans je ze met een partner. Je wisselt tijdens de les vaak van partner."
+        "en": "Once you know the first steps, you dance them with a partner.",
+        "nl": "Als je de eerste passen kent, dans je ze met een partner."
       }
     }
   ],
@@ -395,7 +395,7 @@
   },
   "rhythm_text": {
     "en": "Maybe other dance styles didn't work for you. In salsa and bachata every step, especially the basic step, follows the music and repeats all the time, so it is more muscle memory than choreography. If you come once or twice a week, your ears get used to the music. Listening to it at home helps too.",
-    "nl": "Misschien lukte het bij andere dansstijlen niet. Bij salsa en bachata hoort elke pas, vooral de basispas, bij de muziek en komt steeds terug, dus het is meer spiergeheugen dan choreografie. Kom je een of twee keer per week, dan wennen je oren aan de muziek. Thuis naar de muziek luisteren helpt ook."
+    "nl": "Misschien lukte het bij andere dansstijlen niet. Bij salsa en bachata volgt elke pas, vooral de basispas, de muziek en komt die steeds terug, dus het is meer spiergeheugen dan choreografie. Kom je een of twee keer per week, dan wennen je oren aan de muziek. Thuis naar de muziek luisteren helpt ook."
   },
   "rhythm_title": {
     "en": "\"I have no rhythm\"",
@@ -473,8 +473,8 @@
         "nl": "Kies een les en boek"
       },
       "text": {
-        "en": "Sign up online in our Bueno schedule with your name and email. If you bring a friend, they come for free.",
-        "nl": "Schrijf je online in via ons Bueno-rooster met je naam en e-mail. Neem je iemand mee, dan komt die gratis."
+        "en": "Sign up online in our Bueno schedule with your name and email. If you bring a friend, they come for free (reggaeton: €5 per person).",
+        "nl": "Schrijf je online in via ons Bueno-rooster met je naam en e-mail. Neem je iemand mee, dan komt die gratis (reggaeton: €5 per persoon)."
       }
     },
     {
@@ -503,8 +503,8 @@
         "nl": "Blijf dansen"
       },
       "text": {
-        "en": "Join the school with a punch card or a membership.",
-        "nl": "Word lid met een strippenkaart of een lidmaatschap."
+        "en": "Continue with a beginners course, a punch card or a membership.",
+        "nl": "Ga verder met een beginnerscursus, een strippenkaart of een lidmaatschap."
       }
     }
   ],
@@ -560,8 +560,8 @@
         "nl": "Schoenen"
       },
       "text": {
-        "en": "Beginners: shoes with a smooth sole you can turn in. Levels 2 and 3: dance shoes are best.",
-        "nl": "Beginners: schoenen met een gladde zool waarop je kunt draaien. Niveau 2 en 3: dansschoenen zijn het best."
+        "en": "Beginners: shoes with a smooth sole you can turn in. Improvers and Intermediate: dance shoes are best.",
+        "nl": "Beginners: schoenen met een gladde zool waarop je kunt draaien. Improvers en Intermediate: dansschoenen zijn het best."
       }
     },
     {
@@ -576,8 +576,8 @@
     }
   ],
   "wear_title": {
-    "en": "What to wear and bring",
-    "nl": "Wat trek je aan en wat neem je mee"
+    "en": "What to wear and how to prepare",
+    "nl": "Wat trek je aan en hoe bereid je je voor"
   },
   "week": {
     "show_from": "",

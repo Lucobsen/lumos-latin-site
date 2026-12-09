@@ -1529,7 +1529,7 @@ def slot(img, video, label, cls, note):
     filled, a marked box the same size says a photo or a video goes here (Amin, 9 Dec 2026: every image is a
     placeholder until Pauline sends the real one). Clear the note once the real photo or video is in.
     The live site always shows the photo or video (never an empty box)."""
-    if HIDDEN and note:
+    if HIDDEN and (note or "").strip():
         return f'<div class="{cls} ph-media" role="note"><b>Photo or video</b><span>{esc(note)}</span></div>'
     return media(img, video, label, cls)
 

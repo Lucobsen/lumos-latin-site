@@ -492,7 +492,7 @@ window.LUMOS = {
    "dancer-bachata": {
     "eyebrow": "Jouw lessen",
     "title": "Bachata voor wie al danst",
-    "intro": "Bachata 2 Improvers, op dinsdag in De Veemvloer.",
+    "intro": "Bachata 2 Improvers, op maandag in De Veemvloer.",
     "ticks": [
      "Bachata 2 is ons hoogste Bachataniveau.",
      "Volgende proeflessen Bachata 2: 4 t/m 6 januari."
@@ -781,7 +781,7 @@ window.LUMOS = {
    "dancer-bachata": {
     "eyebrow": "Your classes",
     "title": "Bachata for people who already dance",
-    "intro": "Bachata 2 Improvers, on Tuesday at De Veemvloer.",
+    "intro": "Bachata 2 Improvers, on Monday at De Veemvloer.",
     "ticks": [
      "Bachata 2 is our highest Bachata level.",
      "Next Bachata 2 try-outs: 4 to 6 January."
