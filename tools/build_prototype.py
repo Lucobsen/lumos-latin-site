@@ -238,10 +238,10 @@ LEVELS = {1: "Beginners", 2: "Improvers", 3: "Intermediate"}
 SLUGS = {
     "nl": dict(home="", salsa="salsa", bachata="bachata", reggaeton="reggaeton", schedule="rooster",
                prices="prijzen", studios="studios", events="evenementen", teachers="docenten", contact="contact",
-               privacy="privacy"),
+               privacy="privacy", tryouts="proefles"),
     "en": dict(home="", salsa="salsa", bachata="bachata", reggaeton="reggaeton", schedule="schedule",
                prices="prices", studios="studios", events="events", teachers="teachers", contact="contact",
-               privacy="privacy"),
+               privacy="privacy", tryouts="try-outs"),
 }
 # the current lumoslatin.nl pages and the new page each one redirects to at launch
 OLD_URLS = {"salsa": "salsa", "bachata": "bachata", "reggaeton": "reggaeton", "schedule": "schedule", "prices": "prices",
@@ -297,7 +297,7 @@ def _labels(lang):
     sh, home = P("shared", lang), P("home", lang)
     return dict(
         nav_dances=sh["nav_dances"], nav_schedule=sh["nav_schedule"], nav_prices=sh["nav_prices"], nav_events=sh["nav_events"],
-        nav_studios=sh["nav_studios"], nav_teachers=sh["nav_teachers"], cta=sh["cta"] if TRYOUTS else sh["cta_off"], menu=sh["menu"],
+        nav_studios=sh["nav_studios"], nav_teachers=sh["nav_teachers"], nav_tryouts=sh["nav_tryouts"], cta=sh["cta"] if TRYOUTS else sh["cta_off"], menu=sh["menu"],
         hero_sub=home["hero_sub"], hero_sub2=home["hero_sub2"],
         days=_pick(sh["days"], WEEKDAYS), days_long=_pick(sh["days_long"], WEEKDAYS), and_=sh["and"], tbc=sh["teacher_tbc"], no_levels=sh["no_levels"],
         foot_about=sh["footer_about"], foot_contact=sh["footer_contact"], foot_dances=sh["footer_dances"],
@@ -753,6 +753,7 @@ def footer(lang, page=None):
         <li><a href="{url(lang, 'reggaeton')}">Reggaeton</a></li></ul></div>
       <div><p class="foot-h">{t['foot_classes']}</p><ul>
         <li><a href="{url(lang, 'schedule')}">{t['nav_schedule']}</a></li>
+        <li><a href="{url(lang, 'tryouts')}">{t['nav_tryouts']}</a></li>
         <li><a href="{url(lang, 'prices')}">{t['nav_prices']}</a></li>
         <li><a href="{url(lang, 'studios')}">{t['studios_word']}</a></li></ul></div>
       <div><p class="foot-h">{t['foot_school']}</p><ul>
@@ -1139,7 +1140,7 @@ def home(lang, answer=None):
         <h2 class="q">{f['q1']}</h2>
         <div class="q-opts">{opts}</div>
       </div>
-      <p class="hero-note small"><b>{p['hero_note_label']}:</b> {p['hero_note']} <a class="link note-link" href="{url(lang, 'schedule')}">{p['browse_link']}</a></p>
+      <p class="hero-note small"><a class="note-label" href="{url(lang, 'tryouts')}"><b>{p['hero_note_label']}:</b></a> {p['hero_note']} <a class="link note-link" href="{url(lang, 'schedule')}">{p['browse_link']}</a></p>
     </div>
   </div>
 </section>"""
@@ -1219,7 +1220,8 @@ def dance_page(lang, dance):
   <p class="learn">{x['learn']}</p></div>""")
     lad_title = dp["levels_title"] if levels else p["about_title"]
     tip = p.get("back_to_back", "")
-    tip_html = f'<div class="tip"><b>{dp["tip_label"]}</b> {tip}</div>' if tip else ""
+    tip_html = (f'<div class="tip"><b>{dp["tip_label"]}</b> {tip} <a class="link" href="{url(lang, "tryouts")}">{dp["tryouts_link"]}</a></div>'
+                if tip else "")
     actions = (f'<div class="page-actions"><a class="btn btn-pink" href="{link_href(lang, BOOK)}">{t["cta"]}</a>'
                f'<a class="btn" href="{url(lang, "schedule", "?filter=" + dance)}">{dp["schedule_button"]}</a>'
                f'<a class="btn" href="{url(lang, "prices")}">{dp["prices_button"]}</a></div>')
@@ -1503,6 +1505,178 @@ def contact(lang):
     page(lang, "contact", f"{P('contact', lang)['meta_title']} | Lumos Latin", meta_desc("contact", lang, intro), body)
 
 
+# ---------------------------------------------------------------- try-outs
+def placeholder(text):
+    """A marked box for something still missing (a video, a photo, an answer). Only on the hidden vercel.app copy:
+    the live site leaves it out, so an unfinished part never reaches visitors."""
+    return f'<div class="ph-box" role="note"><b>Placeholder</b> {esc(text)}</div>' if HIDDEN else ""
+
+
+def media(img, video, label, cls):
+    """A photo, or a silent loop with the photo as its poster (the same way as the news and event cards)."""
+    if video:
+        poster = f' poster="/assets/photos/{img}"' if img else ""
+        return (f'<video class="{cls} autoloop" autoplay muted loop playsinline preload="metadata"{poster} aria-label="{esc(label)}">'
+                f'<source src="/assets/loops/{video}" type="video/mp4"></video>')
+    return f'<div class="{cls}" style="background-image:url(/assets/photos/{img})" role="img" aria-label="{esc(label)}"></div>'
+
+
+def tryouts(lang):
+    """The try-out page (/en/try-outs/, /nl/proefles/), texts in content/pages/tryouts.json, mostly in Pauline's words
+    (9 Dec 2026). The dated part (the next try-out week and its classes) leaves the page after week.hide_after; the page
+    then says the first class is €8 and points to the schedule, so ads that outlive the week still land on a true page."""
+    t, p = T[lang], P("tryouts", lang)
+    raw = page_data("tryouts")
+    check(raw["week"], f"{where('pages', 'tryouts.json')} week", dates=("show_from", "hide_after"))
+    week_on = shown(raw["week"])
+    w = p["week"]
+    by_id = {c["id"]: c for c in CLASSES}
+    nl = lang == "nl"
+
+    # -- the head: title, intro, the next try-out week, buttons; a photo beside it
+    if week_on:
+        box = (f'<div class="tw-box"><div class="tw-label">{ICONS["calendar"]}{w["label"]}</div><div class="tw-dates">{w["dates"]}</div>'
+               f'<ul class="tw-lines">{"".join(f"<li>{x}</li>" for x in w["lines"])}</ul>'
+               f'<div class="page-actions"><a class="btn btn-pink" href="#book">{w["button"]}</a>'
+               f'<a class="btn" href="{url(lang, "prices")}">{p["prices_button"]}</a></div></div>')
+    else:
+        box = (f'<div class="tw-box"><p>{p["no_week"]}</p><div class="page-actions">'
+               f'<a class="btn btn-pink" href="{url(lang, "schedule")}">{p["no_week_button"]}</a>'
+               f'<a class="btn" href="{url(lang, "prices")}">{p["prices_button"]}</a></div></div>')
+    crumbs = f'<a href="{home_url(lang)}">Home</a> · {t["nav_tryouts"]}'
+    head = f"""<section class="page-head tw-head"><div class="wrap tw-head-in">
+  <div><div class="crumbs">{crumbs}</div><h1>{p['title']} <span class="h1-more">{p['h1_more']}</span></h1><p>{p['intro']}</p>{box}</div>
+  <div class="tw-photo">{media("photo-output-43.webp", "", p['meta_title'], "tw-img")}</div>
+</div></section>"""
+
+    # -- how it works: four numbered steps
+    steps = "".join(f'<li><span class="tw-n">{i}</span><b>{x["title"]}</b><span>{x["text"]}</span></li>' for i, x in enumerate(p["steps"], 1))
+    how = f"""<section class="sec"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{p['steps_title']}</span></h2></div>
+  <ol class="tw-steps">{steps}</ol>
+</div></section>"""
+
+    # -- the try-out classes of the week, per day, each with its own Bueno booking page
+    table = ""
+    if week_on:
+        days = {}
+        for s in raw["sessions"]:
+            days.setdefault(s["date"], []).append(s)
+        blocks = []
+        for d_iso in sorted(days):
+            d = day(d_iso)
+            rows = []
+            for s in sorted(days[d_iso], key=lambda s: s["start"]):
+                c = by_id[s["class"]]
+                st = STUDIOS[c["studio"]]
+                lvl = "" if c["dance"] == "reggaeton" else f'<small>{level_name(lang, c)}</small>'
+                rows.append(f'<li><span class="sd-time">{s["start"]}–{s["end"]}</span><span class="sd-what"><b>{class_name(c)}</b>{lvl}'
+                            f'<span>{st["name"]}, {area(lang, st)}</span></span>'
+                            f'<a class="btn btn-sm btn-pink" href="https://www.bueno.nu/webshop/school/764/schedule-detail/{s["bueno"]}">{p["book_word"]} · €5</a></li>')
+            when = long_date(lang, d)
+            blocks.append(f'<div class="tw-day"><h3>{when[0].upper() + when[1:]}</h3><ul class="sd-list">{"".join(rows)}</ul></div>')
+        table = f"""<section class="sec sec-soft" id="book"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{w['table_title']}</span></h2><p>{w['table_sub']}</p></div>
+  <div class="tw-days">{''.join(blocks)}</div>
+</div></section>"""
+
+    # -- which class: four level cards with a photo (a video once Pauline has one per level)
+    lv = []
+    for x in p["levels"]:
+        vid = x.get("video", "")
+        lv.append(f'<a class="card tw-level" href="{link_href(lang, x["link"])}">{media(x["image"], vid, x["name"], "tw-level-img")}'
+                  f'<div class="tw-level-body"><span class="tw-tag">{x["classes"]}</span><h3>{x["name"]}</h3><p>{x["text"]}</p>'
+                  f'{"" if vid else placeholder(raw["placeholders"]["level_video"])}</div></a>')
+    levels = f"""<section class="sec"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{p['levels_title']}</span></h2><p>{p['levels_sub']}</p></div>
+  <div class="grid g4 tw-levels">{''.join(lv)}</div>
+  {placeholder(raw["placeholders"]["quiz"])}
+  <div class="page-actions"><a class="btn" href="{home_url(lang, chooser())}">{p['finder_button']}</a></div>
+</div></section>"""
+
+    # -- the first hour, as a timeline beside a class photo
+    hour_items = "".join(f'<li><b>{x["title"]}</b><span>{x["text"]}</span></li>' for x in p["hour"])
+    hour = f"""<section class="sec sec-soft"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{p['hour_title']}</span></h2><p>{p['hour_sub']}</p></div>
+  <div class="tw-split"><ol class="tw-timeline">{hour_items}</ol>
+  <div>{media(p["hour_image"], "", p["hour_title"], "tw-img tw-img-tall")}{placeholder(raw["placeholders"]["welcome_photo"])}{placeholder(raw["placeholders"]["first_class_video"])}</div></div>
+</div></section>"""
+
+    # -- nerves and rhythm: Pauline's own answers, with the smiling loop from a social
+    nerves = f"""<section class="sec"><div class="wrap">
+  <div class="tw-split tw-split-rev"><div>{media(p["nerves_image"], p["nerves_video"], p["nerves_title"], "tw-img")}</div>
+  <div><div class="sec-title"><h2><span class="hl">{p['nerves_title']}</span></h2></div>{paras(p['nerves_text'], lang)}
+  <div class="tip tw-rhythm"><b>{p['rhythm_title']}</b> {p['rhythm_text']}</div></div></div>
+</div></section>"""
+
+    # -- what to wear and bring: the three worry icons of the dance pages
+    wear_cards = "".join(f'<div class="card worry"><h3>{WORRY_ICONS[(1, 2, 0)[i % 3]]}{x["title"]}</h3><p>{x["text"]}</p></div>'
+                         for i, x in enumerate(p["wear"]))
+    wear = f"""<section class="sec sec-soft"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{p['wear_title']}</span></h2></div>
+  <div class="grid g3">{wear_cards}</div>
+</div></section>"""
+
+    # -- students' own words (English, as written), without names until Pauline has their yes
+    q_cards = "".join(f'<div class="card quote"><blockquote lang="en">{esc(x["quote"])}</blockquote>'
+                      + (f'<cite>{esc(x["name"])}</cite>' if x["name"] else "") + "</div>" for x in raw["stories"])
+    stories = f"""<section class="sec"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{p['stories_title']}</span></h2></div>
+  <div class="grid g3">{q_cards}</div>
+  {placeholder(raw["placeholders"]["story_names"])}
+</div></section>"""
+
+    # -- after the try-out: membership, punch card, beginners course
+    a_cards = "".join(f'<div class="card price-card tw-after"><h3>{x["name"]}</h3><div class="what">{x["price"]}</div><p>{x["text"]}</p>'
+                      f'<a class="btn" href="{link_href(lang, x["link"])}">{x["button"]}</a></div>' for x in p["after"])
+    after = f"""<section class="sec sec-soft"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{p['after_title']}</span></h2><p>{p['after_sub']}</p></div>
+  <div class="grid g3">{a_cards}</div>
+  {placeholder(raw["placeholders"]["punch_discount"])}
+</div></section>"""
+
+    # -- the same week: socials and more, open to everyone
+    during = ""
+    if week_on:
+        ev = []
+        for x in p["during"]:
+            d = day(x["date"])
+            ev.append(f'<article class="ev-item"><div class="date-box"><div class="m">{MONTH_SHORT[lang][d.month - 1]}</div><div class="d">{d.day}</div>'
+                      f'<div class="w">{WEEKDAY[lang][d.weekday()]}</div></div><div><h3><a href="{link_href(lang, x["link"])}">{x["title"]}</a></h3>'
+                      f'<ul class="meta"><li>{x["time"]}</li><li>{maps_link(lang, x["place"])}</li></ul><p>{x["text"]}</p></div>'
+                      f'{media(x["image"], x["video"], x["title"], "ev-img")}</article>')
+        during = f"""<section class="sec"><div class="wrap">
+  <div class="sec-title"><h2><span class="hl">{p['during_title']}</span></h2><p>{p['during_sub']}</p></div>
+  <div class="ev-list">{''.join(ev)}</div>
+  {placeholder(raw["placeholders"]["during_more"])}
+</div></section>"""
+    else:
+        during = f"""<section class="sec"><div class="wrap"><p class="note-line">{p['during_sub']} <a class="link" href="{url(lang, 'events')}">{t['nav_events']}</a></p></div></section>"""
+
+    # -- Pauline's tip
+    tip = f"""<section class="sec sec-soft"><div class="wrap" style="max-width:820px">
+  <figure class="tw-quote"><blockquote>{p['tip']}</blockquote><figcaption><b>{p['tip_title']}</b> · {p['tip_name']}</figcaption></figure>
+</div></section>"""
+
+    # -- questions: shown on the page and, word for word, as FAQPage data for Google; dated ones leave after their date
+    faq = [x for x in p["faq"] if shown(x)]
+    f_html = "".join(f"<details><summary>{x['question']}</summary><p>{x['answer']}</p></details>" for x in faq)
+    faq_ld = jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": cap(x["question"]), "acceptedAnswer": {"@type": "Answer", "text": cap(x["answer"])}} for x in faq]})
+    faq_sec = f"""<section class="sec"><div class="wrap" style="max-width:820px">
+  <div class="sec-title"><h2><span class="hl">{p['faq_title']}</span></h2></div>
+  <div class="faq">{f_html}</div>
+</div></section>"""
+
+    first = f'<a class="btn btn-pink" href="#book">{w["button"]}</a>' if week_on else f'<a class="btn btn-pink" href="{url(lang, "schedule")}">{p["no_week_button"]}</a>'
+    cta = f"""<section class="sec cta-band"><div class="wrap"><h2>{p['cta_title']}</h2><div class="page-actions">{first}
+  <a class="btn" href="{url(lang, 'prices')}">{p['prices_button']}</a><a class="btn" href="{WA}">WhatsApp</a></div></div></section>"""
+
+    body = head + how + table + levels + hour + nerves + wear + stories + after + during + tip + faq_sec + cta
+    desc = w["meta_description"] if week_on else p["meta_description"]
+    page(lang, "tryouts", f"{p['meta_title']} | Lumos Latin", desc, body, head=faq_ld)
+
+
 # ---------------------------------------------------------------- privacy
 def privacy(lang):
     """The privacy and cookie policy, taken word for word from the old lumoslatin.nl/privacy-policy (English),
@@ -1608,6 +1782,7 @@ def main():
         teachers_page(lang)
         contact(lang)
         privacy(lang)
+        tryouts(lang)
     root_files()  # after the pages, so the sitemap lists them all
     print("written to", os.path.normpath(ROOT))
 

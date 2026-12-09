@@ -618,6 +618,10 @@ collections:
       label: 'Menu: Teachers'
       widget: object
       fields: *english_dutch
+    - name: nav_tryouts
+      label: 'Menu: Try-outs (footer)'
+      widget: object
+      fields: *english_dutch
     - name: nav_dances
       label: 'Menu: Dances'
       widget: object
@@ -1878,6 +1882,10 @@ collections:
     label: Dance pages (shared parts)
     file: content/pages/dances.json
     fields:
+    - name: tryouts_link
+      label: Link to the try-out page (after the two-levels tip)
+      widget: object
+      fields: *english_dutch
     - name: schedule_button
       label: Schedule button
       widget: object
@@ -2612,6 +2620,149 @@ collections:
       label: Faq title
       widget: object
       fields: *english_dutch
+  - name: tryouts
+    label: Try-outs
+    file: content/pages/tryouts.json
+    fields:
+    - {name: meta_title, label: Title in Google and the browser tab, widget: object, fields: *english_dutch}
+    - {name: meta_description, label: Description in Google (when no try-out week is shown), widget: object, fields: *english_dutch_long}
+    - {name: title, label: Page title (the marked word stays in the span), widget: object, fields: *english_dutch}
+    - {name: h1_more, label: Line under the title, widget: object, fields: *english_dutch}
+    - {name: intro, label: Intro, widget: object, fields: *english_dutch_long}
+    - name: week
+      label: Next try-out week
+      widget: object
+      hint: Shown until the Hide after day. After that the page says the first class is €8 and points to the schedule.
+      fields:
+      - {name: show_from, label: Show from, widget: datetime, type: date, format: YYYY-MM-DD, required: false}
+      - {name: hide_after, label: Hide after (last day of the try-out week), widget: datetime, type: date, format: YYYY-MM-DD, required: false}
+      - {name: meta_description, label: Description in Google during the week, widget: object, fields: *english_dutch_long}
+      - {name: label, label: Label, widget: object, fields: *english_dutch}
+      - {name: dates, label: Dates, widget: object, fields: *english_dutch}
+      - {name: lines, label: Lines, widget: list, required: false, fields: *english_dutch, summary: '{{en}}'}
+      - {name: button, label: Button, widget: object, fields: *english_dutch}
+      - {name: table_title, label: Class list title, widget: object, fields: *english_dutch}
+      - {name: table_sub, label: Class list intro, widget: object, fields: *english_dutch_long}
+    - {name: no_week, label: Text when no try-out week is planned, widget: object, fields: *english_dutch_long}
+    - {name: no_week_button, label: Button when no try-out week is planned, widget: object, fields: *english_dutch}
+    - {name: prices_button, label: Prices button, widget: object, fields: *english_dutch}
+    - name: sessions
+      label: Try-out classes of the week
+      widget: list
+      required: false
+      summary: '{{date}} {{start}} {{class}}'
+      fields:
+      - {name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD}
+      - {name: start, label: Start time (HH:MM), widget: string}
+      - {name: end, label: End time (HH:MM), widget: string}
+      - {name: class, label: Class code (e.g. mon-s1), widget: string}
+      - {name: bueno, label: Bueno try-out number, widget: number, value_type: int, hint: The number at the end of the Bueno link of this try-out.}
+    - {name: book_word, label: Book button word, widget: object, fields: *english_dutch}
+    - {name: steps_title, label: How it works title, widget: object, fields: *english_dutch}
+    - name: steps
+      label: How it works steps
+      widget: list
+      summary: '{{title.en}}'
+      fields:
+      - {name: title, label: Title, widget: object, fields: *english_dutch}
+      - {name: text, label: Text, widget: object, fields: *english_dutch_long}
+    - {name: levels_title, label: Levels title, widget: object, fields: *english_dutch}
+    - {name: levels_sub, label: Levels intro, widget: object, fields: *english_dutch_long}
+    - name: levels
+      label: Level cards
+      widget: list
+      summary: '{{name.en}}'
+      fields:
+      - {name: name, label: Name, widget: object, fields: *english_dutch}
+      - {name: classes, label: Classes tag, widget: string}
+      - {name: text, label: Text, widget: object, fields: *english_dutch_long}
+      - {name: image, label: Photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+      - {name: video, label: Video loop of this level, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
+      - {name: link, label: Link (page key, e.g. salsa#level-1), widget: string}
+    - {name: finder_button, label: Questions button, widget: object, fields: *english_dutch}
+    - {name: hour_title, label: First hour title, widget: object, fields: *english_dutch}
+    - {name: hour_sub, label: First hour intro, widget: object, fields: *english_dutch}
+    - name: hour
+      label: First hour steps
+      widget: list
+      summary: '{{title.en}}'
+      fields:
+      - {name: title, label: Title, widget: object, fields: *english_dutch}
+      - {name: text, label: Text, widget: object, fields: *english_dutch_long}
+    - {name: hour_image, label: First hour photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+    - {name: nerves_title, label: Nerves title, widget: object, fields: *english_dutch}
+    - {name: nerves_text, label: Nerves text (one paragraph per line), widget: object, fields: *english_dutch_long}
+    - {name: nerves_video, label: Nerves video loop, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
+    - {name: nerves_image, label: Nerves photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+    - {name: rhythm_title, label: Rhythm title, widget: object, fields: *english_dutch}
+    - {name: rhythm_text, label: Rhythm text, widget: object, fields: *english_dutch_long}
+    - {name: wear_title, label: What to wear title, widget: object, fields: *english_dutch}
+    - name: wear
+      label: What to wear cards
+      widget: list
+      summary: '{{title.en}}'
+      fields:
+      - {name: title, label: Title, widget: object, fields: *english_dutch}
+      - {name: text, label: Text, widget: object, fields: *english_dutch_long}
+    - {name: stories_title, label: Students title, widget: object, fields: *english_dutch}
+    - name: stories
+      label: Student quotes (English, as written)
+      widget: list
+      fields:
+      - {name: quote, label: Quote, widget: text}
+      - {name: name, label: Name (only with the student's yes), widget: string, required: false}
+    - {name: after_title, label: After the try-out title, widget: object, fields: *english_dutch}
+    - {name: after_sub, label: After the try-out intro, widget: object, fields: *english_dutch}
+    - name: after
+      label: After the try-out cards
+      widget: list
+      summary: '{{name.en}}'
+      fields:
+      - {name: name, label: Name, widget: object, fields: *english_dutch}
+      - {name: price, label: Price line, widget: object, fields: *english_dutch}
+      - {name: text, label: Text, widget: object, fields: *english_dutch_long}
+      - {name: link, label: Link (page key or address), widget: string}
+      - {name: button, label: Button, widget: object, fields: *english_dutch}
+    - {name: during_title, label: Same week title, widget: object, fields: *english_dutch}
+    - {name: during_sub, label: Same week intro, widget: object, fields: *english_dutch_long}
+    - name: during
+      label: Same week events
+      widget: list
+      required: false
+      summary: '{{date}} {{title.en}}'
+      fields:
+      - {name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD}
+      - {name: time, label: Time, widget: string}
+      - {name: title, label: Title, widget: object, fields: *english_dutch}
+      - {name: place, label: Place, widget: string}
+      - {name: text, label: Text, widget: object, fields: *english_dutch_long}
+      - {name: image, label: Photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+      - {name: video, label: Video loop, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
+      - {name: link, label: Link (page key or address), widget: string}
+    - {name: tip_title, label: Tip title, widget: object, fields: *english_dutch}
+    - {name: tip, label: Tip, widget: object, fields: *english_dutch_long}
+    - {name: tip_name, label: Tip by, widget: object, fields: *english_dutch}
+    - {name: faq_title, label: Questions title, widget: object, fields: *english_dutch}
+    - name: faq
+      label: Questions (also sent to Google as FAQ data)
+      widget: list
+      summary: '{{question.en}}'
+      fields:
+      - {name: question, label: Question, widget: object, fields: *english_dutch}
+      - {name: answer, label: Answer, widget: object, fields: *english_dutch_long}
+      - {name: hide_after, label: Hide after, widget: datetime, type: date, format: YYYY-MM-DD, required: false}
+    - {name: cta_title, label: Closing title, widget: object, fields: *english_dutch}
+    - name: placeholders
+      label: Notes for missing parts (only on the hidden preview)
+      widget: object
+      fields:
+      - {name: level_video, label: Level video, widget: string}
+      - {name: quiz, label: Quiz, widget: text}
+      - {name: welcome_photo, label: Welcome photo, widget: string}
+      - {name: first_class_video, label: First class video, widget: string}
+      - {name: story_names, label: Student names, widget: string}
+      - {name: during_more, label: More that week, widget: string}
+      - {name: punch_discount, label: Punch card discount, widget: string}
   - name: privacy
     label: Privacy
     file: content/pages/privacy.json

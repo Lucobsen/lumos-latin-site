@@ -135,6 +135,10 @@
     "en": "Pay per class: punch card, membership or single class (€17)",
     "nl": "Je betaalt per les: strippenkaart, lidmaatschap of losse les (€17)"
   },
+  "nav_tryouts": {
+    "en": "Try-outs",
+    "nl": "Proefles"
+  },
   "wa_close": {
     "en": "Close",
     "nl": "Sluiten"

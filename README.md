@@ -18,7 +18,7 @@ Edit the JSON files in `content/`, run `python tools/build_prototype.py` and pus
 - News cards on the home page: one file per card in `content/news/`, shown in the order of their `date`.
 - Studios: one file per studio in `content/studios/` (address, Google Maps link and map coordinates, Bueno location ids). Teachers: `content/teachers/`.
 - Prices, memberships and the reggaeton price strip: `content/prices.json`. Reviews: `content/reviews.json`. Questions on the contact page: `content/faq.json`.
-- Page texts: `content/pages/`, one file per page, plus `shared.json` (menu, footer, short labels), `dances.json` (texts all three dance pages share), `finder.json` (the two questions on the home page) and `start.json` (the answer pages).
+- Page texts: `content/pages/`, one file per page, plus `shared.json` (menu, footer, short labels), `dances.json` (texts all three dance pages share), `finder.json` (the two questions on the home page), `start.json` (the answer pages) and `tryouts.json` (the try-out page, /en/try-outs/ and /nl/proefles/: the next try-out week with its classes, which leaves the page after `week.hide_after`, and the questions that also go to Google as FAQ data).
 - Phone, WhatsApp, email, social links, the site address, course dates and the look settings: `content/settings.json`.
 
 Events, news cards, the "More info" extras on the answer pages and the `notices` on a page (such as the try-out line at the top of the home page, or the sticker and the free social on a studio card) can have a `show_from` and a `hide_after` date. The build keeps an item only from the first date up to and including the second; an empty field means no limit. An event or news card always needs its own `date`. If a date or a text is not right, the build stops and names the file and the field. Dates only change the site when it is rebuilt, so rebuild after a date has passed. To see the site as it will be on another day, run `python tools/build_prototype.py --today 2026-11-05`, and run it again without `--today` before you push.
@@ -43,7 +43,7 @@ On the real site, people sign in with a GitHub account that has write access to 
 
 - Every page has a self canonical, `hreflang` for en, nl and x-default, Open Graph and Twitter tags, and a share image at `/assets/og-image.jpg`.
 - The home pages carry DanceSchool JSON-LD (phone, email, the three studio addresses, the social links). The events pages carry Event JSON-LD for upcoming events.
-- `sitemap.xml` lists the 22 pages. The answer pages under `/start/` are left out on purpose and canonical to their home page.
+- `sitemap.xml` lists every page the build writes (28 on 9 Dec 2026, past events left out). The answer pages under `/start/` are left out on purpose and canonical to their home page.
 - Redirects from the old addresses are in `vercel.json` (generated from `OLD_URLS` in the generator): `/salsa`, `/bachata`, `/reggaeton`, `/schedule`, `/prices`, `/locations` (now studios), `/events`, `/contact`, `/privacy-policy`, `/courses` (to prices), `/workshops` (to events) and `/blog` (to the home page) go to the matching `/en/` page for good, so the current rankings carry over. The privacy policy is its own page now (`/en/privacy/`, `/nl/privacy/`), with its text in `content/pages/privacy.json`.
 - After launch: in Google Search Console, verify lumoslatin.nl (DNS record or the Vercel integration) and submit `https://www.lumoslatin.nl/sitemap.xml`. If the school already has a Search Console property, keep it and ask for access.
 
