@@ -2763,9 +2763,6 @@ collections:
       - {name: quiz, label: Quiz, widget: text}
       - {name: welcome_photo, label: Welcome photo, widget: string}
       - {name: first_class_video, label: First class video, widget: string}
-      - {name: story_names, label: Student names, widget: string}
-      - {name: during_more, label: More that week, widget: string}
-      - {name: punch_discount, label: Punch card discount, widget: string}
   - name: privacy
     label: Privacy
     file: content/pages/privacy.json

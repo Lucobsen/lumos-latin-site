@@ -119,8 +119,8 @@
         "nl": "Strippenkaart"
       },
       "text": {
-        "en": "Hop into a class whenever it suits you, for the most flexibility. On holiday? Your credits can be extended. Came to your try-out? You get €10 off.",
-        "nl": "Stap in wanneer het jou uitkomt, voor de meeste vrijheid. Op vakantie? Je tegoed kan verlengd worden. Was je bij je proefles? Dan krijg je €10 korting."
+        "en": "Hop into a class whenever it suits you, for the most flexibility. On holiday? Your credits can be extended.",
+        "nl": "Stap in wanneer het jou uitkomt, voor de meeste vrijheid. Op vakantie? Je tegoed kan verlengd worden."
       },
       "price": {
         "en": "€95 for 6 classes",
@@ -388,11 +388,8 @@
   },
   "placeholders": {
     "quiz": "Pauline's idea: a short quiz here that picks your class, a bit more detailed than the home page, including how nervous you are. Not built yet.",
-    "during_more": "Game Night or workshop in the try-out week: none planned yet. Add one here when it is set.",
     "first_class_video": "60-second video of a beginners try-out (the content plan's 'first class' video): still to come",
     "level_video": "Video of this level, 10 to 20 seconds: still to come from Pauline",
-    "punch_discount": "€10 punch card discount: Pauline wrote it is 'not available on our website'. Show it here or not? To confirm.",
-    "story_names": "Name and source of each quote (Google review?) and the student's yes to show it: to confirm with Pauline",
     "welcome_photo": "Photo of the welcome at the door (check-in with a team member): still to come"
   },
   "rhythm_text": {
@@ -505,8 +502,8 @@
         "nl": "Vond je het leuk? Blijf"
       },
       "text": {
-        "en": "Join the school with a punch card or a membership. Came to your try-out? You get €10 off a punch card.",
-        "nl": "Word lid met een strippenkaart of een lidmaatschap. Was je bij je proefles? Dan krijg je €10 korting op een strippenkaart."
+        "en": "Join the school with a punch card or a membership.",
+        "nl": "Word lid met een strippenkaart of een lidmaatschap."
       }
     }
   ],
@@ -516,15 +513,15 @@
   },
   "stories": [
     {
-      "name": "",
+      "name": "Google review",
       "quote": "When I was fifteen, I took a few ballroom dancing lessons. My teacher at the time ended my lessons with the statement: rhythm isn't for me. I won't be able to do this. When my fiancé uttered the dreaded words: “I want to learn salsa,” I felt a deep-seated panic. But five lessons later, we are dancing salsa all evening in our house, and he spins me around the entire living room. Salsa is definitely something you can learn, especially at Lumos."
     },
     {
-      "name": "",
+      "name": "Google review",
       "quote": "Absolutely exceptional learning experience, friendly, supportive and respectful teachers. All of them teach newbies with care and support. They made me decide to continue learning and loving Salsa more."
     },
     {
-      "name": "",
+      "name": "Google review",
       "quote": "So happy we came across that one ad on IG for a try out and now building up! Pauline and Moazam are attentive and involved, welcoming to beginners and gentle with their feedback, building a community."
     }
   ],

@@ -1627,13 +1627,12 @@ def tryouts(lang):
   <div class="grid g3">{wear_cards}</div>
 </div></section>"""
 
-    # -- students' own words (English, as written), without names until Pauline has their yes
+    # -- students' own words (English, as written), from Google reviews (Pauline, 9 Dec 2026)
     q_cards = "".join(f'<div class="card quote"><blockquote lang="en">{esc(x["quote"])}</blockquote>'
                       + (f'<cite>{esc(x["name"])}</cite>' if x["name"] else "") + "</div>" for x in raw["stories"])
     stories = f"""<section class="sec"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['stories_title']}</span></h2></div>
   <div class="grid g3">{q_cards}</div>
-  {placeholder(raw["placeholders"]["story_names"])}
 </div></section>"""
 
     # -- after the try-out: membership, punch card, beginners course
@@ -1642,7 +1641,6 @@ def tryouts(lang):
     after = f"""<section class="sec sec-soft"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['after_title']}</span></h2><p>{p['after_sub']}</p></div>
   <div class="grid g3">{a_cards}</div>
-  {placeholder(raw["placeholders"]["punch_discount"])}
 </div></section>"""
 
     # -- the same week: socials and more, open to everyone
@@ -1658,7 +1656,6 @@ def tryouts(lang):
         during = f"""<section class="sec"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['during_title']}</span></h2><p>{p['during_sub']}</p></div>
   <div class="ev-list">{''.join(ev)}</div>
-  {placeholder(raw["placeholders"]["during_more"])}
 </div></section>"""
     else:
         during = f"""<section class="sec"><div class="wrap"><p class="note-line">{p['during_sub']} <a class="link" href="{url(lang, 'events')}">{t['nav_events']}</a></p></div></section>"""
