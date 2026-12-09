@@ -1237,7 +1237,7 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .ph-box { margin: 12px 0; padding: 10px 12px; border: 2px dashed #e04f9f; border-radius: var(--r); background: #fff5fa; color: #6d1748; font-size: 14px; line-height: 1.4; }
 .ph-box b { display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 4px; background: #e04f9f; color: #fff; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
 .tw-level .ph-box { margin: auto 0 0; font-size: 13px; }
-.sec .ph-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; border: 2px dashed #e04f9f; background: #fff5fa; color: #6d1748; font-size: 14px; line-height: 1.4; }
+.ph-media.ph-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; border: 2px dashed #e04f9f; background: #fff5fa; color: #6d1748; font-size: 14px; line-height: 1.4; }
 .ph-media b { padding: 2px 6px; border-radius: 4px; background: #e04f9f; color: #fff; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
 .tw-quote figcaption { display: flex; align-items: center; gap: 14px; }
 .tw-face { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #f4f2ec center / cover no-repeat; }
