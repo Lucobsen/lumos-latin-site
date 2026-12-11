@@ -32,7 +32,7 @@
   /* ---------- try-out loops: play only on hover (mouse) or on a tap (phone) ---------- */
   /* Amin, 11 Dec 2026: "only play videos when i hover". No autoplay, also not with motion turned off.
      Mouse: plays while the pointer is over it, and back to its first frame when the pointer leaves.
-     Touch or pen: a tap plays or pauses it, and does not open the level page the card links to. */
+     Touch or pen: a tap plays or pauses it. */
   document.querySelectorAll("video.hoverloop").forEach(function (v) {
     var box = v.parentElement, lastType = "mouse";
     var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
@@ -43,11 +43,29 @@
     v.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !still) play(); });
     v.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") reset(); });
     v.addEventListener("click", function (e) {
-      if (lastType === "mouse" && !still) return;  /* a mouse click follows the card link as before */
+      if (lastType === "mouse" && !still) return;  /* with a mouse, hover already plays it */
       e.preventDefault();
       if (v.paused) play(); else v.pause();
     });
   });
+
+  /* ---------- try-out steps: closed on a phone, open on a bigger screen (Pauline, 11 Dec 2026) ---------- */
+  var steps = document.querySelectorAll("details.tw-step");
+  if (steps.length && window.matchMedia) {
+    var narrow = window.matchMedia("(max-width: 760px)");
+    var setSteps = function () {
+      steps.forEach(function (d) {
+        d.open = !narrow.matches;
+        d.querySelector("summary").tabIndex = narrow.matches ? 0 : -1;  /* no tab stop where it cannot close */
+      });
+    };
+    steps.forEach(function (d) {
+      /* on a big screen the keyboard cannot close a step either (Sonnet review, 11 Dec 2026) */
+      d.querySelector("summary").addEventListener("click", function (e) { if (!narrow.matches) e.preventDefault(); });
+    });
+    setSteps();
+    if (narrow.addEventListener) narrow.addEventListener("change", setSteps);
+  }
 
   /* ---------- menu and dropdown ---------- */
   var menuBtn = document.querySelector(".menu-btn");

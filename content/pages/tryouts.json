@@ -94,6 +94,11 @@
           "label": "Salsa",
           "image": "level-salsa-3.jpg",
           "video": "level-salsa-3.mp4"
+        },
+        {
+          "label": "Salsa",
+          "image": "level-salsa-3b.jpg",
+          "video": "level-salsa-3b.mp4"
         }
       ]
     },
@@ -118,8 +123,8 @@
         },
         {
           "label": "Reggaeton",
-          "image": "level-reggaeton-2.jpg",
-          "video": "level-reggaeton-2.mp4"
+          "image": "level-reggaeton-3.jpg",
+          "video": "level-reggaeton-3.mp4"
         }
       ]
     }
@@ -438,6 +443,10 @@
     "nl": "Je eerste uur"
   },
   "hour_video": "",
+  "levels_button": {
+    "en": "See the try-out schedule",
+    "nl": "Bekijk het rooster van de proefweek"
+  },
   "levels_sub": {
     "en": "In a try-out week you can try every class: salsa, bachata and reggaeton.",
     "nl": "In een proefweek kun je elke les proberen: salsa, bachata en reggaeton."
@@ -575,8 +584,8 @@
     },
     {
       "title": {
-        "en": "Add happy dancing to your life",
-        "nl": "Breng dansplezier in je leven"
+        "en": "Add more happy dancing to your life",
+        "nl": "Breng meer dansplezier in je leven"
       },
       "text": {
         "en": "Become a valued member of the school and our Latin community. Continue with a course, punch card or membership.",
@@ -702,8 +711,8 @@
       "nl": "Klik op een les om te boeken in ons Bueno-rooster. Daar staat ook de beschrijving van de les en welk niveau je nodig hebt."
     },
     "table_title": {
-      "en": "Try-out classes, 4 to 6 January",
-      "nl": "Proeflessen, 4 t/m 6 januari"
+      "en": "Try-out schedule of 4 to 6 January",
+      "nl": "Rooster van de proefweek, 4 t/m 6 januari"
     }
   },
   "whatsapp_button": {

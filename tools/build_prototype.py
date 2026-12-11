@@ -1590,8 +1590,10 @@ def tryouts(lang):
   <div class="tw-photo{' has-testi' if testi else ''}">{slot(p.get("head_image", ""), p.get("head_video", ""), meta_title, "tw-img", ph.get("head_media"))}{testi}</div>
 </div></section>"""
 
-    # -- how it works: four numbered steps
-    steps = "".join(f'<li><span class="tw-n">{i}</span><b>{x["title"]}</b><span>{x["text"]}</span></li>' for i, x in enumerate(p["steps"], 1))
+    # -- how it works: four numbered steps; on a phone each one opens and closes (Pauline, 11 Dec 2026), so the
+    # page stays short. They are open in the HTML; app.js closes them on a narrow screen.
+    steps = "".join(f'<li><details class="tw-step" open><summary><span class="tw-n">{i}</span><b>{x["title"]}</b></summary>'
+                    f'<span>{x["text"]}</span></details></li>' for i, x in enumerate(p["steps"], 1))
     how = f"""<section class="sec"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['steps_title']}</span></h2></div>
   <ol class="tw-steps">{steps}</ol>
@@ -1647,8 +1649,12 @@ def tryouts(lang):
             top = f'<div class="tw-level-img tw-lv-pair n{len(vids)}">{pics}</div>'
         else:
             top = slot(x["image"], x.get("video", ""), x["name"], "tw-level-img", ph.get("level_media"))
-        lv.append(f'<a class="card tw-level" href="{link_href(lang, x["link"])}">{top}'
-                  f'<div class="tw-level-body"><span class="tw-tag">{x["classes"]}</span><h3>{x["name"]}</h3><p>{x["text"]}</p></div></a>')
+        # each card has a button to the try-out schedule (Pauline, 11 Dec 2026); with no week shown, to the normal schedule.
+        # The level name keeps the link to its dance page.
+        to = ("#book", p["levels_button"]) if week_on else (url(lang, "schedule"), p["no_week_button"])
+        lv.append(f'<div class="card tw-level">{top}'
+                  f'<div class="tw-level-body"><span class="tw-tag">{x["classes"]}</span><h3><a href="{link_href(lang, x["link"])}">{x["name"]}</a></h3>'
+                  f'<p>{x["text"]}</p><a class="btn btn-sm btn-pink tw-level-btn" href="{to[0]}">{to[1]}</a></div></div>')
     levels = f"""<section class="sec"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['levels_title']}</span></h2><p>{p['levels_sub']}</p></div>
   <div class="grid g4 tw-levels">{''.join(lv)}</div>
@@ -1732,7 +1738,8 @@ def tryouts(lang):
     cta = f"""<section class="sec cta-band"><div class="wrap"><h2>{p['cta_title']}</h2><div class="page-actions">{first}
   <a class="btn" href="{url(lang, 'prices')}">{p['prices_button']}</a><a class="btn" href="{WA}">{p.get('whatsapp_button') or 'WhatsApp'}</a></div></div></section>"""
 
-    body = head + how + table + levels + hour + nerves + wear + stories + after + during + tip + faq_sec + cta
+    # the classes right under the top, so the videos come early (Pauline, 11 Dec 2026)
+    body = head + levels + how + table + hour + nerves + wear + stories + after + during + tip + faq_sec + cta
     desc = w["meta_description"] if week_on else p["meta_description"]
     page(lang, "tryouts", f"{meta_title} | Lumos Latin", desc, body, head=faq_ld)
 

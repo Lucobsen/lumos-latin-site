@@ -2694,6 +2694,7 @@ collections:
       - {name: text, label: Text, widget: object, fields: *english_dutch_long}
     - {name: levels_title, label: Levels title, widget: object, fields: *english_dutch}
     - {name: levels_sub, label: Levels intro, widget: object, fields: *english_dutch_long}
+    - {name: levels_button, label: Button on each level card (goes to the try-out schedule; with no try-out week it goes to the normal schedule), widget: object, fields: *english_dutch}
     - name: levels
       label: Level cards
       widget: list
@@ -2713,7 +2714,7 @@ collections:
         - {name: label, label: Dance shown on the video, widget: string}
         - {name: video, label: Video loop, widget: file, media_folder: /prototype/assets/loops, public_folder: ''}
         - {name: image, label: Still shown before it plays, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
-      - {name: link, label: Link (page key, e.g. salsa#level-1), widget: string}
+      - {name: link, label: Link on the level name (page key, e.g. salsa#level-1), widget: string}
     - {name: hour_title, label: First hour title, widget: object, fields: *english_dutch}
     - {name: hour_sub, label: First hour intro, widget: object, fields: *english_dutch}
     - name: hour
