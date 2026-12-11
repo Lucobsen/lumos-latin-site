@@ -2655,14 +2655,13 @@ collections:
       - {name: button, label: Button, widget: object, fields: *english_dutch}
       - {name: table_title, label: Class list title, widget: object, fields: *english_dutch}
       - {name: table_sub, label: Class list intro, widget: object, fields: *english_dutch_long}
-      - name: day_photos
-        label: Photo under a day's classes (desktop only)
-        widget: list
+      - name: day_photo
+        label: Photo under the quietest day (desktop only)
+        widget: image
         required: false
-        summary: '{{date}}'
-        fields:
-        - {name: date, label: Day, widget: datetime, type: date, format: YYYY-MM-DD}
-        - {name: image, label: Photo, widget: image, media_folder: /prototype/assets/photos, public_folder: ''}
+        media_folder: /prototype/assets/photos
+        public_folder: ''
+        hint: The site puts it under the day with the fewest classes by itself. When every day has the same number of classes, it is left out.
     - {name: no_week, label: Text when no try-out week is planned, widget: object, fields: *english_dutch_long}
     - {name: no_week_button, label: Button when no try-out week is planned, widget: object, fields: *english_dutch}
     - {name: prices_button, label: Prices button, widget: object, fields: *english_dutch}

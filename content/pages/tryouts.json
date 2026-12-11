@@ -678,12 +678,7 @@
       "en": "Monday 4 to Wednesday 6 January",
       "nl": "Maandag 4 t/m woensdag 6 januari"
     },
-    "day_photos": [
-      {
-        "date": "2027-01-05",
-        "image": "tryout-tuesday.jpg"
-      }
-    ],
+    "day_photo": "tryout-tuesday.jpg",
     "h1_more": {
       "en": "",
       "nl": "In Amsterdam, voor €5"

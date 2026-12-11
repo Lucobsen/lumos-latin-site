@@ -1603,8 +1603,14 @@ def tryouts(lang):
         days = {}
         for s in raw["sessions"]:
             days.setdefault(s["date"], []).append(s)
-        # a photo under a day's classes, on desktop only, where that day has fewer classes (Pauline, 11 Dec 2026)
-        day_photos = {x["date"]: x["image"] for x in raw["week"].get("day_photos") or [] if x.get("image")}
+        # one photo under the classes of the quietest day, on desktop only, to fill its empty space (Pauline, 11 Dec 2026).
+        # The build picks the day each week (Amin, 11 Dec 2026, "1 a"): the day with the fewest classes, the earliest one
+        # on a tie. When every day has the same number of classes there is no empty space, so no photo.
+        photo_day = None
+        if raw["week"].get("day_photo") and len(days) > 1:
+            counts = {d_iso: len(v) for d_iso, v in days.items()}
+            if min(counts.values()) < max(counts.values()):
+                photo_day = min(sorted(counts), key=lambda d_iso: counts[d_iso])
         names = p["class_names"]  # "Salsa 1 - Absolute Beginner", on this page only (Pauline, 10 Dec 2026)
         blocks = []
         for d_iso in sorted(days):
@@ -1621,8 +1627,8 @@ def tryouts(lang):
                             f'<span>{st["name"]}, {area(lang, st)}</span></span>'
                             f'<a class="btn btn-sm btn-pink" href="https://www.bueno.nu/webshop/school/764/schedule-detail/{s["bueno"]}">{p["book_word"]} · €5</a></li>')
             when = long_date(lang, d)
-            pic = (f'<div class="tw-day-img" style="background-image:url(/assets/photos/{day_photos[d_iso]})" role="img" aria-label="{esc(p["day_photo_label"])}"></div>'
-                   if d_iso in day_photos else "")
+            pic = (f'<div class="tw-day-img" style="background-image:url(/assets/photos/{raw["week"]["day_photo"]})" role="img" aria-label="{esc(p["day_photo_label"])}"></div>'
+                   if d_iso == photo_day else "")
             blocks.append(f'<div class="tw-day"><h3>{when[0].upper() + when[1:]}</h3><ul class="sd-list">{"".join(rows)}</ul>{pic}</div>')
         table = f"""<section class="sec sec-soft" id="book"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{w['table_title']}</span></h2><p>{w['table_sub']}</p></div>
