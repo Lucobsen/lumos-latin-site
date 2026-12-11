@@ -208,6 +208,26 @@
       "permanent": false
     },
     {
+      "source": "/en/events/2026-10-08-lumos-game-night",
+      "destination": "/en/events/",
+      "permanent": false
+    },
+    {
+      "source": "/en/events/2026-10-08-lumos-game-night/",
+      "destination": "/en/events/",
+      "permanent": false
+    },
+    {
+      "source": "/nl/evenementen/2026-10-08-lumos-game-night",
+      "destination": "/nl/evenementen/",
+      "permanent": false
+    },
+    {
+      "source": "/nl/evenementen/2026-10-08-lumos-game-night/",
+      "destination": "/nl/evenementen/",
+      "permanent": false
+    },
+    {
       "source": "/en/events/2026-10-23-lumos-latin-night",
       "destination": "/en/events/",
       "permanent": false
