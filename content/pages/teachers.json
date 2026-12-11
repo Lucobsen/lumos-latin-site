@@ -6,5 +6,9 @@
   "h1_more": {
     "en": "of salsa, bachata and reggaeton in Amsterdam",
     "nl": "voor salsa, bachata en reggaeton in Amsterdam"
+  },
+  "qa_title": {
+    "en": "Meet {name}",
+    "nl": "Maak kennis met {name}"
   }
 }

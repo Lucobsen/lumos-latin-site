@@ -465,6 +465,15 @@ collections:
     media_folder: /prototype/assets/photos
     public_folder: ''
     hint: Photos are kept in the site's photo folder. Leave empty for no photo.
+  - name: qa
+    label: Questions and answers
+    widget: list
+    required: false
+    summary: '{{question.en}}'
+    hint: Shown on the Teachers page as a section of its own under the cards ("Meet ..."). Leave empty for none.
+    fields:
+    - {name: question, label: Question, widget: object, fields: *english_dutch}
+    - {name: answer, label: Answer, widget: object, fields: *english_dutch_long}
   editor:
     preview: false
 - name: studios
@@ -2588,6 +2597,7 @@ collections:
       label: Title in Google and the browser tab
       widget: object
       fields: *english_dutch
+    - {name: qa_title, label: 'Title above a teacher''s answers ({name} becomes the name)', widget: object, fields: *english_dutch}
   - name: contact
     label: Contact
     file: content/pages/contact.json
@@ -2645,11 +2655,24 @@ collections:
       - {name: button, label: Button, widget: object, fields: *english_dutch}
       - {name: table_title, label: Class list title, widget: object, fields: *english_dutch}
       - {name: table_sub, label: Class list intro, widget: object, fields: *english_dutch_long}
+      - name: day_photos
+        label: Photo under a day's classes (desktop only)
+        widget: list
+        required: false
+        summary: '{{date}}'
+        fields:
+        - {name: date, label: Day, widget: datetime, type: date, format: YYYY-MM-DD}
+        - {name: image, label: Photo, widget: image, media_folder: /prototype/assets/photos, public_folder: ''}
     - {name: no_week, label: Text when no try-out week is planned, widget: object, fields: *english_dutch_long}
     - {name: no_week_button, label: Button when no try-out week is planned, widget: object, fields: *english_dutch}
     - {name: prices_button, label: Prices button, widget: object, fields: *english_dutch}
     - {name: head_image, label: Top photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
     - {name: head_video, label: Top video loop, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
+    - {name: head_testimonial, label: Students' video over the top photo (with sound), widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
+    - {name: head_testimonial_poster, label: Still shown before the students' video plays, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+    - {name: head_testimonial_label, label: What the students' video shows (for screen readers), widget: object, required: false, fields: *english_dutch}
+    - {name: class_names, label: Level after the class name in the class list, widget: object, fields: [{name: '1', label: Level 1, widget: object, fields: *english_dutch}, {name: '2', label: Level 2, widget: object, fields: *english_dutch}, {name: '3', label: Level 3, widget: object, fields: *english_dutch}, {name: reggaeton, label: Reggaeton, widget: object, fields: *english_dutch}, {name: reggaeton_note, label: Line under reggaeton, widget: object, fields: *english_dutch}]}
+    - {name: day_photo_label, label: What the day photo shows (for screen readers), widget: object, fields: *english_dutch}
     - name: sessions
       label: Try-out classes of the week
       widget: list
@@ -2682,6 +2705,15 @@ collections:
       - {name: text, label: Text, widget: object, fields: *english_dutch_long}
       - {name: image, label: Photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
       - {name: video, label: Video loop of this level, widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
+      - name: videos
+        label: Video loops side by side (one per dance; these replace the photo and video above)
+        widget: list
+        required: false
+        summary: '{{label}}'
+        fields:
+        - {name: label, label: Dance shown on the video, widget: string}
+        - {name: video, label: Video loop, widget: file, media_folder: /prototype/assets/loops, public_folder: ''}
+        - {name: image, label: Still shown before it plays, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
       - {name: link, label: Link (page key, e.g. salsa#level-1), widget: string}
     - {name: hour_title, label: First hour title, widget: object, fields: *english_dutch}
     - {name: hour_sub, label: First hour intro, widget: object, fields: *english_dutch}

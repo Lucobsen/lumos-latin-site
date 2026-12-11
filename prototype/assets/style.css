@@ -1243,9 +1243,29 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .tw-face { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #f4f2ec center / cover no-repeat; }
 .tw-face.ph-media { width: 104px; height: 104px; padding: 8px; gap: 4px; font-size: 11px; line-height: 1.25; }
 .tw-face.ph-media b { font-size: 10px; }
+/* Pauline, 10-11 Dec 2026: rounder try-out week box; the students' video over the corner of the top photo;
+   one loop per dance side by side in a level card; a photo filling the short Tuesday column (desktop only) */
+.tw-box { border-radius: 16px; }
+.tw-photo.has-testi { position: relative; padding-bottom: 32px; }
+.tw-photo.has-testi .tw-img { width: 86%; aspect-ratio: 1 / 1; background-position: center 55%; }
+.tw-testi { position: absolute; right: 0; bottom: 0; width: 36%; aspect-ratio: 9 / 16; object-fit: cover; background: #111;
+  border: 4px solid #fff; border-radius: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, .2); }
+.tw-lv-pair { display: flex; gap: 2px; aspect-ratio: 1 / 1; overflow: hidden; background: #111; }
+.tw-lv-one { position: relative; flex: 1 1 0; min-width: 0; }
+.tw-lv-vid { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.tw-lv-tag { position: absolute; left: 8px; bottom: 8px; padding: 2px 9px; border-radius: 99px; background: rgba(255, 255, 255, .92);
+  color: var(--ink); font-size: 12.5px; font-weight: 700; }
+.tw-day { display: flex; flex-direction: column; }
+.tw-day-img { flex: 1 1 auto; min-height: 160px; margin: 6px 0 12px; border-radius: var(--r); background: #f4f2ec center 30% / cover no-repeat; }
+/* a teacher's own answers on the Teachers page: columns, so short and long answers sit without gaps */
+.qa-grid { columns: 3 300px; column-gap: 18px; }
+.qa-item { break-inside: avoid; margin-bottom: 18px; }
+.qa-item h3 { font-size: 17px; line-height: 1.3; margin: 0 0 8px; }
+.qa-item p { color: var(--muted); font-size: 15px; margin: 0; }
 @media (max-width: 960px) {
   .tw-steps { grid-template-columns: repeat(2, 1fr); }
   .tw-days { grid-template-columns: 1fr; }
+  .tw-day-img { display: none; }
 }
 @media (max-width: 760px) {
   .tw-head-in, .tw-split, .tw-split-rev { grid-template-columns: 1fr; gap: 20px; }

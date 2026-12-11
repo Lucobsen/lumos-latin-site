@@ -1106,6 +1106,15 @@ def teachers_page(lang):
                      + (f'<p class="line">{bio}</p>' if bio else "")
                      + (f'<div class="t-foot"><div class="t-label">{T[lang]["foot_classes"]}</div>{taught}</div>' if taught else "") + '</div></div>')
     sec = f'<section class="sec"><div class="wrap"><div class="grid team">{"".join(cards)}</div></div></section>'
+    # a teacher's own answers, in her words, as a section of its own under the cards, so the cards stay the same
+    # height (Amin, 11 Dec 2026: "3a", Pauline's answers on the Teachers page)
+    for x in sorted(load_list("teachers"), key=lambda x: (x.get("order", 99), x["name"])):
+        qa = [q for q in x.get("qa") or [] if tr(q.get("answer", ""), lang)]
+        if not qa:
+            continue
+        items = "".join(f'<div class="card qa-item"><h3>{tr(q["question"], lang)}</h3>{paras(tr(q["answer"], lang), lang)}</div>' for q in qa)
+        sec += (f'<section class="sec sec-soft" id="meet-{x["slug"]}"><div class="wrap"><div class="sec-title"><h2><span class="hl">'
+                f'{P("teachers", lang)["qa_title"].replace("{name}", x["name"])}</span></h2></div><div class="qa-grid">{items}</div></div></section>')
     title = T[lang]["nav_teachers"]
     # Google description from the data: the teachers' names and the dances (no intro on the page)
     names = [x["name"] for x in sorted(load_list("teachers"), key=lambda x: (x.get("order", 99), x["name"]))]
@@ -1565,9 +1574,17 @@ def tryouts(lang):
                f'<a class="btn btn-pink" href="{url(lang, "schedule")}">{p["no_week_button"]}</a>'
                f'<a class="btn" href="{url(lang, "prices")}">{p["prices_button"]}</a></div></div>')
     crumbs = f'<a href="{home_url(lang)}">Home</a> · {t["nav_tryouts"]}'
+    # an empty line under the title leaves the span out (Pauline, 10 Dec 2026: the English week line repeated the intro)
+    more = f' <span class="h1-more">{title_more}</span>' if title_more else ""
+    # the students' video sits over the corner of the top photo, with sound and its own play button (Pauline, 11 Dec 2026)
+    testi = ""
+    if p.get("head_testimonial"):
+        poster = f' poster="/assets/photos/{p["head_testimonial_poster"]}"' if p.get("head_testimonial_poster") else ""
+        testi = (f'<video class="tw-testi" controls playsinline preload="none"{poster} aria-label="{esc(p.get("head_testimonial_label", ""))}">'
+                 f'<source src="/assets/loops/{p["head_testimonial"]}" type="video/mp4"></video>')
     head = f"""<section class="page-head tw-head"><div class="wrap tw-head-in">
-  <div><div class="crumbs">{crumbs}</div><h1>{p['title']} <span class="h1-more">{title_more}</span></h1><p>{p['intro']}</p>{box}</div>
-  <div class="tw-photo">{slot(p.get("head_image", ""), p.get("head_video", ""), meta_title, "tw-img", ph.get("head_media"))}</div>
+  <div><div class="crumbs">{crumbs}</div><h1>{p['title']}{more}</h1><p>{p['intro']}</p>{box}</div>
+  <div class="tw-photo{' has-testi' if testi else ''}">{slot(p.get("head_image", ""), p.get("head_video", ""), meta_title, "tw-img", ph.get("head_media"))}{testi}</div>
 </div></section>"""
 
     # -- how it works: four numbered steps
@@ -1583,6 +1600,9 @@ def tryouts(lang):
         days = {}
         for s in raw["sessions"]:
             days.setdefault(s["date"], []).append(s)
+        # a photo under a day's classes, on desktop only, where that day has fewer classes (Pauline, 11 Dec 2026)
+        day_photos = {x["date"]: x["image"] for x in raw["week"].get("day_photos") or [] if x.get("image")}
+        names = p["class_names"]  # "Salsa 1 - Absolute Beginner", on this page only (Pauline, 10 Dec 2026)
         blocks = []
         for d_iso in sorted(days):
             d = day(d_iso)
@@ -1590,12 +1610,17 @@ def tryouts(lang):
             for s in sorted(days[d_iso], key=lambda s: s["start"]):
                 c = by_id[s["class"]]
                 st = STUDIOS[c["studio"]]
-                lvl = "" if c["dance"] == "reggaeton" else f'<small>{level_name(lang, c)}</small>'
-                rows.append(f'<li><span class="sd-time">{s["start"]}–{s["end"]}</span><span class="sd-what"><b>{class_name(c)}</b>{lvl}'
+                if c["dance"] == "reggaeton":
+                    what = f'<b>Reggaeton - {names["reggaeton"]}</b><small>{names["reggaeton_note"]}</small>'
+                else:
+                    what = f'<b>{class_name(c)} - {names[str(c["level"])]}</b>'
+                rows.append(f'<li><span class="sd-time">{s["start"]}–{s["end"]}</span><span class="sd-what">{what}'
                             f'<span>{st["name"]}, {area(lang, st)}</span></span>'
                             f'<a class="btn btn-sm btn-pink" href="https://www.bueno.nu/webshop/school/764/schedule-detail/{s["bueno"]}">{p["book_word"]} · €5</a></li>')
             when = long_date(lang, d)
-            blocks.append(f'<div class="tw-day"><h3>{when[0].upper() + when[1:]}</h3><ul class="sd-list">{"".join(rows)}</ul></div>')
+            pic = (f'<div class="tw-day-img" style="background-image:url(/assets/photos/{day_photos[d_iso]})" role="img" aria-label="{esc(p["day_photo_label"])}"></div>'
+                   if d_iso in day_photos else "")
+            blocks.append(f'<div class="tw-day"><h3>{when[0].upper() + when[1:]}</h3><ul class="sd-list">{"".join(rows)}</ul>{pic}</div>')
         table = f"""<section class="sec sec-soft" id="book"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{w['table_title']}</span></h2><p>{w['table_sub']}</p></div>
   <div class="tw-days">{''.join(blocks)}</div>
@@ -1604,8 +1629,15 @@ def tryouts(lang):
     # -- which class: four level cards with a photo (a video once Pauline has one per level)
     lv = []
     for x in p["levels"]:
-        vid = x.get("video", "")
-        lv.append(f'<a class="card tw-level" href="{link_href(lang, x["link"])}">{slot(x["image"], vid, x["name"], "tw-level-img", ph.get("level_media"))}'
+        vids = [v for v in x.get("videos") or [] if v.get("video")]
+        if vids:  # one loop per dance side by side, each with its dance on it (Amin, 11 Dec 2026: "one of each for each")
+            tags = len({v.get("label") for v in vids}) > 1  # two reggaeton loops need no "Reggaeton" on each
+            pics = "".join(f'<div class="tw-lv-one">{media(v.get("image", ""), v["video"], (v.get("label") or "") + " " + x["name"], "tw-lv-vid")}'
+                           + (f'<span class="tw-lv-tag">{v["label"]}</span>' if tags and v.get("label") else "") + '</div>' for v in vids)
+            top = f'<div class="tw-level-img tw-lv-pair n{len(vids)}">{pics}</div>'
+        else:
+            top = slot(x["image"], x.get("video", ""), x["name"], "tw-level-img", ph.get("level_media"))
+        lv.append(f'<a class="card tw-level" href="{link_href(lang, x["link"])}">{top}'
                   f'<div class="tw-level-body"><span class="tw-tag">{x["classes"]}</span><h3>{x["name"]}</h3><p>{x["text"]}</p></div></a>')
     levels = f"""<section class="sec"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['levels_title']}</span></h2><p>{p['levels_sub']}</p></div>
