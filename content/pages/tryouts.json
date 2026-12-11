@@ -246,8 +246,8 @@
         "en": "Right after the Tuesday try-out classes, at the Ceintuurtheater in De Pijp. You can dance and have a drink. Free entry.",
         "nl": "Direct na de proeflessen op dinsdag, in het Ceintuurtheater in De Pijp. Je kunt dansen en wat drinken. Gratis entree."
       },
-      "image": "loop-spin.jpg",
-      "video": "loop-spin.mp4",
+      "image": "tryout-social.jpg",
+      "video": "",
       "link": "events#socials"
     }
   ],
@@ -428,7 +428,7 @@
       }
     }
   ],
-  "hour_image": "img_5738.webp",
+  "hour_image": "tryout-hour.jpg",
   "hour_sub": {
     "en": "What happens from the moment you walk in.",
     "nl": "Wat er gebeurt vanaf het moment dat je binnenkomt."
@@ -442,7 +442,7 @@
     "en": "In a try-out week you can try every class: salsa, bachata and reggaeton.",
     "nl": "In een proefweek kun je elke les proberen: salsa, bachata en reggaeton."
   },
-  "nerves_image": "loop-smiles.jpg",
+  "nerves_image": "tryout-class.jpg",
   "nerves_text": {
     "en": "You don't need a partner. You can come on your own. We dance in a big circle of couples and switch partners many times during the class.\nIn a beginners' class almost everyone feels awkward at first. The teachers make jokes and explain clearly where to step. You never have to do more than you want to.\nAfter a few partner changes you see that everyone is just as nervous as you, and dancing with strangers gets a lot easier.",
     "nl": "Je hebt geen partner nodig. Je kunt gewoon alleen komen. We dansen in een grote kring van koppels en wisselen tijdens de les vaak van partner.\nIn een beginnersles voelt bijna iedereen zich in het begin onwennig. De docenten maken grapjes en leggen duidelijk uit waar je stapt. Je hoeft nooit meer te doen dan je wilt.\nNa een paar keer wisselen zie je dat iedereen net zo zenuwachtig is als jij, en dansen met onbekenden wordt een stuk makkelijker."
@@ -451,7 +451,7 @@
     "en": "Coming alone or feeling shy",
     "nl": "Alleen komen of verlegen zijn"
   },
-  "nerves_video": "loop-smiles.mp4",
+  "nerves_video": "",
   "no_week": {
     "en": "The next try-out week is not planned yet. Until then, your first class at Lumos is €8.",
     "nl": "De volgende proefweek staat nog niet gepland. Tot die tijd kost je eerste les bij Lumos €8."
@@ -462,12 +462,12 @@
   },
   "placeholders": {
     "quiz": "Pauline's idea: a short quiz here that picks your class, a bit more detailed than the home page, including how nervous you are. Not built yet.",
-    "during_media": "Photo or video of the social.",
+    "during_media": "",
     "head_media": "",
-    "hour_media": "Photo or video of a first class, for example the check-in at the door or a 60-second beginners try-out.",
+    "hour_media": "",
     "level_media": "",
-    "nerves_media": "Photo or video of beginners having fun in class.",
-    "tip_media": "Photo of Pauline"
+    "nerves_media": "",
+    "tip_media": ""
   },
   "rhythm_text": {
     "en": "Maybe other dance styles didn't work for you. In salsa and bachata every step, especially the basic step, follows the music and repeats all the time, so it is more muscle memory than choreography. If you come once or twice a week, your ears get used to the music. Listening to it at home helps too.",
@@ -610,7 +610,7 @@
     "en": "If you're nervous, remember that every new hobby is hard at first. Somehow people expect perfection in their first salsa or bachata class, and feel frustrated or embarrassed when it doesn't work straight away. Compare it to a painting course, or playing an instrument for the first time.",
     "nl": "Ben je zenuwachtig, onthoud dan dat elke nieuwe hobby in het begin moeilijk is. Op de een of andere manier verwachten mensen perfectie in hun eerste salsa- of bachatales, en raken ze gefrustreerd of beschaamd als het niet meteen lukt. Vergelijk het met een schildercursus, of de eerste keer een instrument spelen."
   },
-  "tip_image": "pauline-face.jpg",
+  "tip_image": "tryout-pauline-face.jpg",
   "tip_name": {
     "en": "Pauline, founder of Lumos Latin",
     "nl": "Pauline, oprichter van Lumos Latin"
