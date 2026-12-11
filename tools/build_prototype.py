@@ -1527,9 +1527,12 @@ def media(img, video, label, cls):
     if not img and not video:
         return ""
     if video:
+        # no autoplay (Amin, 11 Dec 2026: "only play videos when i hover"): app.js plays it while the mouse is over it,
+        # and a tap plays or pauses it on a phone. Paused, it shows its poster, or without one its first frame (#t=0.001)
         poster = f' poster="/assets/photos/{img}"' if img else ""
-        return (f'<video class="{cls} autoloop" autoplay muted loop playsinline preload="metadata"{poster} aria-label="{esc(label)}">'
-                f'<source src="/assets/loops/{video}" type="video/mp4"></video>')
+        start = "" if img else "#t=0.001"
+        return (f'<video class="{cls} hoverloop" muted loop playsinline preload="metadata"{poster} aria-label="{esc(label)}">'
+                f'<source src="/assets/loops/{video}{start}" type="video/mp4"></video>')
     return f'<div class="{cls}" style="background-image:url(/assets/photos/{img})" role="img" aria-label="{esc(label)}"></div>'
 
 
@@ -1633,6 +1636,7 @@ def tryouts(lang):
         if vids:  # one loop per dance side by side, each with its dance on it (Amin, 11 Dec 2026: "one of each for each")
             tags = len({v.get("label") for v in vids}) > 1  # two reggaeton loops need no "Reggaeton" on each
             pics = "".join(f'<div class="tw-lv-one">{media(v.get("image", ""), v["video"], (v.get("label") or "") + " " + x["name"], "tw-lv-vid")}'
+                           + '<span class="tw-lv-play" aria-hidden="true"></span>'
                            + (f'<span class="tw-lv-tag">{v["label"]}</span>' if tags and v.get("label") else "") + '</div>' for v in vids)
             top = f'<div class="tw-level-img tw-lv-pair n{len(vids)}">{pics}</div>'
         else:

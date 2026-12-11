@@ -29,6 +29,26 @@
     }, { rootMargin: "200px" }).observe(v);
   });
 
+  /* ---------- try-out loops: play only on hover (mouse) or on a tap (phone) ---------- */
+  /* Amin, 11 Dec 2026: "only play videos when i hover". No autoplay, also not with motion turned off.
+     Mouse: plays while the pointer is over it, and back to its first frame when the pointer leaves.
+     Touch or pen: a tap plays or pauses it, and does not open the level page the card links to. */
+  document.querySelectorAll("video.hoverloop").forEach(function (v) {
+    var box = v.parentElement, lastType = "mouse";
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var reset = function () { v.pause(); try { v.currentTime = 0; } catch (e) {} };
+    v.addEventListener("play", function () { box.classList.add("is-playing"); });
+    v.addEventListener("pause", function () { box.classList.remove("is-playing"); });
+    v.addEventListener("pointerdown", function (e) { lastType = e.pointerType; });
+    v.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !still) play(); });
+    v.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") reset(); });
+    v.addEventListener("click", function (e) {
+      if (lastType === "mouse" && !still) return;  /* a mouse click follows the card link as before */
+      e.preventDefault();
+      if (v.paused) play(); else v.pause();
+    });
+  });
+
   /* ---------- menu and dropdown ---------- */
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("nav");
