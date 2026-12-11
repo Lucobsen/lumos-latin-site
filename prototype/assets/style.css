@@ -1248,7 +1248,7 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .tw-box { border-radius: 16px; }
 .tw-photo.has-testi { position: relative; padding-bottom: 32px; }
 .tw-photo.has-testi .tw-img { width: 86%; aspect-ratio: 1 / 1; background-position: center 55%; }
-.tw-testi { position: absolute; right: 0; bottom: 0; width: 36%; aspect-ratio: 9 / 16; object-fit: cover; background: #111;
+.tw-testi { position: absolute; right: 0; bottom: 0; width: 36%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #111;
   border: 4px solid #fff; border-radius: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, .2); }
 .tw-lv-pair { display: flex; gap: 2px; aspect-ratio: 1 / 1; overflow: hidden; background: #111; }
 .tw-lv-one { position: relative; flex: 1 1 0; min-width: 0; }
