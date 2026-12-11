@@ -1260,7 +1260,7 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
   border-color: transparent transparent transparent #111; }
 .is-playing .tw-lv-play { opacity: 0; }
 .tw-lv-tag { position: absolute; left: 8px; bottom: 8px; padding: 2px 9px; border-radius: 99px; background: rgba(255, 255, 255, .92);
-  color: var(--ink); font-size: 12.5px; font-weight: 700; }
+  color: var(--ink); font-size: 12.5px; font-weight: 700; pointer-events: none; }
 .tw-day { display: flex; flex-direction: column; }
 .tw-day-img { flex: 1 1 auto; min-height: 160px; margin: 6px 0 12px; border-radius: var(--r); background: #f4f2ec center 30% / cover no-repeat; }
 /* a teacher's own answers on the Teachers page: columns, so short and long answers sit without gaps */
