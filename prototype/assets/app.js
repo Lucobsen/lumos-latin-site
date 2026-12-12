@@ -256,11 +256,28 @@
     return null;
   }
 
+  /* Quiz counter (Amin, 12 Dec 2026): each answer and each click under the answer adds 1 to a total per day
+     on the Lumos dashboard. No cookie, nothing kept on the device, nothing about the person. Only the live site
+     sends, so test copies and previews never add to the counts. */
+  var QURL = "https://lumos-dashboard.blue-glade-37d7.workers.dev/q";
+  function count(k, v) {
+    if (location.hostname !== "www.lumoslatin.nl" && location.hostname !== "lumoslatin.nl") return;
+    try { if (navigator.sendBeacon) navigator.sendBeacon(QURL, JSON.stringify({ k: k, v: v })); } catch (e) {}
+  }
+
   var current = { step: "level" };
   card.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (a && card.contains(a)) {
+      if (a.closest(".day-detail")) count("click", "book");
+      else if (a.closest(".answer-actions")) count("click", /\/start\/between-/.test(a.getAttribute("href") || "") ? "between" : "second");
+      return;
+    }
     var b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.pick) {
+      /* isTrusted: the Bueno feed below clicks the picked day again by code after a redraw; that is not a visitor */
+      if (e.isTrusted && !b.classList.contains("on")) count("click", "day");
       card.querySelectorAll(".day").forEach(function (t) { var on = t === b; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); });
       card.querySelectorAll(".day-detail").forEach(function (d) { d.hidden = d.dataset.detail !== b.dataset.pick; });
       return;
@@ -277,6 +294,10 @@
       else { n.step = "answer"; n.slug = slugFor(n); }
     } else if (b.dataset.check) { n.check = b.dataset.check; n.step = "answer"; n.slug = slugFor(n); }
     else return;
+    if (b.dataset.level) count("q1", b.dataset.level);
+    else if (b.dataset.dance) count(s.step === "level" ? "q1" : s.step === "compare" ? "compare" : "q2", b.dataset.dance);
+    else count("check", b.dataset.check);
+    if (n.step === "answer") count("result", n.slug);
     current = n;
     go(n);
   });
