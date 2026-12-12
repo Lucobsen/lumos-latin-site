@@ -104,5 +104,9 @@
   "drop_in_level_line": {
     "en": "Drop-in: ",
     "nl": "Drop-in: "
+  },
+  "tryouts_link": {
+    "en": "How the try-out week works",
+    "nl": "Zo werkt de proefweek"
   }
 }

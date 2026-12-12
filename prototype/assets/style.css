@@ -1181,3 +1181,139 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
   .foot-grid > div:last-child { grid-column: 1 / -1; }
   .foot-grid > div:last-child ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
 }
+
+/* ---------- Try-out page (/en/try-outs/, /nl/proefles/), 9 Dec 2026 ---------- */
+.tw-head-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.tw-photo .tw-img { aspect-ratio: 4 / 3; }
+.tw-img { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r); background: #f4f2ec center 35% / cover no-repeat; object-fit: cover; }
+.tw-img-tall { aspect-ratio: 4 / 5; background-position: center 30%; }
+.tw-box { margin-top: 18px; padding: 18px; background: var(--yellow-soft); border: 1.5px solid var(--yellow-line); border-radius: var(--r); max-width: 560px; }
+.tw-box > p { color: var(--ink); margin: 0; }
+.tw-label { display: flex; align-items: center; gap: 8px; font: 700 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tw-label .ico { width: 16px; height: 16px; }
+.tw-dates { font: 600 24px/1.2 var(--head); margin: 8px 0 6px; }
+.tw-lines { margin: 0; padding: 0 0 0 18px; color: var(--ink); }
+.tw-lines li { margin: 2px 0; }
+.tw-box .page-actions { margin-top: 14px; }
+.tw-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: none; }
+.tw-steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.tw-steps b { display: block; font: 600 19px/1.25 var(--head); margin: 10px 0 4px; }
+.tw-step > span { display: block; color: var(--muted); font-size: 15px; }
+.tw-step summary { list-style: none; pointer-events: none; }
+.tw-step summary::-webkit-details-marker { display: none; }
+.tw-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); font: 600 18px/1 var(--head); }
+.tw-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tw-day { background: #fff; border: 1px solid var(--yellow-line); border-radius: var(--r); padding: 14px 16px 4px; }
+.tw-day h3 { font-size: 19px; padding-bottom: 8px; border-bottom: 2px solid var(--yellow); margin: 0; }
+.tw-day .sd-list li:not(.sd-day) { grid-template-columns: 1fr; gap: 4px; }
+.tw-day .sd-what small { display: block; color: var(--muted); font-size: 13.5px; }
+.tw-day .sd-list .btn { justify-self: start; }
+.tw-levels { margin-bottom: 18px; }
+.tw-level { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.tw-level h3 a { color: inherit; text-decoration: none; }
+.tw-level h3 a:hover { text-decoration: underline; }
+.tw-level-btn { align-self: start; margin-top: auto; }
+.tw-level-img { display: block; width: 100%; aspect-ratio: 4 / 3; background: #f4f2ec center 30% / cover no-repeat; object-fit: cover; }
+.tw-level-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+.tw-level-body p { color: var(--muted); font-size: 15px; }
+.tw-tag { align-self: start; font: 700 11.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; background: var(--yellow); padding: 5px 8px; border-radius: 4px; margin-bottom: 8px; }
+.tw-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: start; }
+.tw-split-rev { grid-template-columns: .85fr 1.15fr; align-items: center; }
+.tw-split-rev p { font-size: 17px; }
+.tw-timeline { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
+.tw-timeline::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: var(--yellow); }
+.tw-timeline li { position: relative; padding: 0 0 20px; }
+.tw-timeline li::before { content: ""; position: absolute; left: -27px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2.5px solid var(--ink); }
+.tw-timeline b { display: block; font: 600 19px/1.25 var(--head); margin-bottom: 2px; }
+.tw-timeline span { color: var(--muted); }
+.tw-rhythm { margin-top: 16px; }
+.tw-after .what { font: 600 20px/1.2 var(--head); color: var(--ink); margin: 2px 0 8px; }
+.tw-after p { color: var(--muted); font-size: 15px; flex: 1; }
+.tw-after { display: flex; flex-direction: column; }
+.tw-after .btn { align-self: start; }
+/* Pauline's discount tip: a small yellow pill under the cards that opens to the details */
+.tw-disc { margin: 24px auto 0; max-width: 680px; text-align: center; }
+.tw-disc summary { display: inline-block; cursor: pointer; list-style: none; padding: 9px 14px; min-height: 44px; font-size: 15px;
+  background: var(--yellow-soft); border: 1px solid var(--yellow-line); border-radius: var(--r); font-weight: 600; line-height: 1.4; }
+.tw-disc summary::-webkit-details-marker { display: none; }
+.tw-disc summary::after { content: " +"; }
+.tw-disc[open] summary::after { content: " \2013"; }
+.tw-disc summary:hover { border-color: var(--yellow); }
+.tw-disc p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.tw-quote { margin: 0; padding: 26px 28px; background: #fff; border: 1.5px dashed var(--yellow); border-radius: var(--r); }
+.tw-quote blockquote { margin: 0 0 12px; font: 500 21px/1.45 var(--body); }
+.tw-quote blockquote::before { content: "\201C"; display: block; font: 700 46px/0.6 Georgia, serif; color: var(--yellow); margin: 10px 0 8px; }
+.tw-quote figcaption { color: var(--muted); font-size: 15px; }
+.tw-quote figcaption b { color: var(--ink); font-family: var(--head); font-weight: 600; font-size: 17px; }
+.hero-note .note-label { color: inherit; }
+/* a marked box for something still missing; only on the hidden preview (the build leaves it out of the live site) */
+.ph-box { margin: 12px 0; padding: 10px 12px; border: 2px dashed #e04f9f; border-radius: var(--r); background: #fff5fa; color: #6d1748; font-size: 14px; line-height: 1.4; }
+.ph-box b { display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 4px; background: #e04f9f; color: #fff; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+.tw-level .ph-box { margin: auto 0 0; font-size: 13px; }
+.ph-media.ph-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; border: 2px dashed #e04f9f; background: #fff5fa; color: #6d1748; font-size: 14px; line-height: 1.4; }
+.ph-media b { padding: 2px 6px; border-radius: 4px; background: #e04f9f; color: #fff; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+.tw-quote figcaption { display: flex; align-items: center; gap: 14px; }
+.tw-face { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #f4f2ec center / cover no-repeat; }
+.tw-face.ph-media { width: 104px; height: 104px; padding: 8px; gap: 4px; font-size: 11px; line-height: 1.25; }
+.tw-face.ph-media b { font-size: 10px; }
+/* Pauline, 10-11 Dec 2026: rounder try-out week box; the students' video over the corner of the top photo;
+   one loop per dance side by side in a level card; a photo filling the short Tuesday column (desktop only) */
+.tw-box { border-radius: 16px; }
+.tw-photo.has-testi { position: relative; padding-bottom: 32px; }
+.tw-photo.has-testi .tw-img { width: 86%; aspect-ratio: 1 / 1; background-position: center 55%; }
+.tw-testi { position: absolute; right: 0; bottom: 0; width: 36%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #111;
+  border: 4px solid #fff; border-radius: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, .2); }
+/* Pauline, 11 Dec 2026: the students' video tilted to the right, her line under the photo, a hand-drawn arrow to the video */
+.tw-photo.has-note { padding-bottom: 8px; }
+.has-note .tw-testi { transform: rotate(4deg); transform-origin: 50% 100%; bottom: 10px; }
+/* in the flow under the photo, so a longer line (Dutch) pushes down instead of running into the photo */
+.tw-photo .tw-testi-note { position: relative; width: 60%; margin: 16px 0 0; padding-right: 64px;
+  font: 400 22px/1.3 "Patrick Hand", var(--body); color: var(--ink); }
+.tw-testi-arrow { position: absolute; right: 4px; bottom: 14px; width: 56px; height: 38px; overflow: visible;
+  fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* phone: a little smaller and a shorter arrow, so the line keeps more width and fewer lines */
+@media (max-width: 480px) {
+  .tw-photo .tw-testi-note { width: 64%; padding-right: 46px; font-size: 20px; }
+  .tw-testi-arrow { width: 42px; height: 30px; right: 2px; bottom: 10px; }
+}
+.tw-lv-pair { display: flex; gap: 2px; aspect-ratio: 1 / 1; overflow: hidden; background: #111; }
+.tw-lv-one { position: relative; flex: 1 1 0; min-width: 0; }
+.tw-lv-vid { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a small play sign on each level loop: it plays on hover or a tap (Amin, 11 Dec 2026), the sign goes while it plays */
+.tw-lv-play { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .92);
+  pointer-events: none; transition: opacity .2s; }
+.tw-lv-play::after { content: ""; position: absolute; left: 11px; top: 8px; border-style: solid; border-width: 6px 0 6px 9px;
+  border-color: transparent transparent transparent #111; }
+.is-playing .tw-lv-play { opacity: 0; }
+.tw-lv-tag { position: absolute; left: 8px; bottom: 8px; padding: 2px 9px; border-radius: 99px; background: rgba(255, 255, 255, .92);
+  color: var(--ink); font-size: 12.5px; font-weight: 700; pointer-events: none; }
+.tw-day { display: flex; flex-direction: column; }
+.tw-day-img { flex: 1 1 auto; min-height: 160px; margin: 6px 0 12px; border-radius: var(--r); background: #f4f2ec center 72% / cover no-repeat; }
+/* a teacher's own answers on the Teachers page: columns, so short and long answers sit without gaps */
+.qa-grid { columns: 3 300px; column-gap: 18px; }
+.qa-item { break-inside: avoid; margin-bottom: 18px; }
+.qa-item h3 { font-size: 17px; line-height: 1.3; margin: 0 0 8px; }
+.qa-item p { color: var(--muted); font-size: 15px; margin: 0; }
+@media (max-width: 960px) {
+  .tw-steps { grid-template-columns: repeat(2, 1fr); }
+  .tw-days { grid-template-columns: 1fr; }
+  .tw-day-img { display: none; }
+}
+@media (max-width: 760px) {
+  .tw-head-in, .tw-split, .tw-split-rev { grid-template-columns: 1fr; gap: 20px; }
+  /* the photo stays under the title and the try-out week box, so the price and the button are on the first screen
+     (jury check, 12 Dec 2026) */
+  .tw-img-tall { aspect-ratio: 16 / 10; }
+  .tw-quote blockquote { font-size: 18px; }
+  /* the four steps open and close on a phone (Pauline, 11 Dec 2026) */
+  .tw-steps { grid-template-columns: 1fr; gap: 8px; }
+  .tw-steps li { padding: 12px 14px; }
+  .tw-step summary { pointer-events: auto; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+  .tw-step summary b { margin: 0; flex: 1; font-size: 17px; }
+  .tw-step summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--ink);
+    border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+  .tw-step[open] summary::after { transform: rotate(-135deg); }
+  .tw-step > span { padding: 8px 0 2px 46px; }
+  .tw-n { flex: none; }
+}
+@media (max-width: 520px) { .tw-steps { grid-template-columns: 1fr; } }

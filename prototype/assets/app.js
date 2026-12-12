@@ -29,6 +29,63 @@
     }, { rootMargin: "200px" }).observe(v);
   });
 
+  /* ---------- try-out loops: play only on hover (mouse) or on a tap (phone) ---------- */
+  /* Amin, 11 Dec 2026: "only play videos when i hover". No autoplay, also not with motion turned off.
+     Mouse: plays while the pointer is over it, and back to its first frame when the pointer leaves.
+     Touch or pen: a tap plays or pauses it. */
+  document.querySelectorAll("video.hoverloop").forEach(function (v) {
+    var box = v.parentElement, lastType = "mouse";
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var reset = function () { v.pause(); try { v.currentTime = 0; } catch (e) {} };
+    v.addEventListener("play", function () { box.classList.add("is-playing"); });
+    v.addEventListener("pause", function () { box.classList.remove("is-playing"); });
+    v.addEventListener("pointerdown", function (e) { lastType = e.pointerType; });
+    v.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !still) play(); });
+    v.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") reset(); });
+    v.addEventListener("click", function (e) {
+      if (lastType === "mouse" && !still) return;  /* with a mouse, hover already plays it */
+      e.preventDefault();
+      if (v.paused) play(); else v.pause();
+    });
+  });
+
+  /* ---------- try-out page: photos and video stills further down load when they come near the screen
+     (jury check, 12 Dec 2026: on a slow phone they held up the top photo). A photo hidden on this screen
+     size (display: none) never comes near, so it is never loaded. ---------- */
+  var lazy = document.querySelectorAll("[data-bg], [data-poster]");
+  if (lazy.length) {
+    var showLazy = function (el) {
+      if (el.hasAttribute("data-bg")) { el.style.backgroundImage = 'url("' + el.getAttribute("data-bg") + '")'; el.removeAttribute("data-bg"); }
+      if (el.hasAttribute("data-poster")) { el.setAttribute("poster", el.getAttribute("data-poster")); el.removeAttribute("data-poster"); }
+    };
+    if ("IntersectionObserver" in window) {
+      var lazyIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { showLazy(e.target); lazyIo.unobserve(e.target); } });
+      }, { rootMargin: "600px 0px" });
+      lazy.forEach(function (el) { lazyIo.observe(el); });
+    } else {
+      lazy.forEach(showLazy);
+    }
+  }
+
+  /* ---------- try-out steps: closed on a phone, open on a bigger screen (Pauline, 11 Dec 2026) ---------- */
+  var steps = document.querySelectorAll("details.tw-step");
+  if (steps.length && window.matchMedia) {
+    var narrow = window.matchMedia("(max-width: 760px)");
+    var setSteps = function () {
+      steps.forEach(function (d) {
+        d.open = !narrow.matches;
+        d.querySelector("summary").tabIndex = narrow.matches ? 0 : -1;  /* no tab stop where it cannot close */
+      });
+    };
+    steps.forEach(function (d) {
+      /* on a big screen the keyboard cannot close a step either (Sonnet review, 11 Dec 2026) */
+      d.querySelector("summary").addEventListener("click", function (e) { if (!narrow.matches) e.preventDefault(); });
+    });
+    setSteps();
+    if (narrow.addEventListener) narrow.addEventListener("change", setSteps);
+  }
+
   /* ---------- menu and dropdown ---------- */
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("nav");
