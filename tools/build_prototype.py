@@ -1711,7 +1711,7 @@ def tryouts(lang):
     # Pauline's "little button" with the discount (her words, 9 Dec 2026; amounts from her voice message, 12 Dec):
     # a small pill that opens to the details. An empty label in the editing screen leaves it out.
     dt = p.get("discount_tip") or {}
-    tip_pill = (f'<details class="tw-disc"><summary>{dt["label"]}</summary><p>{dt["text"]}</p></details>'
+    tip_pill = (f'<details class="tw-disc"><summary>{dt["label"]}</summary><p>{dt.get("text", "")}</p></details>'
                 if dt.get("label") else "")
     after = f"""<section class="sec sec-soft"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['after_title']}</span></h2><p>{p['after_sub']}</p></div>
