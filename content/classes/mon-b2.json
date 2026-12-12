@@ -1,6 +1,6 @@
 {
-  "id": "tue-b2",
-  "day": "tue",
+  "id": "mon-b2",
+  "day": "mon",
   "time": "19:00",
   "end": "20:00",
   "dance": "bachata",
@@ -10,7 +10,7 @@
     "Arda",
     "Pauline"
   ],
-  "tryout_date": "2026-10-27",
+  "tryout_date": "2026-10-26",
   "tryout_time": "19:00",
   "bueno_tryout_id": 1821492
 }

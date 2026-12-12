@@ -1,0 +1,736 @@
+{
+  "meta_title": {
+    "en": "Try-out class salsa & bachata in Amsterdam",
+    "nl": "Proefles salsa en bachata in Amsterdam"
+  },
+  "meta_description": {
+    "en": "Try a salsa, bachata or reggaeton class at Lumos Latin in Amsterdam. No partner or experience needed. Your first class is €8, in try-out weeks €5.",
+    "nl": "Probeer een salsa-, bachata- of reggaetonles bij Lumos Latin in Amsterdam. Geen partner of ervaring nodig. Je eerste les kost €8, in proefweken €5."
+  },
+  "title": {
+    "en": "<span class=\"mark\">Try-out</span> classes in Amsterdam",
+    "nl": "<span class=\"mark\">Proefles</span> salsa, bachata en reggaeton"
+  },
+  "intro": {
+    "en": "Salsa, bachata or reggaeton: it's up to you! In our try-out week every class costs €5, and you don't have to commit to anything afterwards.",
+    "nl": "Salsa, bachata of reggaeton: jij kiest! In onze proefweek kost elke les €5, en je zit daarna nergens aan vast."
+  },
+  "prices_button": {
+    "en": "See all prices",
+    "nl": "Bekijk alle prijzen"
+  },
+  "levels_title": {
+    "en": "The classes you can try",
+    "nl": "De lessen die je kunt proberen"
+  },
+  "levels": [
+    {
+      "name": {
+        "en": "Absolute Beginner",
+        "nl": "Absolute beginner"
+      },
+      "text": {
+        "en": "For people with no dance experience. We start from scratch, and in one hour you learn the first steps of salsa or bachata.",
+        "nl": "Voor mensen zonder danservaring. We beginnen bij nul, en in een uur leer je de eerste passen van salsa of bachata."
+      },
+      "image": "photo-output-8.webp",
+      "video": "",
+      "link": "salsa#level-1",
+      "classes": "Salsa 1 · Bachata 1",
+      "videos": [
+        {
+          "label": "Salsa",
+          "image": "level-salsa-1.jpg",
+          "video": "level-salsa-1.mp4"
+        },
+        {
+          "label": "Bachata",
+          "image": "level-bachata-1.jpg",
+          "video": "level-bachata-1.mp4"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Improvers",
+        "nl": "Improvers"
+      },
+      "text": {
+        "en": "You already know the basics, and you'd like to learn more moves for social dancing.",
+        "nl": "Je kent de basis al, en je wilt meer moves leren voor social dancing."
+      },
+      "image": "photo-output-44.webp",
+      "video": "",
+      "link": "salsa#level-2",
+      "classes": "Salsa 2 · Bachata 2",
+      "videos": [
+        {
+          "label": "Salsa",
+          "image": "level-salsa-2.jpg",
+          "video": "level-salsa-2.mp4"
+        },
+        {
+          "label": "Bachata",
+          "image": "level-bachata-2.jpg",
+          "video": "level-bachata-2.mp4"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Intermediate",
+        "nl": "Intermediate"
+      },
+      "text": {
+        "en": "For those who already go to socials and like to sharpen their technique. We challenge you with cool and faster combinations. This is a drop-in class, so you can hop in at any time.",
+        "nl": "Voor wie al naar socials gaat en zijn techniek wil aanscherpen. We dagen je uit met toffe en snellere combinaties. Dit is een drop-in les, dus je kunt op elk moment instappen."
+      },
+      "image": "img_4477.webp",
+      "video": "",
+      "link": "salsa#level-3",
+      "classes": "Salsa 3",
+      "videos": [
+        {
+          "label": "Salsa",
+          "image": "level-salsa-3.jpg",
+          "video": "level-salsa-3.mp4"
+        },
+        {
+          "label": "Salsa",
+          "image": "level-salsa-3b.jpg",
+          "video": "level-salsa-3b.mp4"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Reggaeton",
+        "nl": "Reggaeton"
+      },
+      "text": {
+        "en": "Fun choreographies to the best reggaeton music! We dance solo, but we connect with our vibes. Perfect if you want to express yourself more, have fun with your own movement and grow in confidence.",
+        "nl": "Leuke choreografieën op de beste reggaeton! We dansen solo, maar we voelen elkaars vibe. Perfect als je jezelf meer wilt uiten, plezier wilt hebben in je eigen beweging en zelfvertrouwen wilt opbouwen."
+      },
+      "image": "reggaeton.jpg",
+      "video": "",
+      "link": "reggaeton",
+      "classes": "Drop-in",
+      "videos": [
+        {
+          "label": "Reggaeton",
+          "image": "level-reggaeton-1.jpg",
+          "video": "level-reggaeton-1.mp4"
+        },
+        {
+          "label": "Reggaeton",
+          "image": "level-reggaeton-3.jpg",
+          "video": "level-reggaeton-3.mp4"
+        }
+      ]
+    }
+  ],
+  "cta_title": {
+    "en": "Book your try-out",
+    "nl": "Boek je proefles"
+  },
+  "faq_title": {
+    "en": "Questions about the try-out",
+    "nl": "Vragen over de proefles"
+  },
+  "after": [
+    {
+      "name": {
+        "en": "Membership",
+        "nl": "Lidmaatschap"
+      },
+      "text": {
+        "en": "Dance every week on the same day, or switch days. Cheaper per class. You can pause it for holidays, and a missed class stays saved for a month, so you can catch up.",
+        "nl": "Dans elke week op dezelfde dag, of wissel van dag. Goedkoper per les. Ga je op vakantie, dan kun je je lidmaatschap pauzeren, en een gemiste les blijft een maand bewaard, zodat je die kunt inhalen."
+      },
+      "price": {
+        "en": "from €45 a month",
+        "nl": "vanaf €45 per maand"
+      },
+      "button": {
+        "en": "See memberships",
+        "nl": "Bekijk lidmaatschappen"
+      },
+      "link": "prices#members"
+    },
+    {
+      "name": {
+        "en": "Punch card",
+        "nl": "Strippenkaart"
+      },
+      "text": {
+        "en": "Come to a class whenever it suits you. If you go on holiday, you can extend your credits.",
+        "nl": "Kom naar een les wanneer het jou uitkomt. Ga je op vakantie, dan kun je je tegoed verlengen."
+      },
+      "price": {
+        "en": "€95 for 6 classes",
+        "nl": "€95 voor 6 lessen"
+      },
+      "button": {
+        "en": "See punch cards",
+        "nl": "Bekijk strippenkaarten"
+      },
+      "link": "prices"
+    },
+    {
+      "name": {
+        "en": "Beginners course",
+        "nl": "Beginnerscursus"
+      },
+      "text": {
+        "en": "Salsa 1 and Bachata 1 carry on as a 6-week course with the same group.",
+        "nl": "Salsa 1 en Bachata 1 gaan verder als cursus van 6 weken in dezelfde groep."
+      },
+      "price": {
+        "en": "€95 for 6 weeks",
+        "nl": "€95 voor 6 weken"
+      },
+      "button": {
+        "en": "See the schedule",
+        "nl": "Bekijk het rooster"
+      },
+      "link": "schedule",
+      "week_text": {
+        "en": "If you miss the try-out week, you can still join the first class the week after.",
+        "nl": "Mis je de proefweek, dan kun je nog instappen bij de eerste les, de week erna."
+      }
+    }
+  ],
+  "discount_tip": {
+    "label": {
+      "en": "Psst, quick tip: get a €10 or €20 discount on your course or punch card during a try-out!",
+      "nl": "Psst, tip: krijg €10 of €20 korting op je cursus of strippenkaart tijdens een proefles!"
+    },
+    "text": {
+      "en": "Book during your try-out. You get €10 off one course or a 6-class punch card, and €20 off two courses (for example salsa and bachata) or a 12-class punch card.",
+      "nl": "Boek tijdens je proefles. Je krijgt €10 korting op één cursus of een strippenkaart van 6 lessen, en €20 korting op twee cursussen (bijvoorbeeld salsa en bachata) of een strippenkaart van 12 lessen."
+    }
+  },
+  "after_sub": {
+    "en": "Pick what fits your week.",
+    "nl": "Kies wat bij jouw week past."
+  },
+  "after_title": {
+    "en": "After your try-out",
+    "nl": "Na je proefles"
+  },
+  "book_word": {
+    "en": "Book",
+    "nl": "Boek"
+  },
+  "class_names": {
+    "reggaeton": {
+      "en": "Drop-in class",
+      "nl": "Drop-in les"
+    },
+    "1": {
+      "en": "Absolute Beginner",
+      "nl": "Absolute beginner"
+    },
+    "2": {
+      "en": "Improvers",
+      "nl": "Improvers"
+    },
+    "3": {
+      "en": "Intermediate",
+      "nl": "Intermediate"
+    },
+    "reggaeton_note": {
+      "en": "No experience needed",
+      "nl": "Geen ervaring nodig"
+    }
+  },
+  "day_photo_label": {
+    "en": "Two teachers dancing salsa in class",
+    "nl": "Twee docenten dansen salsa in de les"
+  },
+  "during": [
+    {
+      "date": "2027-01-05",
+      "time": "21:00–23:00",
+      "title": {
+        "en": "Salsa & Bachata Social",
+        "nl": "Salsa & Bachata Social"
+      },
+      "place": "Ceintuurtheater, Ceintuurbaan 282",
+      "text": {
+        "en": "Right after the Tuesday try-out classes, at the Ceintuurtheater in De Pijp. You can dance and have a drink. Free entry.",
+        "nl": "Direct na de proeflessen op dinsdag, in het Ceintuurtheater in De Pijp. Je kunt dansen en wat drinken. Gratis entree."
+      },
+      "image": "tryout-social.jpg",
+      "video": "",
+      "link": "events#socials"
+    }
+  ],
+  "during_sub": {
+    "en": "Our socials, game nights and workshops are open to everyone. You don't need to be a member.",
+    "nl": "Onze socials, game nights en workshops zijn voor iedereen. Je hoeft geen lid te zijn."
+  },
+  "during_title": {
+    "en": "More to do that week",
+    "nl": "Meer te doen die week"
+  },
+  "faq": [
+    {
+      "question": {
+        "en": "How much does a try-out cost?",
+        "nl": "Wat kost een proefles?"
+      },
+      "answer": {
+        "en": "€5 per class in the try-out week. You can bring a friend for free, except for reggaeton, where it's €5 per person. Outside try-out weeks your first class at Lumos is €8.",
+        "nl": "€5 per les in de proefweek. Je neemt gratis een vriend(in) mee, behalve bij reggaeton: daar is het €5 per persoon. Buiten de proefweken kost je eerste les bij Lumos €8."
+      }
+    },
+    {
+      "hide_after": "2027-01-06",
+      "question": {
+        "en": "When is the next try-out week?",
+        "nl": "Wanneer is de volgende proefweek?"
+      },
+      "answer": {
+        "en": "Monday 4 to Wednesday 6 January. You'll find every try-out class and its time on this page and in our schedule.",
+        "nl": "Maandag 4 t/m woensdag 6 januari. Elke proefles en de tijd vind je op deze pagina en in ons rooster."
+      }
+    },
+    {
+      "question": {
+        "en": "Do I need a partner?",
+        "nl": "Heb ik een partner nodig?"
+      },
+      "answer": {
+        "en": "No, you can just come by yourself. We dance in a big circle of couples and switch partners many times during class.",
+        "nl": "Nee, je kunt gewoon alleen komen. We dansen in een grote kring van koppels en wisselen tijdens de les vaak van partner."
+      }
+    },
+    {
+      "question": {
+        "en": "What should I wear?",
+        "nl": "Wat trek ik aan?"
+      },
+      "answer": {
+        "en": "Fresh clothes you can move in. Beginners: shoes with a smooth sole you can turn in. For Improvers and Intermediate, dance shoes are best.",
+        "nl": "Frisse kleding waarin je kunt bewegen. Beginners: schoenen met een gladde zool waarop je kunt draaien. Voor Improvers en Intermediate zijn dansschoenen het best."
+      }
+    },
+    {
+      "question": {
+        "en": "Where are the classes?",
+        "nl": "Waar zijn de lessen?"
+      },
+      "answer": {
+        "en": "Monday at De Veemvloer, Van Diemenstraat 408 (West). Tuesday at the Ceintuurtheater, Ceintuurbaan 282 (De Pijp). Wednesday at Latin Flow Studio, Rigakade 10 (West). You also get the address with the info before your class.",
+        "nl": "Maandag in De Veemvloer, Van Diemenstraat 408 (West). Dinsdag in het Ceintuurtheater, Ceintuurbaan 282 (De Pijp). Woensdag in Latin Flow Studio, Rigakade 10 (West). Het adres krijg je ook met de info voor je les."
+      }
+    },
+    {
+      "hide_after": "2027-01-06",
+      "question": {
+        "en": "I can't make it that week. What now?",
+        "nl": "Ik kan die week niet. Wat nu?"
+      },
+      "answer": {
+        "en": "You can still join the first class of the beginners course, the week after. Improvers, Intermediate and reggaeton are drop-in classes, so you can start any week.",
+        "nl": "Je kunt nog instappen bij de eerste les van de beginnerscursus, de week erna. Improvers, Intermediate en reggaeton zijn drop-in lessen, daar kun je elke week beginnen."
+      }
+    },
+    {
+      "question": {
+        "en": "Which level should I pick?",
+        "nl": "Welk niveau kies ik?"
+      },
+      "answer": {
+        "en": "If you have never danced, pick Beginners. If you have had classes at another school, try Improvers. You can also read the class description in Bueno, or send us a WhatsApp.",
+        "nl": "Heb je nog nooit gedanst, kies dan Beginners. Heb je lessen gehad bij een andere school, probeer dan Improvers. Je kunt ook de beschrijving in Bueno lezen, of ons een WhatsApp sturen."
+      }
+    },
+    {
+      "hide_after": "2027-01-06",
+      "question": {
+        "en": "Can I try two levels?",
+        "nl": "Kan ik twee niveaus proberen?"
+      },
+      "answer": {
+        "en": "Yes. In the try-out week you can try both levels, €5 each, and see which one fits.",
+        "nl": "Ja. In de proefweek probeer je allebei de niveaus, €5 per les, en kijk je welk niveau past."
+      }
+    },
+    {
+      "question": {
+        "en": "I have no rhythm. Can I still learn it?",
+        "nl": "Ik heb geen ritmegevoel. Kan ik het toch leren?"
+      },
+      "answer": {
+        "en": "Yes. In salsa and bachata every step follows the music and repeats all the time, so it is more muscle memory than choreography. With one or two classes a week, your ears get used to the music.",
+        "nl": "Ja. Bij salsa en bachata volgt elke pas de muziek en komt die steeds terug, dus het is meer spiergeheugen dan choreografie. Met een of twee lessen per week wennen je oren aan de muziek."
+      }
+    },
+    {
+      "question": {
+        "en": "Can I go to a social or game night if I'm not a member?",
+        "nl": "Mag ik naar een social of game night als ik geen lid ben?"
+      },
+      "answer": {
+        "en": "Yes. Our socials, game nights and workshops are open to everyone.",
+        "nl": "Ja. Onze socials, game nights en workshops zijn voor iedereen."
+      }
+    }
+  ],
+  "h1_more": {
+    "en": "Salsa, bachata and reggaeton, no partner needed",
+    "nl": "In Amsterdam, zonder partner"
+  },
+  "head_image": "tryout-head.jpg",
+  "head_testimonial": "tryout-testimonial.mp4",
+  "head_testimonial_label": {
+    "en": "Two students talk about their first classes at Lumos",
+    "nl": "Twee leerlingen vertellen over hun eerste lessen bij Lumos"
+  },
+  "head_testimonial_note": {
+    "en": "Thinking about joining but feeling a little nervous?",
+    "nl": "Denk je erover om mee te doen, maar ben je een beetje zenuwachtig?"
+  },
+  "head_testimonial_poster": "tryout-testimonial.jpg",
+  "head_video": "",
+  "hour": [
+    {
+      "title": {
+        "en": "Check-in",
+        "nl": "Inchecken"
+      },
+      "text": {
+        "en": "Our friendly Lumos team member will check you in.",
+        "nl": "Een vriendelijk teamlid van Lumos checkt je in."
+      }
+    },
+    {
+      "title": {
+        "en": "Before the class",
+        "nl": "Voor de les"
+      },
+      "text": {
+        "en": "You'll hear the Latin music already playing (yey! 🎶). There is time to use the bathroom or change your shoes. Our teachers will let you know when we start the class.",
+        "nl": "Je hoort de Latin muziek al spelen (yey! 🎶). Je hebt tijd om naar de wc te gaan of van schoenen te wisselen. Onze docenten laten je weten wanneer de les begint."
+      }
+    },
+    {
+      "title": {
+        "en": "Short intro",
+        "nl": "Korte uitleg"
+      },
+      "text": {
+        "en": "We'll tell you what to expect in the following hour, so your mind can relax (and be excited, hihi 😄).",
+        "nl": "We vertellen je wat je het komende uur kunt verwachten, zodat je hoofd kan ontspannen (en alvast zin kan krijgen, hihi 😄)."
+      }
+    },
+    {
+      "title": {
+        "en": "The basics, solo",
+        "nl": "De basis, solo"
+      },
+      "text": {
+        "en": "First you'll learn the basic steps solo, and then we connect them to the music.",
+        "nl": "Eerst leer je de basispassen solo, en daarna koppelen we ze aan de muziek."
+      }
+    },
+    {
+      "title": {
+        "en": "Partnerwork",
+        "nl": "Partnerwerk"
+      },
+      "text": {
+        "en": "Now the real fun starts! 💃 Once you know the first steps, you dance them with a partner. We switch partners multiple times during the class.",
+        "nl": "Nu begint het echte plezier! 💃 Als je de eerste passen kent, dans je ze met een partner. We wisselen tijdens de les meerdere keren van partner."
+      }
+    }
+  ],
+  "hour_image": "tryout-hour.jpg",
+  "hour_sub": {
+    "en": "What happens from the moment you walk in.",
+    "nl": "Wat er gebeurt vanaf het moment dat je binnenkomt."
+  },
+  "hour_title": {
+    "en": "Your first hour",
+    "nl": "Je eerste uur"
+  },
+  "hour_video": "",
+  "levels_button": {
+    "en": "See the try-out schedule",
+    "nl": "Bekijk het rooster van de proefweek"
+  },
+  "levels_sub": {
+    "en": "In a try-out week you can try every class: salsa, bachata and reggaeton.",
+    "nl": "In een proefweek kun je elke les proberen: salsa, bachata en reggaeton."
+  },
+  "nerves_image": "tryout-class.jpg",
+  "nerves_text": {
+    "en": "You don't need a partner. You can come on your own. We dance in a big circle of couples and switch partners many times during the class.\nIn a beginners' class almost everyone feels awkward at first. The teachers make jokes and explain clearly where to step. You never have to do more than you want to.\nAfter a few partner changes you see that everyone is just as nervous as you, and dancing with strangers gets a lot easier.",
+    "nl": "Je hebt geen partner nodig. Je kunt gewoon alleen komen. We dansen in een grote kring van koppels en wisselen tijdens de les vaak van partner.\nIn een beginnersles voelt bijna iedereen zich in het begin onwennig. De docenten maken grapjes en leggen duidelijk uit waar je stapt. Je hoeft nooit meer te doen dan je wilt.\nNa een paar keer wisselen zie je dat iedereen net zo zenuwachtig is als jij, en dansen met onbekenden wordt een stuk makkelijker."
+  },
+  "nerves_title": {
+    "en": "Coming alone or feeling shy",
+    "nl": "Alleen komen of verlegen zijn"
+  },
+  "nerves_video": "",
+  "no_week": {
+    "en": "The next try-out week is not planned yet. Until then, your first class at Lumos is €8.",
+    "nl": "De volgende proefweek staat nog niet gepland. Tot die tijd kost je eerste les bij Lumos €8."
+  },
+  "no_week_button": {
+    "en": "See the schedule",
+    "nl": "Bekijk het rooster"
+  },
+  "placeholders": {
+    "quiz": "Pauline's idea: a short quiz here that picks your class, a bit more detailed than the home page, including how nervous you are. Not built yet.",
+    "during_media": "",
+    "head_media": "",
+    "hour_media": "",
+    "level_media": "",
+    "nerves_media": "",
+    "tip_media": ""
+  },
+  "rhythm_text": {
+    "en": "Maybe other dance styles didn't work for you. In salsa and bachata every step, especially the basic step, follows the music and repeats all the time, so it is more muscle memory than choreography. If you come once or twice a week, your ears get used to the music. Listening to it at home helps too.",
+    "nl": "Misschien lukte het bij andere dansstijlen niet. Bij salsa en bachata volgt elke pas, vooral de basispas, de muziek en komt die steeds terug, dus het is meer spiergeheugen dan choreografie. Kom je een of twee keer per week, dan wennen je oren aan de muziek. Thuis naar de muziek luisteren helpt ook."
+  },
+  "rhythm_title": {
+    "en": "\"I have no rhythm\"",
+    "nl": "\"Ik heb geen ritmegevoel\""
+  },
+  "sessions": [
+    {
+      "date": "2027-01-04",
+      "end": "19:55",
+      "class": "mon-s1",
+      "bueno": 1839400,
+      "start": "19:00"
+    },
+    {
+      "date": "2027-01-04",
+      "end": "20:00",
+      "class": "mon-b2",
+      "bueno": 1868465,
+      "start": "19:00"
+    },
+    {
+      "date": "2027-01-04",
+      "end": "21:00",
+      "class": "mon-s2",
+      "bueno": 1839401,
+      "start": "20:05"
+    },
+    {
+      "date": "2027-01-04",
+      "end": "22:00",
+      "class": "mon-s3",
+      "bueno": 1839402,
+      "start": "21:05"
+    },
+    {
+      "date": "2027-01-05",
+      "end": "19:55",
+      "class": "tue-s1",
+      "bueno": 1844713,
+      "start": "19:00"
+    },
+    {
+      "date": "2027-01-05",
+      "end": "21:05",
+      "class": "tue-b1c",
+      "bueno": 1844714,
+      "start": "20:10"
+    },
+    {
+      "date": "2027-01-06",
+      "end": "20:00",
+      "class": "wed-r",
+      "bueno": 1839403,
+      "start": "19:00"
+    },
+    {
+      "date": "2027-01-06",
+      "end": "21:00",
+      "class": "wed-s2",
+      "bueno": 1839404,
+      "start": "20:05"
+    },
+    {
+      "date": "2027-01-06",
+      "end": "22:00",
+      "class": "wed-s3",
+      "bueno": 1839405,
+      "start": "21:05"
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Pick a class and book",
+        "nl": "Kies een les en boek"
+      },
+      "text": {
+        "en": "Sign up online in our Bueno schedule with your name and email. If you bring a friend, they come for free (reggaeton: €5 per person).",
+        "nl": "Schrijf je online in via ons Bueno-rooster met je naam en e-mail. Neem je iemand mee, dan komt die gratis (reggaeton: €5 per persoon)."
+      }
+    },
+    {
+      "title": {
+        "en": "Get all the info",
+        "nl": "Ontvang alle info"
+      },
+      "text": {
+        "en": "A day before, or on the morning of your class, Pauline sends you everything you need to know.",
+        "nl": "Een dag van tevoren, of op de ochtend van je les, stuurt Pauline je alles wat je moet weten."
+      }
+    },
+    {
+      "title": {
+        "en": "Dance and enjoy!",
+        "nl": "Dans en geniet!"
+      },
+      "text": {
+        "en": "One hour of fun. A friendly Lumos team member welcomes you at the door and checks you in.",
+        "nl": "Een uur plezier. Een vriendelijk teamlid van Lumos ontvangt je bij de deur en checkt je in."
+      }
+    },
+    {
+      "title": {
+        "en": "Add more happy dancing to your life",
+        "nl": "Breng meer dansplezier in je leven"
+      },
+      "text": {
+        "en": "Become a valued member of the school and our Latin community. Continue with a course, punch card or membership.",
+        "nl": "Word een gewaardeerd lid van de school en onze Latin community. Ga verder met een cursus, strippenkaart of lidmaatschap."
+      }
+    }
+  ],
+  "steps_title": {
+    "en": "How our try-out week works",
+    "nl": "Zo werkt onze proefweek"
+  },
+  "stories": [
+    {
+      "name": "Google review",
+      "quote": "When I was fifteen, I took a few ballroom dancing lessons. My teacher at the time ended my lessons with the statement: rhythm isn't for me. […] Salsa is definitely something you can learn, especially at Lumos."
+    },
+    {
+      "name": "Google review",
+      "quote": "Absolutely exceptional learning experience, friendly, supportive and respectful teachers. All of them teach newbies with care and support. They made me decide to continue learning and loving Salsa more."
+    },
+    {
+      "name": "Google review",
+      "quote": "So happy we came across that one ad on IG for a try out and now building up! Pauline and Moazam are attentive and involved, welcoming to beginners and gentle with their feedback, building a community."
+    }
+  ],
+  "stories_title": {
+    "en": "From our students",
+    "nl": "Van onze leerlingen"
+  },
+  "tip": {
+    "en": "If you're nervous, remember that every new hobby is hard at first. Somehow people expect perfection in their first salsa or bachata class, and feel frustrated or embarrassed when it doesn't work straight away. Compare it to a painting course, or playing an instrument for the first time.",
+    "nl": "Ben je zenuwachtig, onthoud dan dat elke nieuwe hobby in het begin moeilijk is. Op de een of andere manier verwachten mensen perfectie in hun eerste salsa- of bachatales, en raken ze gefrustreerd of beschaamd als het niet meteen lukt. Vergelijk het met een schildercursus, of de eerste keer een instrument spelen."
+  },
+  "tip_image": "tryout-pauline-class.jpg",
+  "tip_name": {
+    "en": "Pauline, founder of Lumos Latin",
+    "nl": "Pauline, oprichter van Lumos Latin"
+  },
+  "tip_title": {
+    "en": "A tip",
+    "nl": "Een tip"
+  },
+  "wear": [
+    {
+      "title": {
+        "en": "Fresh clothes you can move in",
+        "nl": "Frisse kleding waarin je kunt bewegen"
+      },
+      "text": {
+        "en": "Wear something you feel comfortable in. If you come straight from work, bring a fresh shirt.",
+        "nl": "Draag iets waarin je je prettig voelt. Kom je direct van je werk, neem dan een schoon shirt mee."
+      }
+    },
+    {
+      "title": {
+        "en": "Shoes",
+        "nl": "Schoenen"
+      },
+      "text": {
+        "en": "Beginners: shoes with a smooth sole you can turn in. Improvers and Intermediate: dance shoes are best.",
+        "nl": "Beginners: schoenen met een gladde zool waarop je kunt draaien. Improvers en Intermediate: dansschoenen zijn het best."
+      }
+    },
+    {
+      "title": {
+        "en": "Before you come",
+        "nl": "Voor je komt"
+      },
+      "text": {
+        "en": "Read the class description in Bueno carefully, listen to some salsa or bachata at home, and have a look at our Instagram.",
+        "nl": "Lees de beschrijving van de les in Bueno goed, luister thuis wat salsa of bachata en kijk eens op onze Instagram."
+      }
+    }
+  ],
+  "wear_title": {
+    "en": "What to wear and how to prepare",
+    "nl": "Wat trek je aan en hoe bereid je je voor"
+  },
+  "week": {
+    "show_from": "",
+    "hide_after": "2027-01-06",
+    "meta_title": {
+      "en": "Try-out class salsa & bachata in Amsterdam, €5",
+      "nl": "Proefles salsa en bachata in Amsterdam, €5"
+    },
+    "meta_description": {
+      "en": "Try every Lumos class for €5 in our try-out week, 4 to 6 January. Salsa, bachata and reggaeton in Amsterdam. No partner or experience needed.",
+      "nl": "Probeer elke Lumos-les voor €5 in onze proefweek, 4 t/m 6 januari. Salsa, bachata en reggaeton in Amsterdam. Geen partner of ervaring nodig."
+    },
+    "label": {
+      "en": "Next try-out week",
+      "nl": "Volgende proefweek"
+    },
+    "button": {
+      "en": "Pick your class",
+      "nl": "Kies je les"
+    },
+    "dates": {
+      "en": "Monday 4 to Wednesday 6 January",
+      "nl": "Maandag 4 t/m woensdag 6 januari"
+    },
+    "day_photo": "tryout-tuesday.jpg",
+    "h1_more": {
+      "en": "",
+      "nl": "In Amsterdam, voor €5"
+    },
+    "lines": [
+      {
+        "en": "€5 per class, every level",
+        "nl": "€5 per les, elk niveau"
+      },
+      {
+        "en": "Bring a friend for free (reggaeton: €5 per person)",
+        "nl": "Neem gratis een vriend(in) mee (reggaeton: €5 per persoon)"
+      },
+      {
+        "en": "No partner and no experience needed",
+        "nl": "Geen partner en geen ervaring nodig"
+      }
+    ],
+    "table_sub": {
+      "en": "Click a class to book it in our Bueno schedule. The class description and the level you need are there too.",
+      "nl": "Klik op een les om te boeken in ons Bueno-rooster. Daar staat ook de beschrijving van de les en welk niveau je nodig hebt."
+    },
+    "table_title": {
+      "en": "Try-out schedule of 4 to 6 January",
+      "nl": "Rooster van de proefweek, 4 t/m 6 januari"
+    }
+  },
+  "whatsapp_button": {
+    "en": "WhatsApp us",
+    "nl": "WhatsApp ons"
+  }
+}

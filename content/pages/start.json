@@ -183,7 +183,7 @@
         }
       ],
       "classes": [
-        "tue-b2"
+        "mon-b2"
       ],
       "cta": {
         "en": "Book a try-out",
@@ -244,8 +244,8 @@
         "nl": "Bachata voor wie al danst"
       },
       "intro": {
-        "en": "Bachata 2 Improvers, on Tuesday at De Veemvloer.",
-        "nl": "Bachata 2 Improvers, op dinsdag in De Veemvloer."
+        "en": "Bachata 2 Improvers, on Monday at De Veemvloer.",
+        "nl": "Bachata 2 Improvers, op maandag in De Veemvloer."
       },
       "ticks": [
         {
@@ -258,7 +258,7 @@
         }
       ],
       "classes": [
-        "tue-b2"
+        "mon-b2"
       ],
       "cta": {
         "en": "Book a try-out",
@@ -329,7 +329,7 @@
         }
       ],
       "classes": [
-        "tue-b2",
+        "mon-b2",
         "tue-b1c"
       ],
       "cta": {
