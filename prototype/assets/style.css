@@ -1231,6 +1231,15 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .tw-after p { color: var(--muted); font-size: 15px; flex: 1; }
 .tw-after { display: flex; flex-direction: column; }
 .tw-after .btn { align-self: start; }
+/* Pauline's discount tip: a small yellow pill under the cards that opens to the details */
+.tw-disc { margin: 24px auto 0; max-width: 680px; text-align: center; }
+.tw-disc summary { display: inline-block; cursor: pointer; list-style: none; padding: 9px 14px; min-height: 44px; font-size: 15px;
+  background: var(--yellow-soft); border: 1px solid var(--yellow-line); border-radius: var(--r); font-weight: 600; line-height: 1.4; }
+.tw-disc summary::-webkit-details-marker { display: none; }
+.tw-disc summary::after { content: " +"; }
+.tw-disc[open] summary::after { content: " \2013"; }
+.tw-disc summary:hover { border-color: var(--yellow); }
+.tw-disc p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 .tw-quote { margin: 0; padding: 26px 28px; background: #fff; border: 1.5px dashed var(--yellow); border-radius: var(--r); }
 .tw-quote blockquote { margin: 0 0 12px; font: 500 21px/1.45 var(--body); }
 .tw-quote blockquote::before { content: "\201C"; display: block; font: 700 46px/0.6 Georgia, serif; color: var(--yellow); margin: 10px 0 8px; }

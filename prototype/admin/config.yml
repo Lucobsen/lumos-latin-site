@@ -2761,6 +2761,14 @@ collections:
       - {name: week_text, label: Extra line shown only during the try-out week, widget: object, required: false, fields: *english_dutch_long}
       - {name: link, label: Link (page key or address), widget: string}
       - {name: button, label: Button, widget: object, fields: *english_dutch}
+    - name: discount_tip
+      label: Discount tip under the cards
+      widget: object
+      required: false
+      hint: A small button under the cards that opens to the text. Leave the button line empty to hide it.
+      fields:
+      - {name: label, label: Button line, widget: object, fields: *english_dutch}
+      - {name: text, label: Text when opened, widget: object, fields: *english_dutch_long}
     - {name: during_title, label: Same week title, widget: object, fields: *english_dutch}
     - {name: during_sub, label: Same week intro, widget: object, fields: *english_dutch_long}
     - name: during

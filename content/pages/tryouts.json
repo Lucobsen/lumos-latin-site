@@ -26,8 +26,8 @@
   "levels": [
     {
       "name": {
-        "en": "Beginners",
-        "nl": "Beginners"
+        "en": "Absolute Beginner",
+        "nl": "Absolute beginner"
       },
       "text": {
         "en": "For people with no dance experience. We start from scratch, and in one hour you learn the first steps of salsa or bachata.",
@@ -200,6 +200,16 @@
       }
     }
   ],
+  "discount_tip": {
+    "label": {
+      "en": "Psst, quick tip: get a €10 or €20 discount on your course or punch card during a try-out!",
+      "nl": "Psst, tip: krijg €10 of €20 korting op je cursus of strippenkaart tijdens een proefles!"
+    },
+    "text": {
+      "en": "Book during your try-out. You get €10 off one course or a 6-class punch card, and €20 off two courses (for example salsa and bachata) or a 12-class punch card.",
+      "nl": "Boek tijdens je proefles. Je krijgt €10 korting op één cursus of een strippenkaart van 6 lessen, en €20 korting op twee cursussen (bijvoorbeeld salsa en bachata) of een strippenkaart van 12 lessen."
+    }
+  },
   "after_sub": {
     "en": "Pick what fits your week.",
     "nl": "Kies wat bij jouw week past."

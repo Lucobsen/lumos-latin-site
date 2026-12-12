@@ -1701,9 +1701,15 @@ def tryouts(lang):
     # -- after the try-out: membership, punch card, beginners course
     a_cards = "".join(f'<div class="card price-card tw-after"><h3>{x["name"]}</h3><div class="what">{x["price"]}</div><p>{x["text"]}{" " + x["week_text"] if week_on and x.get("week_text") else ""}</p>'
                       f'<a class="btn" href="{link_href(lang, x["link"])}">{x["button"]}</a></div>' for x in p["after"])
+    # Pauline's "little button" with the discount (her words, 9 Dec 2026; amounts from her voice message, 12 Dec):
+    # a small pill that opens to the details. An empty label in the editing screen leaves it out.
+    dt = p.get("discount_tip") or {}
+    tip_pill = (f'<details class="tw-disc"><summary>{dt["label"]}</summary><p>{dt["text"]}</p></details>'
+                if dt.get("label") else "")
     after = f"""<section class="sec sec-soft"><div class="wrap">
   <div class="sec-title"><h2><span class="hl">{p['after_title']}</span></h2><p>{p['after_sub']}</p></div>
   <div class="grid g3">{a_cards}</div>
+  {tip_pill}
 </div></section>"""
 
     # -- the same week: socials and more, open to everyone
