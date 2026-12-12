@@ -1259,9 +1259,14 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .has-note .tw-testi { transform: rotate(4deg); transform-origin: 50% 100%; bottom: 10px; }
 /* in the flow under the photo, so a longer line (Dutch) pushes down instead of running into the photo */
 .tw-photo .tw-testi-note { position: relative; width: 60%; margin: 16px 0 0; padding-right: 64px;
-  font: 600 19px/1.3 var(--head); color: var(--ink); }
+  font: 400 22px/1.25 "Patrick Hand", var(--body); color: var(--ink); }
 .tw-testi-arrow { position: absolute; right: 4px; bottom: 14px; width: 56px; height: 38px; overflow: visible;
   fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* phone: a little smaller and a shorter arrow, so the line keeps more width and fewer lines */
+@media (max-width: 480px) {
+  .tw-photo .tw-testi-note { width: 64%; padding-right: 46px; font-size: 20px; }
+  .tw-testi-arrow { width: 42px; height: 30px; right: 2px; bottom: 10px; }
+}
 .tw-lv-pair { display: flex; gap: 2px; aspect-ratio: 1 / 1; overflow: hidden; background: #111; }
 .tw-lv-one { position: relative; flex: 1 1 0; min-width: 0; }
 .tw-lv-vid { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }

@@ -1759,6 +1759,8 @@ def tryouts(lang):
     pre = ""
     if p.get("head_image") and not p.get("head_video") and not (HIDDEN and (ph.get("head_media") or "").strip()):
         pre = f'<link rel="preload" as="image" href="/assets/photos/{p["head_image"]}" fetchpriority="high">\n'
+    if "tw-testi-note" in testi:
+        pre += '<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">\n'
     page(lang, "tryouts", f"{meta_title} | Lumos Latin", desc, body, head=pre + faq_ld)
 
 
