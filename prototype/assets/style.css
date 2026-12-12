@@ -1259,7 +1259,7 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .has-note .tw-testi { transform: rotate(4deg); transform-origin: 50% 100%; bottom: 10px; }
 /* in the flow under the photo, so a longer line (Dutch) pushes down instead of running into the photo */
 .tw-photo .tw-testi-note { position: relative; width: 60%; margin: 16px 0 0; padding-right: 64px;
-  font: 600 19px/1.25 var(--head); color: var(--ink); }
+  font: 600 19px/1.3 var(--head); color: var(--ink); }
 .tw-testi-arrow { position: absolute; right: 4px; bottom: 14px; width: 56px; height: 38px; overflow: visible;
   fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .tw-lv-pair { display: flex; gap: 2px; aspect-ratio: 1 / 1; overflow: hidden; background: #111; }
