@@ -107,9 +107,8 @@ BUY = S["buy_link"]
 # weeks right now), every booking button goes to the regular schedule and the try-out dates leave the pages.
 TRYOUTS = bool(S.get("tryouts_on", True))
 # Links to the try-out page from other pages (footer, home note, dance-page tip) and its sitemap entry.
-# Off: the page is live but nothing points to it yet (Amin, 12 Dec 2026: "don't add any sort of links anywhere
-# else ... if it's all good, then we'll add links"). Set to True to switch all four on at once.
-TRYOUT_LINKS = False
+# Off: the page is live but nothing points to it. Switched on 12 Dec 2026 (Amin: "add now and deploy").
+TRYOUT_LINKS = True
 PHONE = S["phone"]
 TEL = S["tel_link"]
 WA = S["whatsapp_link"]
