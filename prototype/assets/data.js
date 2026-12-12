@@ -49,35 +49,6 @@ window.LUMOS = {
    "yi_en": "You've never danced Salsa, or you've forgotten most of it."
   },
   {
-   "id": "mon-b2",
-   "day": "mon",
-   "time": "19:00",
-   "end": "20:00",
-   "dance": "bachata",
-   "level": 2,
-   "studio": "veem",
-   "teachers": [
-    "Arda",
-    "Pauline"
-   ],
-   "try_": [
-    "mon",
-    1,
-    0,
-    "19:00"
-   ],
-   "try_nl": "Ma 26 okt, 19:00–19:55",
-   "try_en": "Mon 26 Oct, 19:00–19:55",
-   "course_nl": "elke maandag, 19:00–20:00",
-   "course_en": "every Monday, 19:00–20:00",
-   "book": "",
-   "try_day_nl": "elke maandag",
-   "try_day_en": "every Monday",
-   "try_time": "19:00–20:00",
-   "yi_nl": "Je danst de basis van Bachata zonder erbij na te denken.",
-   "yi_en": "You can dance the Bachata basics without thinking."
-  },
-  {
    "id": "mon-s2",
    "day": "mon",
    "time": "20:10",
@@ -163,6 +134,35 @@ window.LUMOS = {
    "try_time": "19:00–20:00",
    "yi_nl": "Je hebt nog nooit Salsa gedanst, of je bent het meeste vergeten.",
    "yi_en": "You've never danced Salsa, or you've forgotten most of it."
+  },
+  {
+   "id": "tue-b2",
+   "day": "tue",
+   "time": "19:00",
+   "end": "20:00",
+   "dance": "bachata",
+   "level": 2,
+   "studio": "veem",
+   "teachers": [
+    "Arda",
+    "Pauline"
+   ],
+   "try_": [
+    "tue",
+    2,
+    0,
+    "19:00"
+   ],
+   "try_nl": "Di 27 okt, 19:00–19:55",
+   "try_en": "Tue 27 Oct, 19:00–19:55",
+   "course_nl": "elke dinsdag, 19:00–20:00",
+   "course_en": "every Tuesday, 19:00–20:00",
+   "book": "",
+   "try_day_nl": "elke dinsdag",
+   "try_day_en": "every Tuesday",
+   "try_time": "19:00–20:00",
+   "yi_nl": "Je danst de basis van Bachata zonder erbij na te denken.",
+   "yi_en": "You can dance the Bachata basics without thinking."
   },
   {
    "id": "tue-b1c",
@@ -455,7 +455,7 @@ window.LUMOS = {
      "href": "/nl/bachata/"
     },
     "classes": [
-     "mon-b2"
+     "tue-b2"
     ]
    },
    "dancer-salsa": {
@@ -492,7 +492,7 @@ window.LUMOS = {
    "dancer-bachata": {
     "eyebrow": "Jouw lessen",
     "title": "Bachata voor wie al danst",
-    "intro": "Bachata 2 Improvers, op maandag in De Veemvloer.",
+    "intro": "Bachata 2 Improvers, op dinsdag in De Veemvloer.",
     "ticks": [
      "Bachata 2 is ons hoogste Bachataniveau.",
      "Volgende proeflessen Bachata 2: 4 t/m 6 januari."
@@ -514,7 +514,7 @@ window.LUMOS = {
      "href": "/nl/prijzen/"
     },
     "classes": [
-     "mon-b2"
+     "tue-b2"
     ]
    },
    "between-salsa": {
@@ -555,7 +555,7 @@ window.LUMOS = {
      "href": "/nl/bachata/"
     },
     "classes": [
-     "mon-b2",
+     "tue-b2",
      "tue-b1c"
     ]
    }
@@ -744,7 +744,7 @@ window.LUMOS = {
      "href": "/en/bachata/"
     },
     "classes": [
-     "mon-b2"
+     "tue-b2"
     ]
    },
    "dancer-salsa": {
@@ -781,7 +781,7 @@ window.LUMOS = {
    "dancer-bachata": {
     "eyebrow": "Your classes",
     "title": "Bachata for people who already dance",
-    "intro": "Bachata 2 Improvers, on Monday at De Veemvloer.",
+    "intro": "Bachata 2 Improvers, on Tuesday at De Veemvloer.",
     "ticks": [
      "Bachata 2 is our highest Bachata level.",
      "Next Bachata 2 try-outs: 4 to 6 January."
@@ -803,7 +803,7 @@ window.LUMOS = {
      "href": "/en/prices/"
     },
     "classes": [
-     "mon-b2"
+     "tue-b2"
     ]
    },
    "between-salsa": {
@@ -844,7 +844,7 @@ window.LUMOS = {
      "href": "/en/bachata/"
     },
     "classes": [
-     "mon-b2",
+     "tue-b2",
      "tue-b1c"
     ]
    }

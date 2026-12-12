@@ -106,6 +106,10 @@ BUY = S["buy_link"]
 # Try-out switch: on, the try-out buttons go to each class's Bueno try-out; off (no try-out
 # weeks right now), every booking button goes to the regular schedule and the try-out dates leave the pages.
 TRYOUTS = bool(S.get("tryouts_on", True))
+# Links to the try-out page from other pages (footer, home note, dance-page tip) and its sitemap entry.
+# Off: the page is live but nothing points to it yet (Amin, 12 Dec 2026: "don't add any sort of links anywhere
+# else ... if it's all good, then we'll add links"). Set to True to switch all four on at once.
+TRYOUT_LINKS = False
 PHONE = S["phone"]
 TEL = S["tel_link"]
 WA = S["whatsapp_link"]
@@ -736,6 +740,7 @@ def header(lang, page, other_href):
 
 def footer(lang, page=None):
     t = T[lang]
+    tryout_li = f'\n        <li><a href="{url(lang, "tryouts")}">{t["nav_tryouts"]}</a></li>' if TRYOUT_LINKS else ""
     return f"""
 <footer class="site-footer"><div class="zigzag" aria-hidden="true"></div>
   <div class="wrap">
@@ -752,8 +757,7 @@ def footer(lang, page=None):
         <li><a href="{url(lang, 'bachata')}">Bachata</a></li>
         <li><a href="{url(lang, 'reggaeton')}">Reggaeton</a></li></ul></div>
       <div><p class="foot-h">{t['foot_classes']}</p><ul>
-        <li><a href="{url(lang, 'schedule')}">{t['nav_schedule']}</a></li>
-        <li><a href="{url(lang, 'tryouts')}">{t['nav_tryouts']}</a></li>
+        <li><a href="{url(lang, 'schedule')}">{t['nav_schedule']}</a></li>{tryout_li}
         <li><a href="{url(lang, 'prices')}">{t['nav_prices']}</a></li>
         <li><a href="{url(lang, 'studios')}">{t['studios_word']}</a></li></ul></div>
       <div><p class="foot-h">{t['foot_school']}</p><ul>
@@ -1131,6 +1135,9 @@ def home(lang, answer=None):
     # Reggaeton straight away: skips the level question, app.js opens /start/reggaeton/
     r_label, r_sub = f["q1_reggaeton"]
     opts += f'<button class="q-opt q-opt-reggaeton" type="button" data-dance="reggaeton"><span>{r_label}<small>{r_sub}</small></span></button>'
+    note_label = f"<b>{p['hero_note_label']}:</b>"
+    if TRYOUT_LINKS:
+        note_label = f'<a class="note-label" href="{url(lang, "tryouts")}">{note_label}</a>'
     hero = f"""
 <section class="hero{' hero--answer' if answer else ''}" id="start">
   {FADE_VARY}
@@ -1149,7 +1156,7 @@ def home(lang, answer=None):
         <h2 class="q">{f['q1']}</h2>
         <div class="q-opts">{opts}</div>
       </div>
-      <p class="hero-note small"><a class="note-label" href="{url(lang, 'tryouts')}"><b>{p['hero_note_label']}:</b></a> {p['hero_note']} <a class="link note-link" href="{url(lang, 'schedule')}">{p['browse_link']}</a></p>
+      <p class="hero-note small">{note_label} {p['hero_note']} <a class="link note-link" href="{url(lang, 'schedule')}">{p['browse_link']}</a></p>
     </div>
   </div>
 </section>"""
@@ -1229,8 +1236,8 @@ def dance_page(lang, dance):
   <p class="learn">{x['learn']}</p></div>""")
     lad_title = dp["levels_title"] if levels else p["about_title"]
     tip = p.get("back_to_back", "")
-    tip_html = (f'<div class="tip"><b>{dp["tip_label"]}</b> {tip} <a class="link" href="{url(lang, "tryouts")}">{dp["tryouts_link"]}</a></div>'
-                if tip else "")
+    tip_link = f' <a class="link" href="{url(lang, "tryouts")}">{dp["tryouts_link"]}</a>' if TRYOUT_LINKS else ""
+    tip_html = f'<div class="tip"><b>{dp["tip_label"]}</b> {tip}{tip_link}</div>' if tip else ""
     actions = (f'<div class="page-actions"><a class="btn btn-pink" href="{link_href(lang, BOOK)}">{t["cta"]}</a>'
                f'<a class="btn" href="{url(lang, "schedule", "?filter=" + dance)}">{dp["schedule_button"]}</a>'
                f'<a class="btn" href="{url(lang, "prices")}">{dp["prices_button"]}</a></div>')
@@ -1767,7 +1774,7 @@ def tryouts(lang):
         pre = f'<link rel="preload" as="image" href="/assets/photos/{p["head_image"]}" fetchpriority="high">\n'
     if "tw-testi-note" in testi:
         pre += '<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">\n'
-    page(lang, "tryouts", f"{meta_title} | Lumos Latin", desc, body, head=pre + faq_ld)
+    page(lang, "tryouts", f"{meta_title} | Lumos Latin", desc, body, head=pre + faq_ld, in_sitemap=TRYOUT_LINKS)
 
 
 # ---------------------------------------------------------------- privacy
