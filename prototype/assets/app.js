@@ -49,6 +49,25 @@
     });
   });
 
+  /* ---------- try-out page: photos and video stills further down load when they come near the screen
+     (jury check, 12 Dec 2026: on a slow phone they held up the top photo). A photo hidden on this screen
+     size (display: none) never comes near, so it is never loaded. ---------- */
+  var lazy = document.querySelectorAll("[data-bg], [data-poster]");
+  if (lazy.length) {
+    var showLazy = function (el) {
+      if (el.hasAttribute("data-bg")) { el.style.backgroundImage = 'url("' + el.getAttribute("data-bg") + '")'; el.removeAttribute("data-bg"); }
+      if (el.hasAttribute("data-poster")) { el.setAttribute("poster", el.getAttribute("data-poster")); el.removeAttribute("data-poster"); }
+    };
+    if ("IntersectionObserver" in window) {
+      var lazyIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { showLazy(e.target); lazyIo.unobserve(e.target); } });
+      }, { rootMargin: "600px 0px" });
+      lazy.forEach(function (el) { lazyIo.observe(el); });
+    } else {
+      lazy.forEach(showLazy);
+    }
+  }
+
   /* ---------- try-out steps: closed on a phone, open on a bigger screen (Pauline, 11 Dec 2026) ---------- */
   var steps = document.querySelectorAll("details.tw-step");
   if (steps.length && window.matchMedia) {

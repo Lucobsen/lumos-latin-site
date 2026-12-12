@@ -1745,9 +1745,21 @@ def tryouts(lang):
   <a class="btn" href="{url(lang, 'prices')}">{p['prices_button']}</a><a class="btn" href="{WA}">{p.get('whatsapp_button') or 'WhatsApp'}</a></div></div></section>"""
 
     # the classes right under the top, so the videos come early (Pauline, 11 Dec 2026)
-    body = head + levels + how + table + hour + nerves + wear + stories + after + during + tip + faq_sec + cta
+    rest = levels + how + table + hour + nerves + wear + stories + after + during + tip + faq_sec + cta
+    # photos and video stills under the top load only when the visitor scrolls near them (app.js), so on a slow
+    # phone the top photo is not sharing the line with a megabyte of photos further down (jury check, 12 Dec 2026)
+    rest = _re.sub(r' style="background-image:url\((/assets/photos/[^)"]+)\)"', r' data-bg="\1"', rest)
+    rest = _re.sub(r' poster="(/assets/photos/[^"]+)"', r' data-poster="\1"', rest)
+    # a loop with a still fetches nothing until it plays; without the still yet it would fetch its first frame instead
+    rest = rest.replace(' preload="metadata" data-poster=', ' preload="none" data-poster=')
+    body = head + rest
     desc = w["meta_description"] if week_on else p["meta_description"]
-    page(lang, "tryouts", f"{meta_title} | Lumos Latin", desc, body, head=faq_ld)
+    # the top photo is the biggest thing on the first screen: the browser fetches it first, before the styles
+    # (jury check, 12 Dec 2026: 9.9 s on a slow phone). Only when it is a photo that is really shown.
+    pre = ""
+    if p.get("head_image") and not p.get("head_video") and not (HIDDEN and (ph.get("head_media") or "").strip()):
+        pre = f'<link rel="preload" as="image" href="/assets/photos/{p["head_image"]}" fetchpriority="high">\n'
+    page(lang, "tryouts", f"{meta_title} | Lumos Latin", desc, body, head=pre + faq_ld)
 
 
 # ---------------------------------------------------------------- privacy
