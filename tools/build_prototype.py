@@ -1585,9 +1585,15 @@ def tryouts(lang):
         poster = f' poster="/assets/photos/{p["head_testimonial_poster"]}"' if p.get("head_testimonial_poster") else ""
         testi = (f'<video class="tw-testi" controls playsinline preload="none"{poster} aria-label="{esc(p.get("head_testimonial_label", ""))}">'
                  f'<source src="/assets/loops/{p["head_testimonial"]}" type="video/mp4"></video>')
+        # Pauline, 11 Dec 2026: the video tilted to the right, with her line and a hand-drawn arrow pointing at it
+        note = (p.get("head_testimonial_note") or "").strip()
+        if note:
+            testi += (f'<p class="tw-testi-note">{esc(note)}'
+                      '<svg class="tw-testi-arrow" viewBox="0 0 90 60" aria-hidden="true">'
+                      '<path d="M4 50c14-4 30-10 44-20 10-7 20-14 30-20"/><path d="M64 8c6 0 11 1 15 2-1 5-3 9-5 13"/></svg></p>')
     head = f"""<section class="page-head tw-head"><div class="wrap tw-head-in">
   <div><div class="crumbs">{crumbs}</div><h1>{p['title']}{more}</h1><p>{p['intro']}</p>{box}</div>
-  <div class="tw-photo{' has-testi' if testi else ''}">{slot(p.get("head_image", ""), p.get("head_video", ""), meta_title, "tw-img", ph.get("head_media"))}{testi}</div>
+  <div class="tw-photo{' has-testi' if testi else ''}{' has-note' if 'tw-testi-note' in testi else ''}">{slot(p.get("head_image", ""), p.get("head_video", ""), meta_title, "tw-img", ph.get("head_media"))}{testi}</div>
 </div></section>"""
 
     # -- how it works: four numbered steps; on a phone each one opens and closes (Pauline, 11 Dec 2026), so the

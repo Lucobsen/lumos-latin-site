@@ -2670,6 +2670,7 @@ collections:
     - {name: head_testimonial, label: Students' video over the top photo (with sound), widget: file, required: false, media_folder: /prototype/assets/loops, public_folder: ''}
     - {name: head_testimonial_poster, label: Still shown before the students' video plays, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
     - {name: head_testimonial_label, label: What the students' video shows (for screen readers), widget: object, required: false, fields: *english_dutch}
+    - {name: head_testimonial_note, label: Line next to the students' video (with a drawn arrow), widget: object, required: false, fields: *english_dutch}
     - {name: class_names, label: Level after the class name in the class list, widget: object, fields: [{name: '1', label: Level 1, widget: object, fields: *english_dutch}, {name: '2', label: Level 2, widget: object, fields: *english_dutch}, {name: '3', label: Level 3, widget: object, fields: *english_dutch}, {name: reggaeton, label: Reggaeton, widget: object, fields: *english_dutch}, {name: reggaeton_note, label: Line under reggaeton, widget: object, fields: *english_dutch}]}
     - {name: day_photo_label, label: What the day photo shows (for screen readers), widget: object, fields: *english_dutch}
     - name: sessions
