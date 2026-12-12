@@ -85,6 +85,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumoslatin.nl/en/privacy/"/>
   </url>
   <url>
+    <loc>https://www.lumoslatin.nl/en/try-outs/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumoslatin.nl/en/try-outs/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.lumoslatin.nl/nl/proefles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumoslatin.nl/en/try-outs/"/>
+  </url>
+  <url>
     <loc>https://www.lumoslatin.nl/nl/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumoslatin.nl/en/"/>
@@ -167,5 +174,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lumoslatin.nl/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.lumoslatin.nl/nl/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumoslatin.nl/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://www.lumoslatin.nl/nl/proefles/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lumoslatin.nl/en/try-outs/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.lumoslatin.nl/nl/proefles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lumoslatin.nl/en/try-outs/"/>
   </url>
 </urlset>
