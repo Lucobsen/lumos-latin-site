@@ -286,14 +286,30 @@ def url(lang, page, query=""):
 def link_href(lang, v):
     """A link from a content file: a full address or "#anchor" stays as it is, "buy_link" is the shop,
     and a page key with an optional query or anchor ("schedule?filter=beginners", "home#start") becomes that page."""
-    if v == "buy_link":  # the shop; when that is our own prices page, the one in the visitor's language
+    v = v.strip() if isinstance(v, str) else ""
+    low = v.lower()
+    if low == "buy_link":  # the shop; when that is our own prices page, the one in the visitor's language
         return url(lang, "prices") if BUY.rstrip("/").endswith("lumoslatin.nl/prices") else BUY
-    if v == "tryout_link":  # the try-out schedule in try-out weeks, else the regular schedule
+    if low == "tryout_link":  # the try-out schedule in try-out weeks, else the regular schedule
         return url(lang, "schedule", "?filter=tryouts" if TRYOUTS else "")
-    if not v or v.startswith(("http", "#", "/", "mailto:", "tel:")):
+    if any(ch in v for ch in '"<> \t\n'):  # would break out of href="..."; a typed address has none of these
+        print(f"::warning::link {v!r} has a space or quote in it, the button goes to the home page")
+        return url(lang, "home")
+    if low.startswith(("www.", "lumoslatin.nl")):  # an address typed without https://
+        v, low = "https://" + v, "https://" + low
+    if not v or low.startswith(("http://", "https://", "#", "mailto:", "tel:", "/en/", "/nl/", "/assets/")):
         return v
     cut = min([v.index(ch) for ch in "?#" if ch in v] or [len(v)])
-    return url(lang, v[:cut], v[cut:])
+    # A short code is forgiven its capitals and slashes ("Schedule", "/schedule/"), and a page's own address
+    # word works too ("rooster", "try-outs"). An unknown code goes to the home page with a warning in the build
+    # log, so one typo never stops the build and keeps the rest of a save off the site (15 Dec 2026).
+    key = v[:cut].strip("/").lower() or "home"  # "/", "/?x=1", "?x=1", "/#news": the home page
+    by_word = {s: k for lg in SLUGS for k, s in SLUGS[lg].items() if s}
+    key = key if key in SLUGS[lang] else by_word.get(key)
+    if key is None:
+        print(f"::warning::link {v!r} is not a page of this site, the button goes to the home page")
+        return url(lang, "home")
+    return url(lang, key, v[cut:])
 
 
 def _labels(lang):
@@ -455,30 +471,15 @@ def _filled(v):
     return v or None
 
 
-def _bare(v, folder):
-    """A file picked from the editing screen's shared media library arrives as "/assets/photos/x.jpg";
-    the pages add that folder themselves, so keep only the file name (15 Dec 2026: the try-out news photo showed grey)."""
-    v = (v or "").strip()
-    pre = f"/assets/{folder}/"
-    return v[len(pre):] if v.startswith(pre) else v
-
-
-def _loop(x, folder):
-    """The item's video loop file name; a name typed in the editing screen that is not on disk stops the build."""
-    v = _bare(x.get("video", ""), "loops")
-    if v and not os.path.exists(os.path.join(ROOT, "assets", "loops", v)):
-        raise SystemExit(f"{where(folder, x.get('slug', '?') + '.json')}: video {v!r} is not in prototype/assets/loops")
-    return v
-
-
 def _event(e):
-    return dict(kind=e.get("kind", ""), slug=e["slug"], date=day(e["date"]), title=e.get("title", ""), img=_bare(e.get("image", ""), "photos"),
-                video=_loop(e, "events"), time=e.get("time", ""), place=e.get("place", ""), link=e.get("link", ""),
+    # photo and video: content_io.load already keeps only the file name and leaves out a file that is not on disk
+    return dict(kind=e.get("kind", ""), slug=e["slug"], date=day(e["date"]), title=e.get("title", ""), img=e.get("image", ""),
+                video=e.get("video", ""), time=e.get("time", ""), place=e.get("place", ""), link=e.get("link", ""),
                 btn=_filled(e.get("button")), text=e.get("text", ""), show_from=day(e.get("show_from")))
 
 
 def _news(n):
-    return dict(when=n.get("when", ""), title=n.get("title", ""), img=_bare(n.get("image", ""), "photos"), video=_loop(n, "news"),
+    return dict(when=n.get("when", ""), title=n.get("title", ""), img=n.get("image", ""), video=n.get("video", ""),
                 text=n.get("text", ""), btn=_filled(n.get("button")), link=n.get("link", ""), big=bool(n.get("big")),
                 sticker=_filled(n.get("sticker")), badge=_filled(n.get("badge")))
 
@@ -573,7 +574,7 @@ def news_section(lang):
                else f'<div class="nc-img" style="background-image:url(/assets/photos/{n["img"]})" role="img" aria-label="{tr(n["title"], lang)}"></div>' if n["img"]
                else f'<div class="nc-img nc-price" aria-hidden="true"><span>{esc(tr(n["badge"], lang))}</span></div>'
                if n["badge"] and tr(n["badge"], lang) else "")
-        href = link_href(lang, n["link"])
+        href = link_href(lang, n["link"]) or link_href(lang, BOOK)  # no link typed: the usual booking page, never a dead button
         btn = tr(n["btn"], lang) if n["btn"] else T[lang]["cta"]
         first = ' first" data-first="' + p["news_first_label"] if i == 0 else ""
         big = " nc-big" if n["big"] else ""
@@ -604,15 +605,17 @@ def event_item(lang, e, single=False):
     d = e["date"]
     past = d < TODAY
     meta = [x for x in ((lambda x: x[0].upper() + x[1:])(long_date(lang, d)) if single else "", e["time"], maps_link(lang, e["place"]) if e["place"] else "") if x]
-    btn = (f'<div class="answer-actions"><a class="btn{" btn-yellow" if e["kind"] == "socials" else ""}" href="{e["link"]}">{tr(e["btn"], lang)}</a></div>'
-           if e["btn"] and not past else "")
+    href = link_href(lang, e["link"]) if e["btn"] and not past else ""
+    btn = (f'<div class="answer-actions"><a class="btn{" btn-yellow" if e["kind"] == "socials" else ""}" href="{href}">{tr(e["btn"], lang)}</a></div>'
+           if href else "")  # no link: no button that goes nowhere
     title = f'<h1>{tr(e["title"], lang)}</h1>' if single else f'<h3><a href="{event_url(lang, e)}">{tr(e["title"], lang)}</a></h3>'
     # an event with a video shows a silent loop in the photo's place, the photo as its poster (Amin, 18 Nov 2026)
     poster = f' poster="/assets/photos/{e["img"]}"' if e["img"] else ""
     img = (f'<video class="ev-img autoloop" autoplay muted loop playsinline preload="metadata"{poster} '
            f'aria-label="{tr(e["title"], lang)}"><source src="/assets/loops/{e["video"]}" type="video/mp4"></video>' if e["video"]
-           else f'<div class="ev-img" style="background-image:url(/assets/photos/{e["img"]})" role="img" aria-label="{tr(e["title"], lang)}"></div>')
-    return f"""<article class="ev-item{' past' if past else ''}{' ev-single' if single else ''}"><div class="date-box"><div class="m">{MONTH_SHORT[lang][d.month - 1]}</div><div class="d">{d.day}</div><div class="w">{WEEKDAY[lang][d.weekday()]}</div></div>
+           else f'<div class="ev-img" style="background-image:url(/assets/photos/{e["img"]})" role="img" aria-label="{tr(e["title"], lang)}"></div>' if e["img"]
+           else "")  # no photo and no video: no box at all, never an empty grey one
+    return f"""<article class="ev-item{' past' if past else ''}{' ev-single' if single else ''}{'' if img else ' ev-noimg'}"><div class="date-box"><div class="m">{MONTH_SHORT[lang][d.month - 1]}</div><div class="d">{d.day}</div><div class="w">{WEEKDAY[lang][d.weekday()]}</div></div>
   <div>{title}<ul class="meta">{''.join(f'<li>{m}</li>' for m in meta)}</ul>{paras(e['text'], lang)}{btn}</div>
   {img}</article>"""
 
@@ -1107,8 +1110,6 @@ def teachers_page(lang):
     cards = []
     for x in sorted(load_list("teachers"), key=lambda x: (x.get("order", 99), x["name"])):
         n, r, bio, photo = x["name"], tr(x.get("role", ""), lang), tr(x.get("bio", ""), lang), x.get("photo", "")
-        if photo and not os.path.exists(os.path.join(ROOT, "assets", "photos", photo)):
-            raise SystemExit(f"{where('teachers', x['slug'] + '.json')}: photo {photo!r} is not in prototype/assets/photos")
         pic = (f'<img class="t-photo" src="/assets/photos/{esc(photo)}" alt="{esc(n)}" width="400" height="500" loading="lazy">' if photo
                else f'<div class="ph" aria-hidden="true">{n[0]}</div>')
         taught = teacher_classes(lang, n)
