@@ -286,20 +286,24 @@ def url(lang, page, query=""):
 def link_href(lang, v):
     """A link from a content file: a full address or "#anchor" stays as it is, "buy_link" is the shop,
     and a page key with an optional query or anchor ("schedule?filter=beginners", "home#start") becomes that page."""
-    if v == "buy_link":  # the shop; when that is our own prices page, the one in the visitor's language
+    v = v.strip() if isinstance(v, str) else ""
+    low = v.lower()
+    if low == "buy_link":  # the shop; when that is our own prices page, the one in the visitor's language
         return url(lang, "prices") if BUY.rstrip("/").endswith("lumoslatin.nl/prices") else BUY
-    if v == "tryout_link":  # the try-out schedule in try-out weeks, else the regular schedule
+    if low == "tryout_link":  # the try-out schedule in try-out weeks, else the regular schedule
         return url(lang, "schedule", "?filter=tryouts" if TRYOUTS else "")
-    v = (v or "").strip()
-    if v.startswith(("www.", "lumoslatin.nl")):  # an address typed without https://
-        v = "https://" + v
-    if not v or v.startswith(("http", "#", "mailto:", "tel:", "/en/", "/nl/", "/assets/")) or v == "/":
+    if any(ch in v for ch in '"<> \t\n'):  # would break out of href="..."; a typed address has none of these
+        print(f"::warning::link {v!r} has a space or quote in it, the button goes to the home page")
+        return url(lang, "home")
+    if low.startswith(("www.", "lumoslatin.nl")):  # an address typed without https://
+        v, low = "https://" + v, "https://" + low
+    if not v or low.startswith(("http://", "https://", "#", "mailto:", "tel:", "/en/", "/nl/", "/assets/")):
         return v
     cut = min([v.index(ch) for ch in "?#" if ch in v] or [len(v)])
     # A short code is forgiven its capitals and slashes ("Schedule", "/schedule/"), and a page's own address
     # word works too ("rooster", "try-outs"). An unknown code goes to the home page with a warning in the build
     # log, so one typo never stops the build and keeps the rest of a save off the site (15 Dec 2026).
-    key = v[:cut].strip("/").lower()
+    key = v[:cut].strip("/").lower() or "home"  # "/", "/?x=1", "?x=1", "/#news": the home page
     by_word = {s: k for lg in SLUGS for k, s in SLUGS[lg].items() if s}
     key = key if key in SLUGS[lang] else by_word.get(key)
     if key is None:
@@ -601,8 +605,9 @@ def event_item(lang, e, single=False):
     d = e["date"]
     past = d < TODAY
     meta = [x for x in ((lambda x: x[0].upper() + x[1:])(long_date(lang, d)) if single else "", e["time"], maps_link(lang, e["place"]) if e["place"] else "") if x]
-    btn = (f'<div class="answer-actions"><a class="btn{" btn-yellow" if e["kind"] == "socials" else ""}" href="{link_href(lang, e["link"])}">{tr(e["btn"], lang)}</a></div>'
-           if e["btn"] and link_href(lang, e["link"]) and not past else "")  # no link: no button that goes nowhere
+    href = link_href(lang, e["link"]) if e["btn"] and not past else ""
+    btn = (f'<div class="answer-actions"><a class="btn{" btn-yellow" if e["kind"] == "socials" else ""}" href="{href}">{tr(e["btn"], lang)}</a></div>'
+           if href else "")  # no link: no button that goes nowhere
     title = f'<h1>{tr(e["title"], lang)}</h1>' if single else f'<h3><a href="{event_url(lang, e)}">{tr(e["title"], lang)}</a></h3>'
     # an event with a video shows a silent loop in the photo's place, the photo as its poster (Amin, 18 Nov 2026)
     poster = f' poster="/assets/photos/{e["img"]}"' if e["img"] else ""

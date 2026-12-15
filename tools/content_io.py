@@ -6,6 +6,7 @@ KEY_ORDER order (keys not listed follow alphabetically), so saving a file twice 
 import datetime
 import json
 import os
+import urllib.parse
 
 CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content")
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prototype", "assets")
@@ -65,10 +66,14 @@ def media_name(v, folder, src, key):
             if v.startswith(form):
                 v, stripped = v[len(form):].lstrip("/"), True
                 break
-    if v and not os.path.isfile(os.path.join(ASSETS, folder, v)):
+    if not v:
+        return ""
+    # photos/ and loops/ have no subfolders, so a name with a slash or ".." is never one of their files
+    if "/" in v or "\\" in v or ".." in v or not os.path.isfile(os.path.join(ASSETS, folder, v)):
         print(f"::warning::{src}: {key} {v!r} is not in prototype/assets/{folder}, left out")
         return ""
-    return v
+    # a space or bracket in a file name would break url(...) in the page: encode it ("a b.jpg" -> "a%20b.jpg")
+    return urllib.parse.quote(v)
 
 
 def media_names(data, src):
@@ -81,8 +86,8 @@ def media_names(data, src):
         return [media_names(x, src) for x in data]
     if not isinstance(data, dict):
         return data
-    return {k: media_name(v, MEDIA_FIELDS[k], src, k) if k in MEDIA_FIELDS and isinstance(v, str) else media_names(v, src)
-            for k, v in data.items()}
+    return {k: media_name(v if isinstance(v, str) else "", MEDIA_FIELDS[k], src, k) if k in MEDIA_FIELDS
+            else media_names(v, src) for k, v in data.items()}
 
 
 def load_dir(name):
