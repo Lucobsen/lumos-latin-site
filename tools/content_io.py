@@ -8,6 +8,17 @@ import json
 import os
 
 CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content")
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "prototype", "assets")
+
+# Every photo and video field of the editing screen (admin/config.yml), and the asset folder it points into.
+# The pages always add "/assets/photos/" or "/assets/loops/" themselves, so these fields must hold the file name only.
+MEDIA_FIELDS = {
+    "image": "photos", "photo": "photos", "day_photo": "photos", "head_image": "photos",
+    "head_testimonial_poster": "photos", "hour_image": "photos", "nerves_image": "photos", "tip_image": "photos",
+    "video": "loops", "head_video": "loops", "head_testimonial": "loops", "hour_video": "loops", "nerves_video": "loops",
+}
+# Folder forms a picked file can arrive with: "/assets/photos/x.webp", "prototype/assets/loops/x.mp4", ...
+FOLDER_FORMS = [s + "assets/" + f + "/" for s in ("/prototype/", "prototype/", "/", "") for f in ("photos", "loops")]
 
 KEY_ORDER = []  # filled at the end of this file
 
@@ -38,9 +49,40 @@ def where(*parts):
 def load(*parts):
     with open(path(*parts), encoding="utf-8") as f:
         try:
-            return json.load(f)
+            data = json.load(f)
         except ValueError as e:
             raise SystemExit(f"{where(*parts)}: not valid JSON ({e})")
+    return media_names(data, where(*parts))
+
+
+def media_name(v, folder, src, key):
+    """One photo or video field: the file name only, or "" when the file is not in prototype/assets/<folder>."""
+    v = v.strip()
+    stripped = True
+    while stripped:  # also "/assets/photos//assets/photos/x.webp"
+        stripped = False
+        for form in FOLDER_FORMS:
+            if v.startswith(form):
+                v, stripped = v[len(form):].lstrip("/"), True
+                break
+    if v and not os.path.isfile(os.path.join(ASSETS, folder, v)):
+        print(f"::warning::{src}: {key} {v!r} is not in prototype/assets/{folder}, left out")
+        return ""
+    return v
+
+
+def media_names(data, src):
+    """Makes every photo and video field safe for the pages, in every content file.
+    A file picked from the editing screen's shared library is saved with its folder ("/assets/photos/x.webp"),
+    while the pages add the folder again, so the photo showed grey (15 Dec 2026, the try-out news item).
+    So keep only the file name. A file that is not on disk is left out with a warning in the build log:
+    the item shows without it and the rest of the save still goes live (never a broken photo, never a stopped build)."""
+    if isinstance(data, list):
+        return [media_names(x, src) for x in data]
+    if not isinstance(data, dict):
+        return data
+    return {k: media_name(v, MEDIA_FIELDS[k], src, k) if k in MEDIA_FIELDS and isinstance(v, str) else media_names(v, src)
+            for k, v in data.items()}
 
 
 def load_dir(name):
