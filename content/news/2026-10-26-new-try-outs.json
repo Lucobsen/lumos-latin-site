@@ -1,20 +1,21 @@
 {
-  "date": "2026-10-26",
-  "show_from": "",
-  "hide_after": "2026-11-03",
+  "date": "2027-01-04",
+  "show_from": "2026-12-15",
+  "hide_after": "2027-01-07",
   "title": {
     "en": "New try-outs",
     "nl": "Nieuwe proeflessen"
   },
   "when": {
-    "en": "26 October to 3 November",
-    "nl": "26 oktober t/m 3 november"
+    "en": "January 4 to 6",
+    "nl": "4 t/m 6 januari"
   },
   "text": {
-    "en": "Salsa, bachata or reggaeton for €5 a class, for total beginners and experienced dancers. Bring a friend for free.",
-    "nl": "Salsa, bachata of reggaeton voor €5 per les, voor echte beginners en voor wie al danst. Neem gratis een vriend(in) mee."
+    "en": "Start Salsa, Bachata or Reggaeton classes for only €5, for total beginners and experienced dancers. Bring a friend for free!",
+    "nl": "Begin met Salsa, Bachata of Reggaeton dansen voor maar €5, voor complete beginners en voor ervaren dansers. Neem gratis een vriend(in) mee!"
   },
-  "image": "",
+  "image": "/assets/photos/img_4477.webp",
+  "video": "",
   "badge": {
     "en": "€5",
     "nl": "€5"
