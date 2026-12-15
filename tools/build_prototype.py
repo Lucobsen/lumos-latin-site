@@ -455,22 +455,30 @@ def _filled(v):
     return v or None
 
 
+def _bare(v, folder):
+    """A file picked from the editing screen's shared media library arrives as "/assets/photos/x.jpg";
+    the pages add that folder themselves, so keep only the file name (15 Dec 2026: the try-out news photo showed grey)."""
+    v = (v or "").strip()
+    pre = f"/assets/{folder}/"
+    return v[len(pre):] if v.startswith(pre) else v
+
+
 def _loop(x, folder):
     """The item's video loop file name; a name typed in the editing screen that is not on disk stops the build."""
-    v = x.get("video", "")
+    v = _bare(x.get("video", ""), "loops")
     if v and not os.path.exists(os.path.join(ROOT, "assets", "loops", v)):
         raise SystemExit(f"{where(folder, x.get('slug', '?') + '.json')}: video {v!r} is not in prototype/assets/loops")
     return v
 
 
 def _event(e):
-    return dict(kind=e.get("kind", ""), slug=e["slug"], date=day(e["date"]), title=e.get("title", ""), img=e.get("image", ""),
+    return dict(kind=e.get("kind", ""), slug=e["slug"], date=day(e["date"]), title=e.get("title", ""), img=_bare(e.get("image", ""), "photos"),
                 video=_loop(e, "events"), time=e.get("time", ""), place=e.get("place", ""), link=e.get("link", ""),
                 btn=_filled(e.get("button")), text=e.get("text", ""), show_from=day(e.get("show_from")))
 
 
 def _news(n):
-    return dict(when=n.get("when", ""), title=n.get("title", ""), img=n.get("image", ""), video=_loop(n, "news"),
+    return dict(when=n.get("when", ""), title=n.get("title", ""), img=_bare(n.get("image", ""), "photos"), video=_loop(n, "news"),
                 text=n.get("text", ""), btn=_filled(n.get("button")), link=n.get("link", ""), big=bool(n.get("big")),
                 sticker=_filled(n.get("sticker")), badge=_filled(n.get("badge")))
 
