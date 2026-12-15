@@ -22,12 +22,12 @@
   },
   "big": true,
   "sticker": {
-    "en": "",
-    "nl": ""
+    "en": "#exciting",
+    "nl": "#spannend"
   },
   "button": {
-    "en": "",
-    "nl": ""
+    "en": "Book your Try-Out",
+    "nl": "Boek jouw proefles"
   },
   "link": "home#start"
 }
