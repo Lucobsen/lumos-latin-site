@@ -3,16 +3,16 @@
   "show_from": "2026-12-19",
   "hide_after": "2026-12-30",
   "title": {
-    "en": "Salsa Drop in Classes - Improvers & Intermediate level",
-    "nl": "Salsa Drop in lessen - Improvers & Intermediate level"
+    "en": "Wednesday Classes in December",
+    "nl": "Woensdaglessen in december"
   },
   "when": {
     "en": "",
     "nl": ""
   },
   "text": {
-    "en": "Get more out of your Salsa dancing! With the Fundamentals you already have, we work on turns, timing, leading & following, and smoother transitions. Make combinations your own, so you'll enjoy social dancing even more 💛",
-    "nl": "Haal meer uit je Salsa! Met de basis die je al hebt werken we aan turns, timing, Leading & Following en soepelere overgangen. Leer je combinaties meer eigen te maken, zodat je nog meer kunt genieten op de dansvloer 💛"
+    "en": "The whole month of December you are very welcome to hop into our Wednesday classes 💛 Join our Reggaeton Hour or Salsa Training. No dancing experience yet? Love it, then your perfect moment to start is during our Try-Outs on Jan 4 -6!",
+    "nl": "De hele maand december ben je van harte welkom om aan te sluiten bij onze woensdaglessen! 💛 Doe mee met onze Reggaeton Hour of Salsa Training.\n\nNog geen danservaring? Juist perfect! Dan zijn onze Try-Outs van 4 t/m 6 januari hét moment om te beginnen! 💃❤️"
   },
   "image": "photo-output-44.webp",
   "video": "",
@@ -29,5 +29,5 @@
     "en": "Book your class here",
     "nl": "Boek hier jouw les"
   },
-  "link": "schedule?filter=salsa&filter=improvers&filter=intermediate"
+  "link": "https://www.lumoslatin.nl/en/schedule/?filter=flow"
 }
