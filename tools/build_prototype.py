@@ -1735,7 +1735,7 @@ def tryouts(lang):
 
     # -- the same week: socials and more, open to everyone
     during = ""
-    if week_on:
+    if week_on and p["during"]:  # nothing listed (5 January social cancelled): the short line below, no empty heading
         ev = []
         for x in p["during"]:
             d = day(x["date"])
