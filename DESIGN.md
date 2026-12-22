@@ -22,13 +22,14 @@
 - Buttons 15px bold DM Sans. Nav 15px medium.
 
 ## Shape and spacing
-- Corner radius `--r` 7px for cards, inputs, images. Buttons `--rb` 11px. Tags 4px. Round only for language flags, step numbers and pins.
+- Corner radius `--r` 7px for cards, inputs, images. Buttons `--rb` 20px, small buttons `--rb-sm` 16px (22 Dec 2026). Tags 4px. Round only for language flags, step numbers and pins.
 - Content width 1120px, 20px side padding.
 - Sections 56px top and bottom (40px on phones). Cards padded 20px. Header 96px high (80px on phones).
 - Borders 1px `--line`; buttons and active options 1.5px.
 
 ## Buttons
 - `.btn`: min height 44px, padding 10px 18px, 1.5px black border, white fill, yellow-soft on hover.
+- All buttons pop out with a soft neutral shadow: `--lift`, `--lift-sm` for small buttons, filters and question options, `--lift-up` on hover. The try-out box (`tw-box`) is 29px round with a larger shadow.
 - `.btn-pink`: pink fill and border, white text, darker pink on hover. This is the one main button ("Book a try-out").
 - `.btn-yellow`: yellow fill, for rare secondary use.
 - Question options (`.q-opt`): full width, 56px high, line border, yellow-soft and black border on hover, small arrow.

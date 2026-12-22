@@ -405,7 +405,7 @@ window.LUMOS = {
     "ticks": [
      "Geen partner nodig.",
      "Geen ervaring nodig.",
-     "Neem gratis een vriend(in) mee."
+     "Neem een vriend(in) mee: €5 per persoon."
     ],
     "tip": "",
     "extras": [],
@@ -694,7 +694,7 @@ window.LUMOS = {
     "ticks": [
      "No partner needed.",
      "No experience needed.",
-     "Bring a friend for free."
+     "Bring a friend: €5 per person."
     ],
     "tip": "",
     "extras": [],

@@ -820,8 +820,8 @@ html[data-color="Lilac"] { --pink: #b03fa8; --pink-hover: #9a3493; --fade-a: #f4
 html[data-color="Rose"] { --pink: #d2386a; --pink-hover: #b82d5b; --fade-a: #f9b4c2; --fade-m: #fccfd9; --fade-b: #fde8ee; --swish: #f6c3cf; }
 /* Highlight colour Orchid: button white text 5.11:1 */
 html[data-color="Orchid"] { --pink: #9f4ab4; --pink-hover: #8a3e9d; --fade-a: #e6b3ec; --fade-m: #efd0f3; --fade-b: #f7e6f9; --swish: #dfbde6; }
-/* all buttons a little rounder (not pills) */
-:root { --rb: 11px; }
+/* all buttons rounder, and lifted off the page (the end of this file) (Amin, 22 Dec 2026, design 3) */
+:root { --rb: 20px; --rb-sm: 16px; }
 .btn, .menu-btn, .q-opt, .day, .next-up, .q-back { border-radius: var(--rb); }
 /* Pauline, 5 Dec 2026: "Can the 'no partner needed…' be right next to the previous phrase? So no white space".
    It runs on straight after the intro sentence, still bold. */
@@ -1318,3 +1318,43 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
   .tw-n { flex: none; }
 }
 @media (max-width: 520px) { .tw-steps { grid-template-columns: 1fr; } }
+
+/* Buttons that pop out: rounder with a soft shadow, everywhere (Amin, 22 Dec 2026, design 3). Text links that are
+   buttons in the code (.q-back, .nc-more, .qz-reset, .wa-chat-x) stay plain text. The shadow is neutral, never coloured. */
+:root { --lift: 0 1px 2px rgba(31,27,22,.10), 0 4px 10px rgba(31,27,22,.16); --lift-up: 0 2px 4px rgba(31,27,22,.12), 0 8px 16px rgba(31,27,22,.18);
+  --lift-sm: 0 1px 2px rgba(31,27,22,.08), 0 2px 6px rgba(31,27,22,.12); }
+.btn-sm { border-radius: var(--rb-sm); }
+.ck-b button, .wa-chat-form button { border-radius: var(--rb-sm); }
+.btn, .menu-btn, .next-up { box-shadow: var(--lift); }
+.btn-sm, .chip, .q-opt, .day:not(.on), .ck-b button, .wa-chat-form button { box-shadow: var(--lift-sm); }
+.btn, .menu-btn, .q-opt, .next-up { transition: box-shadow .15s, transform .15s, background .15s, border-color .15s; }
+@media (hover: hover) { .btn:hover, .menu-btn:hover, .q-opt:hover, .next-up:hover { box-shadow: var(--lift-up); transform: translateY(-1px); } }
+.btn:active, .menu-btn:active, .q-opt:active, .next-up:active { transform: none; box-shadow: var(--lift-sm); }
+@media (prefers-reduced-motion: reduce) { .btn, .menu-btn, .q-opt, .next-up { transition: none; } .btn:hover, .menu-btn:hover, .q-opt:hover, .next-up:hover { transform: none; } }
+/* the box with the next try-out week pops out too */
+.tw-box { border-radius: 29px; box-shadow: 0 2px 4px rgba(31,27,22,.06), 0 14px 32px rgba(31,27,22,.15); }
+/* on phones the filter rows scroll sideways: room for the shadow, so it is not cut off */
+@media (max-width: 640px) { .chip-row { padding: 2px 2px 9px; margin-bottom: -5px; } }
+/* the Next up bar on phones: the tag above the text, so a long date and time has the full width and never runs over
+   the edge ("Eerstvolgend", Dutch home page; Amin, 22 Dec 2026) */
+@media (max-width: 960px) {
+  .next-up { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; }
+  .next-up i { grid-area: 1 / 1; justify-self: start; }
+  .next-up > span { grid-area: 2 / 1; }
+  .next-up::after { grid-area: 1 / 2 / 3 / 3; }
+}
+/* the Next up bar on computers (jury check, 22 Dec 2026): the date always on its own line, so no loose dot after the
+   title; the tag clear of the round corner; the same arrow as on phones */
+.next-up .nu-sep { display: none; }
+.next-up .nu-when { display: block; }
+.next-up i { border-radius: 8px; }
+@media (min-width: 961px) {
+  .next-up { padding: 9px 18px 9px 14px; gap: 14px; }
+  .next-up > span { flex: 1; }
+  .next-up::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+}
+/* a photo beside the title of a dance page (Salsa, 22 Dec 2026) */
+.ph-photo .tw-img { aspect-ratio: 16 / 10; background-position: 45% 30%; box-shadow: var(--lift); }
+@media (max-width: 760px) { .ph-photo .tw-img { aspect-ratio: 16 / 9; } }
+/* the Dutch menu words are longer: less space between them, so "Boek een les" stays in line with the page */
+@media (min-width: 1181px) { html[lang="nl"] .main-nav > a { padding-left: 8px; padding-right: 8px; } }
