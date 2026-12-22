@@ -1343,3 +1343,13 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
   .next-up > span { grid-area: 2 / 1; }
   .next-up::after { grid-area: 1 / 2 / 3 / 3; }
 }
+/* the Next up bar on computers (jury check, 22 Dec 2026): the date always on its own line, so no loose dot after the
+   title; the tag clear of the round corner; the same arrow as on phones */
+.next-up .nu-sep { display: none; }
+.next-up .nu-when { display: block; }
+.next-up i { border-radius: 8px; }
+@media (min-width: 961px) {
+  .next-up { padding: 9px 18px 9px 14px; gap: 14px; }
+  .next-up > span { flex: 1; }
+  .next-up::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+}
