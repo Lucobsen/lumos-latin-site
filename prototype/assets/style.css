@@ -1335,3 +1335,11 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
 .tw-box { border-radius: 29px; box-shadow: 0 2px 4px rgba(31,27,22,.06), 0 14px 32px rgba(31,27,22,.15); }
 /* on phones the filter rows scroll sideways: room for the shadow, so it is not cut off */
 @media (max-width: 640px) { .chip-row { padding: 2px 2px 9px; margin-bottom: -5px; } }
+/* the Next up bar on phones: the tag above the text, so a long date and time has the full width and never runs over
+   the edge ("Eerstvolgend", Dutch home page; Amin, 22 Dec 2026) */
+@media (max-width: 960px) {
+  .next-up { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; }
+  .next-up i { grid-area: 1 / 1; justify-self: start; }
+  .next-up > span { grid-area: 2 / 1; }
+  .next-up::after { grid-area: 1 / 2 / 3 / 3; }
+}
