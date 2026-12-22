@@ -1353,3 +1353,8 @@ html[data-nu]:not([data-nu="Same"]) .next-up i { background: var(--nu-tag); colo
   .next-up > span { flex: 1; }
   .next-up::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
 }
+/* a photo beside the title of a dance page (Salsa, 22 Dec 2026) */
+.ph-photo .tw-img { aspect-ratio: 16 / 10; background-position: 45% 30%; box-shadow: var(--lift); }
+@media (max-width: 760px) { .ph-photo .tw-img { aspect-ratio: 16 / 9; } }
+/* the Dutch menu words are longer: less space between them, so "Boek een les" stays in line with the page */
+@media (min-width: 1181px) { html[lang="nl"] .main-nav > a { padding-left: 8px; padding-right: 8px; } }

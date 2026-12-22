@@ -1024,7 +1024,7 @@ def h1_more(name, lang):
     return P(name, lang).get("h1_more", "")
 
 
-def page_head(title, intro, crumbs=None, extra="", more=""):
+def page_head(title, intro, crumbs=None, extra="", more="", photo=""):
     c = f'<div class="crumbs">{crumbs}</div>' if crumbs else ""
     # "more": the rest of the heading for Google ("Prices" + "for salsa ... in Amsterdam"), on its own smaller line
     if more:
@@ -1032,6 +1032,9 @@ def page_head(title, intro, crumbs=None, extra="", more=""):
     p = f"<p>{intro}</p>" if intro else ""
     # no intro (teachers page): title only, no line under it, the content starts higher
     cls = "page-head" if intro else "page-head no-line"
+    if photo:  # a photo beside the title (under it on a phone)
+        return (f'<section class="{cls}">{FADE_VARY}<div class="wrap tw-head-in ph-in"><div>{c}<h1>{title}</h1>{p}{extra}</div>'
+                f'<div class="ph-photo">{photo}</div></div></section>')
     return f'<section class="{cls}">{FADE_VARY}<div class="wrap">{c}<h1>{title}</h1>{p}{extra}</div></section>'
 
 
@@ -1256,7 +1259,8 @@ def dance_page(lang, dance):
                f'<a class="btn" href="{url(lang, "schedule", "?filter=" + dance)}">{dp["schedule_button"]}</a>'
                f'<a class="btn" href="{url(lang, "prices")}">{dp["prices_button"]}</a></div>')
     crumbs = f'<a href="{home_url(lang)}">Home</a> · {t["nav_dances"]}'
-    body = page_head(p["title"], intro, crumbs, actions) + f"""
+    photo = media(p.get("head_image", ""), "", p.get("head_image_label") or p["meta_title"], "tw-img")
+    body = page_head(p["title"], intro, crumbs, actions, photo=photo) + f"""
 <section class="sec"><div class="wrap">
   <div class="sec-title" id="classes"><h2><span class="hl">{dp['classes_title']}</span></h2><p>{p['classes_sub']}</p></div>
   {overview}

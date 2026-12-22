@@ -1773,6 +1773,8 @@ collections:
       label: Intro
       widget: object
       fields: *english_dutch_long
+    - {name: head_image, label: Top photo, widget: image, required: false, media_folder: /prototype/assets/photos, public_folder: ''}
+    - {name: head_image_label, label: What the top photo shows (for screen readers), widget: object, required: false, fields: *english_dutch}
     - name: classes_sub
       label: Classes sub
       widget: object
