@@ -2548,6 +2548,42 @@ collections:
       label: First label
       widget: object
       fields: *english_dutch
+    - name: notices
+      label: Notices
+      widget: list
+      required: false
+      fields:
+      - name: show_from
+        label: Show from
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        hint: First day it shows on the site. It appears by itself early that morning (by about 6:00). Leave empty to show it straight away.
+      - name: hide_after
+        label: Hide after
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        hint: Last day it shows on the site. It disappears by itself early the next morning (by about 6:00). Leave empty to keep it.
+      - name: place
+        label: Place
+        widget: string
+        required: true
+        hint: 'Where it shows. lead: the Coming up first line at the top of the events page, in place of the first event.'
+      - name: text
+        label: Text
+        widget: object
+        fields: *english_dutch_long
+      - name: link
+        label: Link
+        widget: string
+        required: false
+        hint: 'A full web address (https://...), or one of these short codes for a page of this site, typed exactly:
+          home#start, try-outs, schedule, schedule?filter=tryouts, salsa, bachata, reggaeton, #members. Type buy_link to use
+          the shop link from Settings.'
+      summary: '{{text.en}}'
     - name: kinds
       label: Kinds of events
       widget: list
