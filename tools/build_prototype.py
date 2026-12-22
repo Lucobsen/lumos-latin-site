@@ -680,7 +680,13 @@ def events(lang):
 </div></section>""")
     first = upcoming_events()
     lead = ""
-    if first:
+    promo = notices("events", lang, "lead")
+    if promo:  # a "lead" notice takes this line while it is shown, also when no event is planned (try-outs, 22 Dec 2026)
+        x = promo[0]
+        href = link_href(lang, x["link"])
+        text = f'<a class="link" href="{href}">{x["text"]}</a>' if href else x["text"]
+        lead = f'<p class="ev-lead"><b>{p["first_label"]}:</b> {text}</p>'
+    elif first:
         e = first[0]
         d = e["date"]
         short = f"{d.day} {MONTH_SHORT[lang][d.month - 1]}" if nl else f"{MONTH_SHORT[lang][d.month - 1]} {d.day}"
@@ -1729,7 +1735,7 @@ def tryouts(lang):
 
     # -- the same week: socials and more, open to everyone
     during = ""
-    if week_on:
+    if week_on and p["during"]:  # nothing listed (5 January social cancelled): the short line below, no empty heading
         ev = []
         for x in p["during"]:
             d = day(x["date"])

@@ -248,24 +248,7 @@
     "en": "Two teachers dancing salsa in class",
     "nl": "Twee docenten dansen salsa in de les"
   },
-  "during": [
-    {
-      "date": "2027-01-05",
-      "time": "21:00–23:00",
-      "title": {
-        "en": "Salsa & Bachata Social",
-        "nl": "Salsa & Bachata Social"
-      },
-      "place": "Ceintuurtheater, Ceintuurbaan 282",
-      "text": {
-        "en": "Right after the Tuesday try-out classes, at the Ceintuurtheater in De Pijp. You can dance and have a drink. Free entry.",
-        "nl": "Direct na de proeflessen op dinsdag, in het Ceintuurtheater in De Pijp. Je kunt dansen en wat drinken. Gratis entree."
-      },
-      "image": "tryout-social.jpg",
-      "video": "",
-      "link": "events#socials"
-    }
-  ],
+  "during": [],
   "during_sub": {
     "en": "Our socials, game nights and workshops are open to everyone. You don't need to be a member.",
     "nl": "Onze socials, game nights en workshops zijn voor iedereen. Je hoeft geen lid te zijn."

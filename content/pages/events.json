@@ -11,6 +11,18 @@
     "en": "Lumos Socials, Workshops and Game Nights. The next one is at the top.",
     "nl": "Socials, Workshops en Game Nights van Lumos. Het eerstvolgende staat bovenaan."
   },
+  "notices": [
+    {
+      "show_from": "",
+      "hide_after": "2027-01-06",
+      "place": "lead",
+      "text": {
+        "en": "€5 Try-Outs, January 4 to 6",
+        "nl": "Proeflessen voor €5, 4 t/m 6 januari"
+      },
+      "link": "try-outs"
+    }
+  ],
   "first_label": {
     "en": "Coming up first",
     "nl": "Eerstvolgend"
