@@ -470,7 +470,7 @@ window.LUMOS = {
     "extras": [
      [
       "Strippenkaart",
-      "6 lessen voor €100 (3 maanden geldig) of 12 voor €180 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
+      "6 lessen voor €100 (3 maanden geldig) of 12 voor €185 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
      ],
      [
       "Lidmaatschap",
@@ -501,7 +501,7 @@ window.LUMOS = {
     "extras": [
      [
       "Strippenkaart",
-      "6 lessen voor €100 (3 maanden geldig) of 12 voor €180 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
+      "6 lessen voor €100 (3 maanden geldig) of 12 voor €185 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
      ],
      [
       "Lidmaatschap",
@@ -759,7 +759,7 @@ window.LUMOS = {
     "extras": [
      [
       "Punch card",
-      "6 classes for €100 (valid 3 months) or 12 for €180 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
+      "6 classes for €100 (valid 3 months) or 12 for €185 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
      ],
      [
       "Membership",
@@ -790,7 +790,7 @@ window.LUMOS = {
     "extras": [
      [
       "Punch card",
-      "6 classes for €100 (valid 3 months) or 12 for €180 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
+      "6 classes for €100 (valid 3 months) or 12 for €185 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
      ],
      [
       "Membership",
