@@ -142,7 +142,7 @@
           "en": "Punch card",
           "nl": "Strippenkaart"
         },
-        "price": "€95",
+        "price": "€100",
         "per": {
           "en": "for 6 classes",
           "nl": "voor 6 lessen"
@@ -162,14 +162,14 @@
           "en": "Punch card",
           "nl": "Strippenkaart"
         },
-        "price": "€95",
+        "price": "€100",
         "per": {
           "en": "for 6 classes",
           "nl": "voor 6 lessen"
         },
         "line": {
-          "en": "Valid 3 months, pick your own day. Or 12 classes for €175, valid 5 months.",
-          "nl": "3 maanden geldig, kies zelf je dag. Of 12 lessen voor €175, 5 maanden geldig."
+          "en": "Valid 3 months, pick your own day. Or 12 classes for €180, valid 5 months.",
+          "nl": "3 maanden geldig, kies zelf je dag. Of 12 lessen voor €180, 5 maanden geldig."
         },
         "button_label": {
           "en": "Buy a punch card",
@@ -238,8 +238,8 @@
         "button_link": "#members",
         "alt": {
           "text": {
-            "en": "Or a punch card: 6 classes for €95, valid 3 months",
-            "nl": "Of een strippenkaart: 6 lessen voor €95, 3 maanden geldig"
+            "en": "Or a punch card: 6 classes for €100, valid 3 months",
+            "nl": "Of een strippenkaart: 6 lessen voor €100, 3 maanden geldig"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45998"
         }
@@ -265,8 +265,8 @@
         "button_link": "#members",
         "alt": {
           "text": {
-            "en": "Or a punch card: 6 classes for €95, valid 3 months",
-            "nl": "Of een strippenkaart: 6 lessen voor €95, 3 maanden geldig"
+            "en": "Or a punch card: 6 classes for €100, valid 3 months",
+            "nl": "Of een strippenkaart: 6 lessen voor €100, 3 maanden geldig"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45998"
         }
@@ -292,8 +292,8 @@
         "button_link": "#members",
         "alt": {
           "text": {
-            "en": "Or a punch card: 6 classes for €95, valid 3 months",
-            "nl": "Of een strippenkaart: 6 lessen voor €95, 3 maanden geldig"
+            "en": "Or a punch card: 6 classes for €100, valid 3 months",
+            "nl": "Of een strippenkaart: 6 lessen voor €100, 3 maanden geldig"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45998"
         }

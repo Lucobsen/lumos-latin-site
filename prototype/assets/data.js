@@ -424,7 +424,7 @@ window.LUMOS = {
     "intro": "Je kent de basis. Hier leer je inside en outside turns, de copa en de open break.",
     "ticks": [
      "Proefles €5 (4 t/m 6 januari). Daarna is het drop-in: geen cursus, je boekt per les.",
-     "Betaal per les: strippenkaart (6 lessen €95) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden."
+     "Betaal per les: strippenkaart (6 lessen €100) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden."
     ],
     "tip": "Twijfel je? In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Salsa 1 en 2 allebei volgen, €5 per les.",
     "extras": [],
@@ -444,7 +444,7 @@ window.LUMOS = {
     "intro": "Je kent de basis van Bachata. In niveau 2 gaan we meer richting Sensual.",
     "ticks": [
      "Proefles €5 (4 t/m 6 januari). Daarna is het drop-in: geen cursus, je boekt per les.",
-     "Betaal per les: strippenkaart (6 lessen €95) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden.",
+     "Betaal per les: strippenkaart (6 lessen €100) of een losse les van €17. Dans je elke week? Lidmaatschap: €50 per maand, of €45 bij 6 maanden.",
      "Bachata 2 is ons hoogste Bachataniveau."
     ],
     "tip": "Twijfel je? In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Bachata 1 en 2 allebei volgen, €5 per les.",
@@ -470,7 +470,7 @@ window.LUMOS = {
     "extras": [
      [
       "Strippenkaart",
-      "6 lessen voor €95 (3 maanden geldig) of 12 voor €175 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
+      "6 lessen voor €100 (3 maanden geldig) of 12 voor €180 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
      ],
      [
       "Lidmaatschap",
@@ -501,7 +501,7 @@ window.LUMOS = {
     "extras": [
      [
       "Strippenkaart",
-      "6 lessen voor €95 (3 maanden geldig) of 12 voor €175 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
+      "6 lessen voor €100 (3 maanden geldig) of 12 voor €180 (5 maanden). Voor Improvers, Intermediate en sololessen, je boekt per les in de Bueno Students app. Losse les: €17."
      ],
      [
       "Lidmaatschap",
@@ -523,7 +523,7 @@ window.LUMOS = {
     "intro": "In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Salsa 1 en Salsa 2 volgen. Volg ze allebei en kijk welke het beste past.",
     "ticks": [
      "€5 per proefles, dus €10 voor allebei. Neem gratis een vriend(in) mee.",
-     "Daarna kies je wat past: niveau 1 is een cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Niveau 2 is drop-in: je betaalt per les, met een strippenkaart (6 lessen €95) of lidmaatschap (vanaf €50 per maand)."
+     "Daarna kies je wat past: niveau 1 is een cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Niveau 2 is drop-in: je betaalt per les, met een strippenkaart (6 lessen €100) of lidmaatschap (vanaf €50 per maand)."
     ],
     "tip": "",
     "extras": [],
@@ -545,7 +545,7 @@ window.LUMOS = {
     "intro": "In de proeflesweek, 4 t/m 6 januari, kun je de proeflessen Bachata 1 en Bachata 2 volgen. Volg ze allebei en kijk welke het beste past.",
     "ticks": [
      "€5 per proefles, dus €10 voor allebei. Neem gratis een vriend(in) mee.",
-     "Daarna kies je wat past: niveau 1 is een cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Niveau 2 is drop-in: je betaalt per les, met een strippenkaart (6 lessen €95) of lidmaatschap (vanaf €50 per maand)."
+     "Daarna kies je wat past: niveau 1 is een cursus van 6 weken voor €95, met korting als je boekt tijdens je proefles. Niveau 2 is drop-in: je betaalt per les, met een strippenkaart (6 lessen €100) of lidmaatschap (vanaf €50 per maand)."
     ],
     "tip": "",
     "extras": [],
@@ -713,7 +713,7 @@ window.LUMOS = {
     "intro": "You know the basics. Here you learn inside and outside turns, the copa and the open break.",
     "ticks": [
      "€5 try-out (4 to 6 January). After that it is drop-in: no course, you book per class.",
-     "Pay per class: punch card (6 classes €95) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan."
+     "Pay per class: punch card (6 classes €100) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan."
     ],
     "tip": "Not sure? In the try-out week, 4 to 6 January, you can do the Salsa 1 and 2 try-outs, €5 each.",
     "extras": [],
@@ -733,7 +733,7 @@ window.LUMOS = {
     "intro": "You know the Bachata basics. Level 2 leans more towards Sensual.",
     "ticks": [
      "€5 try-out (4 to 6 January). After that it is drop-in: no course, you book per class.",
-     "Pay per class: punch card (6 classes €95) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan.",
+     "Pay per class: punch card (6 classes €100) or a single class for €17. Dancing every week? Membership: €50 a month, or €45 on a 6-month plan.",
      "Bachata 2 is our highest Bachata level."
     ],
     "tip": "Not sure? In the try-out week, 4 to 6 January, you can do the Bachata 1 and 2 try-outs, €5 each.",
@@ -759,7 +759,7 @@ window.LUMOS = {
     "extras": [
      [
       "Punch card",
-      "6 classes for €95 (valid 3 months) or 12 for €175 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
+      "6 classes for €100 (valid 3 months) or 12 for €180 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
      ],
      [
       "Membership",
@@ -790,7 +790,7 @@ window.LUMOS = {
     "extras": [
      [
       "Punch card",
-      "6 classes for €95 (valid 3 months) or 12 for €175 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
+      "6 classes for €100 (valid 3 months) or 12 for €180 (5 months). For Improvers, Intermediate and solo classes, booked per class in the Bueno Students app. Single class: €17."
      ],
      [
       "Membership",
@@ -812,7 +812,7 @@ window.LUMOS = {
     "intro": "In the try-out week, 4 to 6 January, you can do the Salsa 1 and Salsa 2 try-outs. Do both and see which fits best.",
     "ticks": [
      "€5 per try-out, so €10 for both. Bring a friend for free.",
-     "Then pick what fits: level 1 is a 6-week course for €95, with a discount if you book during your try-out. Level 2 is drop-in: you pay per class, with a punch card (6 classes €95) or membership (from €50 a month)."
+     "Then pick what fits: level 1 is a 6-week course for €95, with a discount if you book during your try-out. Level 2 is drop-in: you pay per class, with a punch card (6 classes €100) or membership (from €50 a month)."
     ],
     "tip": "",
     "extras": [],
@@ -834,7 +834,7 @@ window.LUMOS = {
     "intro": "In the try-out week, 4 to 6 January, you can do the Bachata 1 and Bachata 2 try-outs. Do both and see which fits best.",
     "ticks": [
      "€5 per try-out, so €10 for both. Bring a friend for free.",
-     "Then pick what fits: level 1 is a 6-week course for €95, with a discount if you book during your try-out. Level 2 is drop-in: you pay per class, with a punch card (6 classes €95) or membership (from €50 a month)."
+     "Then pick what fits: level 1 is a 6-week course for €95, with a discount if you book during your try-out. Level 2 is drop-in: you pay per class, with a punch card (6 classes €100) or membership (from €50 a month)."
     ],
     "tip": "",
     "extras": [],

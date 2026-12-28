@@ -83,7 +83,7 @@
         "en": "Punch card",
         "nl": "Strippenkaart"
       },
-      "price": "€95",
+      "price": "€100",
       "per": {
         "en": "",
         "nl": ""
@@ -94,8 +94,8 @@
       },
       "ticks": [
         {
-          "en": "Or 12 classes for €175 (valid for 5 months)",
-          "nl": "Of 12 lessen voor €175 (5 maanden geldig)"
+          "en": "Or 12 classes for €180 (valid for 5 months)",
+          "nl": "Of 12 lessen voor €180 (5 maanden geldig)"
         },
         {
           "en": "Pick your own day",
@@ -119,15 +119,15 @@
       "buttons": [
         {
           "label": {
-            "en": "Buy 6 classes · €95",
-            "nl": "Koop 6 lessen · €95"
+            "en": "Buy 6 classes · €100",
+            "nl": "Koop 6 lessen · €100"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45998"
         },
         {
           "label": {
-            "en": "Buy 12 classes · €175",
-            "nl": "Koop 12 lessen · €175"
+            "en": "Buy 12 classes · €180",
+            "nl": "Koop 12 lessen · €180"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45999"
         }
@@ -260,7 +260,7 @@
         "en": "Punch card",
         "nl": "Strippenkaart"
       },
-      "price": "€95",
+      "price": "€100",
       "detail": {
         "en": "6 classes, valid 3 months. Or a membership: €50 a month.",
         "nl": "6 lessen, 3 maanden geldig. Of een lidmaatschap: €50 per maand."
