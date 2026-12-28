@@ -142,7 +142,7 @@
           "en": "Punch card",
           "nl": "Strippenkaart"
         },
-        "price": "€95",
+        "price": "€100",
         "per": {
           "en": "for 6 classes",
           "nl": "voor 6 lessen"
@@ -162,14 +162,14 @@
           "en": "Punch card",
           "nl": "Strippenkaart"
         },
-        "price": "€95",
+        "price": "€100",
         "per": {
           "en": "for 6 classes",
           "nl": "voor 6 lessen"
         },
         "line": {
-          "en": "Valid 3 months, pick your own day. Or 12 classes for €175, valid 5 months.",
-          "nl": "3 maanden geldig, kies zelf je dag. Of 12 lessen voor €175, 5 maanden geldig."
+          "en": "Valid 3 months, pick your own day. Or 12 classes for €185, valid 5 months.",
+          "nl": "3 maanden geldig, kies zelf je dag. Of 12 lessen voor €185, 5 maanden geldig."
         },
         "button_label": {
           "en": "Buy a punch card",
@@ -228,8 +228,8 @@
           "nl": "/maand"
         },
         "line": {
-          "en": "2 classes a week, cancel monthly: €10.27 a class. 15% off the Lumos Social.",
-          "nl": "2 lessen per week, maandelijks opzegbaar: €10,27 per les. 15% korting op Lumos Social."
+          "en": "2 classes a week, cancel monthly: €11.13 a class. 15% off the Lumos Social.",
+          "nl": "2 lessen per week, maandelijks opzegbaar: €11,13 per les. 15% korting op Lumos Social."
         },
         "button_label": {
           "en": "See the memberships",
@@ -238,8 +238,8 @@
         "button_link": "#members",
         "alt": {
           "text": {
-            "en": "Or a punch card: 6 classes for €95, valid 3 months",
-            "nl": "Of een strippenkaart: 6 lessen voor €95, 3 maanden geldig"
+            "en": "Or a punch card: 6 classes for €100, valid 3 months",
+            "nl": "Of een strippenkaart: 6 lessen voor €100, 3 maanden geldig"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45998"
         }
@@ -255,8 +255,8 @@
           "nl": "/maand"
         },
         "line": {
-          "en": "2 classes a week: €10.27 a class, or €79 a month on a 6-month plan (€9.12 a class). Unlimited classes: Lumos Loco, €109.",
-          "nl": "2 lessen per week: €10,27 per les, of €79 per maand bij een lidmaatschap van 6 maanden (€9,12 per les). Onbeperkt aantal lessen: Lumos Loco, €109."
+          "en": "2 classes a week: €11.13 a class, or €79 a month on a 6-month plan (€9.88 a class). Unlimited classes: Lumos Loco, €109.",
+          "nl": "2 lessen per week: €11,13 per les, of €79 per maand bij een lidmaatschap van 6 maanden (€9,88 per les). Onbeperkt aantal lessen: Lumos Loco, €109."
         },
         "button_label": {
           "en": "See the memberships",
@@ -265,8 +265,8 @@
         "button_link": "#members",
         "alt": {
           "text": {
-            "en": "Or a punch card: 6 classes for €95, valid 3 months",
-            "nl": "Of een strippenkaart: 6 lessen voor €95, 3 maanden geldig"
+            "en": "Or a punch card: 6 classes for €100, valid 3 months",
+            "nl": "Of een strippenkaart: 6 lessen voor €100, 3 maanden geldig"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45998"
         }
@@ -282,8 +282,8 @@
           "nl": "/maand"
         },
         "line": {
-          "en": "1 class a week, cancel monthly: €11.54 a class. €45 a month on a 6-month plan (€10.38 a class), 10% off the Lumos Social.",
-          "nl": "1 les per week, maandelijks opzegbaar: €11,54 per les. €45 per maand bij een lidmaatschap van 6 maanden (€10,38 per les), 10% korting op Lumos Social."
+          "en": "1 class a week, cancel monthly: €12.50 a class. €45 a month on a 6-month plan (€11.25 a class), 10% off the Lumos Social.",
+          "nl": "1 les per week, maandelijks opzegbaar: €12,50 per les. €45 per maand bij een lidmaatschap van 6 maanden (€11,25 per les), 10% korting op Lumos Social."
         },
         "button_label": {
           "en": "See the memberships",
@@ -292,8 +292,8 @@
         "button_link": "#members",
         "alt": {
           "text": {
-            "en": "Or a punch card: 6 classes for €95, valid 3 months",
-            "nl": "Of een strippenkaart: 6 lessen voor €95, 3 maanden geldig"
+            "en": "Or a punch card: 6 classes for €100, valid 3 months",
+            "nl": "Of een strippenkaart: 6 lessen voor €100, 3 maanden geldig"
           },
           "link": "https://www.bueno.nu/webshop/school/764/punch-card/45998"
         }
